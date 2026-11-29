@@ -1,0 +1,12 @@
+pypdf==6.21.4
+requests==2.34.2
+qdrant-client==1.20.0
+rank-bm25==0.2.2
+numpy
+pytest
+reportlab
+fastapi
+uvicorn
+pymupdf
+streamlit
+python-multipart

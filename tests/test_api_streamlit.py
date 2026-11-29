@@ -1,0 +1,415 @@
+import hashlib
+import json
+from pathlib import Path
+from unittest.mock import Mock
+
+import pymupdf
+import pytest
+from fastapi.testclient import TestClient
+
+from src.api import main as api
+from src.generation.ollama_llm import OllamaGenerationTimeout
+
+
+@pytest.fixture
+def client():
+    return TestClient(api.app)
+
+
+def test_health_advertises_guide_source_filtering(client):
+    response = client.get("/health")
+
+    assert response.status_code == 200
+    assert response.json()["source_filtering"] is True
+
+
+@pytest.fixture
+def pdf_bytes():
+    document = pymupdf.open()
+    page = document.new_page()
+    page.insert_text((72, 72), "A short research guide")
+    content = document.tobytes()
+    document.close()
+    return content
+
+
+def test_ingest_endpoint_uses_existing_application_pipeline(
+    client,
+    monkeypatch,
+    tmp_path,
+    pdf_bytes
+):
+    monkeypatch.setattr(api.rag_app, "initialized", True)
+    monkeypatch.setattr(
+        api.rag_app.ingestion_pipeline,
+        "documents_root",
+        tmp_path
+    )
+    monkeypatch.setattr(
+        api.rag_app.vector_store,
+        "get_all_chunks",
+        lambda: []
+    )
+    ingest = Mock(return_value={
+        "source": "guide.pdf",
+        "pages": 1,
+        "chunks": 1,
+        "status": "Success",
+    })
+    monkeypatch.setattr(api.rag_app, "ingest_pdf", ingest)
+
+    response = client.post(
+        "/ingest",
+        files={"file": ("guide.pdf", pdf_bytes, "application/pdf")}
+    )
+
+    assert response.status_code == 200
+    assert response.json()["status"] == "Success"
+    ingested_path = ingest.call_args.args[0]
+    assert ingested_path.endswith(r"tmp\streamlit_uploads\guide.pdf")
+    assert Path(ingested_path).read_bytes() == pdf_bytes
+
+
+def test_ingest_endpoint_skips_identical_indexed_upload(
+    client,
+    monkeypatch,
+    tmp_path,
+    pdf_bytes
+):
+    monkeypatch.setattr(api.rag_app, "initialized", True)
+    monkeypatch.setattr(
+        api.rag_app.ingestion_pipeline,
+        "documents_root",
+        tmp_path
+    )
+    upload_path = tmp_path / "tmp" / "streamlit_uploads" / "guide.pdf"
+    upload_path.parent.mkdir(parents=True)
+    upload_path.write_bytes(pdf_bytes)
+    manifest_path = upload_path.parent / ".indexed-documents.json"
+    manifest_path.write_text(
+        json.dumps({"guide.pdf": hashlib.sha256(pdf_bytes).hexdigest()}),
+        encoding="utf-8"
+    )
+    monkeypatch.setattr(
+        api.rag_app.vector_store,
+        "get_all_chunks",
+        lambda: [{
+            "chunk_id": "guide-1",
+            "text": "indexed",
+            "metadata": {
+                "document_path": "tmp/streamlit_uploads/guide.pdf",
+                "source": "guide.pdf",
+                "page": 1,
+            },
+        }]
+    )
+    ingest = Mock()
+    monkeypatch.setattr(api.rag_app, "ingest_pdf", ingest)
+
+    response = client.post(
+        "/ingest",
+        files={"file": ("guide.pdf", pdf_bytes, "application/pdf")}
+    )
+
+    assert response.status_code == 200
+    assert response.json()["status"] == "Already indexed"
+    assert response.json()["chunks"] == 1
+    ingest.assert_not_called()
+
+
+def test_failed_replacement_is_retried_on_next_upload(
+    client,
+    monkeypatch,
+    tmp_path,
+    pdf_bytes
+):
+    replacement = pymupdf.open()
+    replacement.new_page().insert_text((72, 72), "A revised guide")
+    replacement_bytes = replacement.tobytes()
+    replacement.close()
+
+    monkeypatch.setattr(api.rag_app, "initialized", True)
+    monkeypatch.setattr(
+        api.rag_app.ingestion_pipeline,
+        "documents_root",
+        tmp_path
+    )
+    upload_path = tmp_path / "tmp" / "streamlit_uploads" / "guide.pdf"
+    upload_path.parent.mkdir(parents=True)
+    upload_path.write_bytes(pdf_bytes)
+    manifest_path = upload_path.parent / ".indexed-documents.json"
+    old_hash = hashlib.sha256(pdf_bytes).hexdigest()
+    manifest_path.write_text(
+        json.dumps({"guide.pdf": old_hash}),
+        encoding="utf-8"
+    )
+    monkeypatch.setattr(
+        api.rag_app.vector_store,
+        "get_all_chunks",
+        lambda: [{
+            "chunk_id": "guide-1",
+            "text": "old indexed text",
+            "metadata": {
+                "document_path": "tmp/streamlit_uploads/guide.pdf",
+                "source": "guide.pdf",
+                "page": 1,
+            },
+        }]
+    )
+    ingest = Mock(side_effect=[
+        RuntimeError("temporary service failure"),
+        {
+            "source": "guide.pdf",
+            "pages": 1,
+            "chunks": 1,
+            "status": "Success",
+        },
+    ])
+    monkeypatch.setattr(api.rag_app, "ingest_pdf", ingest)
+
+    failed = client.post(
+        "/ingest",
+        files={
+            "file": (
+                "guide.pdf",
+                replacement_bytes,
+                "application/pdf"
+            )
+        }
+    )
+    retried = client.post(
+        "/ingest",
+        files={
+            "file": (
+                "guide.pdf",
+                replacement_bytes,
+                "application/pdf"
+            )
+        }
+    )
+
+    assert failed.status_code == 503
+    assert retried.status_code == 200
+    assert retried.json()["status"] == "Success"
+    assert json.loads(manifest_path.read_text(encoding="utf-8")) == {
+        "guide.pdf": hashlib.sha256(replacement_bytes).hexdigest()
+    }
+    assert ingest.call_count == 2
+
+
+@pytest.mark.parametrize(
+    ("filename", "content", "message"),
+    [
+        ("guide.txt", b"not a pdf", "Only PDF"),
+        ("guide.pdf", b"not a pdf", "readable PDF"),
+    ],
+)
+def test_ingest_endpoint_rejects_invalid_files(
+    client,
+    monkeypatch,
+    filename,
+    content,
+    message
+):
+    monkeypatch.setattr(api.rag_app, "initialized", True)
+
+    response = client.post(
+        "/ingest",
+        files={"file": (filename, content, "application/pdf")}
+    )
+
+    assert response.status_code == 400
+    assert message in response.json()["detail"]
+
+
+def test_documents_endpoint_groups_chunks_by_document_identity(
+    client,
+    monkeypatch
+):
+    monkeypatch.setattr(
+        api.rag_app.vector_store,
+        "get_all_chunks",
+        lambda: [
+            {
+                "chunk_id": "a",
+                "text": "first",
+                "metadata": {
+                    "document_id": "doc-a",
+                    "document_path": "one/guide.pdf",
+                    "source": "guide.pdf",
+                    "page": 1,
+                },
+            },
+            {
+                "chunk_id": "b",
+                "text": "second",
+                "metadata": {
+                    "document_id": "doc-a",
+                    "document_path": "one/guide.pdf",
+                    "source": "guide.pdf",
+                    "page": 2,
+                },
+            },
+            {
+                "chunk_id": "c",
+                "text": "other",
+                "metadata": {
+                    "document_id": "doc-b",
+                    "document_path": "two/guide.pdf",
+                    "source": "guide.pdf",
+                    "page": 1,
+                },
+            },
+        ]
+    )
+
+    response = client.get("/documents")
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "documents": [
+            {
+                "source": "guide.pdf",
+                "document_path": "one/guide.pdf",
+                "chunks": 2,
+                "pages": [1, 2],
+            },
+            {
+                "source": "guide.pdf",
+                "document_path": "two/guide.pdf",
+                "chunks": 1,
+                "pages": [1],
+            },
+        ],
+        "chunks_loaded": 3,
+    }
+
+
+def test_ask_endpoint_returns_source_excerpts(client, monkeypatch):
+    monkeypatch.setattr(api.rag_app, "ask", lambda query: {
+        "answer": "Grounded answer",
+        "sources": [{"source": "guide.pdf", "page": 3}],
+        "retrieved_chunks": [{
+            "chunk_id": "chunk-1",
+            "text": "Relevant excerpt",
+            "metadata": {"source": "guide.pdf", "page": 3},
+        }],
+        "budget_estimates": None,
+        "tuition_estimate": None,
+    })
+
+    response = client.post("/ask", json={"question": "What is in the guide?"})
+
+    assert response.status_code == 200
+    assert response.json()["retrieved_chunks"][0]["text"] == "Relevant excerpt"
+
+
+def test_ask_endpoint_passes_optional_source_scope(client, monkeypatch):
+    ask = Mock(return_value={
+        "answer": "Guide-grounded answer",
+        "sources": [{"source": "guide.pdf", "page": 2}],
+        "retrieved_chunks": [],
+    })
+    monkeypatch.setattr(api.rag_app, "ask", ask)
+
+    response = client.post(
+        "/ask",
+        json={
+            "question": "What does the Guide say?",
+            "source": "guide.pdf",
+        }
+    )
+
+    assert response.status_code == 200
+    ask.assert_called_once_with(
+        "What does the Guide say?",
+        source="guide.pdf"
+    )
+
+
+def test_ask_endpoint_returns_gateway_timeout_for_ollama_timeout(
+    client,
+    monkeypatch,
+):
+    monkeypatch.setattr(
+        api.rag_app,
+        "ask",
+        Mock(side_effect=OllamaGenerationTimeout(
+            "Ollama generation timed out after 180 seconds."
+        )),
+    )
+
+    response = client.post(
+        "/ask",
+        json={"question": "Question", "source": "guide.pdf"},
+    )
+
+    assert response.status_code == 504
+    assert "timed out" in response.json()["detail"]
+
+
+def test_streamed_ask_reports_progress_and_keeps_source_scope(
+    client,
+    monkeypatch,
+):
+    def ask(query, source=None, progress_callback=None):
+        assert source == "guide.pdf"
+        progress_callback("bm25_retrieval")
+        progress_callback("generation")
+        return {
+            "answer": "Grounded answer",
+            "sources": [{"source": "guide.pdf", "page": 4}],
+            "retrieved_chunks": [],
+        }
+
+    monkeypatch.setattr(api.rag_app, "ask", ask)
+
+    response = client.post(
+        "/ask/stream",
+        json={
+            "question": "What does the Guide say?",
+            "source": "guide.pdf",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/event-stream")
+    assert '"stage": "bm25_retrieval"' in response.text
+    assert '"stage": "generation"' in response.text
+    assert '"source": "guide.pdf"' in response.text
+    assert '"type": "result"' in response.text
+
+
+def test_streamed_ask_emits_timeout_error_after_generation_failure(
+    client,
+    monkeypatch,
+):
+    monkeypatch.setattr(
+        api.rag_app,
+        "ask",
+        Mock(side_effect=OllamaGenerationTimeout(
+            "Ollama generation timed out after 180 seconds."
+        )),
+    )
+
+    response = client.post(
+        "/ask/stream",
+        json={
+            "question": "What does the Guide say?",
+            "source": "guide.pdf",
+        },
+    )
+
+    events = [
+        json.loads(line[len("data:"):].strip())
+        for line in response.text.splitlines()
+        if line.startswith("data:")
+    ]
+
+    assert response.status_code == 200
+    assert any(event.get("type") == "progress" for event in events)
+    assert events[-1] == {
+        "type": "error",
+        "status_code": 504,
+        "detail": "Ollama generation timed out after 180 seconds.",
+    }

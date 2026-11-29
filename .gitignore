@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Virtual Environments
+.venv/
+venv/
+env/
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+
+# Logs
+*.log
+
+# Qdrant Data
+qdrant_storage/
+storage/
+
+# Model Files
+models/
+*.gguf
+
+# Processed Knowledge
+knowledge/processed/*
+!knowledge/processed/.gitkeep
+
+# Temporary Files
+tmp/
+temp/
+.streamlit/secrets.toml
+.streamlit/credentials.toml
+*.db
+*.sqlite
+*.sqlite3
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.env
