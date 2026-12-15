@@ -50,6 +50,23 @@ def test_embed_batch_sends_bounded_batches(monkeypatch):
     assert len(result) == 5
 
 
+def test_embed_batch_sends_keep_alive_to_avoid_cold_reload(monkeypatch):
+    payloads = []
+
+    def fake_post(url, json, timeout):
+        payloads.append(json)
+        return FakeResponse({
+            "embeddings": [_vector(1.0) for _ in json["input"]]
+        })
+
+    monkeypatch.setattr("src.embeddings.ollama_provider.requests.post", fake_post)
+    provider = OllamaEmbeddingProvider(expected_dimensions=2)
+
+    provider.embed("What are tuition fees in Spain for bachelor's students?")
+
+    assert payloads[0]["keep_alive"] == "10m"
+
+
 def test_embed_batch_rejects_response_count_mismatch(monkeypatch):
     monkeypatch.setattr(
         "src.embeddings.ollama_provider.requests.post",

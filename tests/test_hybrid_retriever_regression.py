@@ -365,3 +365,130 @@ def test_colloquial_egyptian_arabic_retrieves_same_evidence_as_msa_and_english()
         assert expected_id in en_ids, f"Missing {expected_id} for English: {en_query}"
         assert expected_id in msa_ids, f"Missing {expected_id} for MSA: {msa_query}"
         assert expected_id in egy_ids, f"Missing {expected_id} for Egyptian Arabic: {egyptian_query}"
+
+
+def test_hybrid_search_keeps_spain_and_poland_profiles_with_thanaweya_and_comparatives():
+    from src.retrieval.bm25_retriever import BM25Retriever
+    from src.retrieval.reranker import RRFFusion
+
+    chunks = [
+        {
+            "chunk_id": "guide.pdf_p28_c1",
+            "text": (
+                "إسبانيا: الجامعات والمصاريف\n"
+                "حكومي: في مدريد البكالوريوس من 6,822 لـ 8,186 يورو في السنة لـ 60 ساعة معتمدة. "
+                "خاص: جامعة IE 26,500 يورو للسنة الأولى.\n"
+                "القبول للثانوية المصرية لوحدها بتدي من 5 لـ 6 من 10."
+            ),
+            "metadata": {"source": "guide.pdf", "page": 28},
+        },
+        {
+            "chunk_id": "guide.pdf_p29_c1",
+            "text": (
+                "المعيشة والسكن\n"
+                "مدريد من 900 لـ 1,300 يورو شهريا شاملة، واشتراك المواصلات 54.60 يورو. "
+                "الخلاصة لولي الأمر: إسبانيا أغلى من إيطاليا في الحكومي، لكن مسار القبول فيها واضح."
+            ),
+            "metadata": {"source": "guide.pdf", "page": 29},
+        },
+        {
+            "chunk_id": "guide.pdf_p32_c1",
+            "text": (
+                "بولندا: الجامعات والمصاريف\n"
+                "حكومي: المتوسط الرسمي للبرامج الإنجليزية حوالي 3,000 يورو في السنة، والنطاق العام من 2,000 لـ 6,000. "
+                "جامعة وارسو التقنية: علوم حاسب 5,520 للبكالوريوس. "
+                "الاعتراف بالثانوية المصرية عبر NAWA."
+            ),
+            "metadata": {"source": "guide.pdf", "page": 32},
+        },
+        {
+            "chunk_id": "guide.pdf_p24_c1",
+            "text": "ألمانيا: الثانوية المصرية بمجموع 60% فأكتر بتدخل السنة التحضيرية (Studienkolleg).",
+            "metadata": {"source": "guide.pdf", "page": 24},
+        },
+    ]
+
+    bm25 = BM25Retriever()
+    bm25.index_documents(chunks)
+
+    class EmptyDense:
+        def search(self, query, limit, source=None):
+            return []
+
+    hybrid = HybridRetriever(
+        bm25_retriever=bm25,
+        dense_retriever=EmptyDense(),
+        rrf=RRFFusion(k=60),
+    )
+
+    spain_tuition_ids = [
+        c["chunk_id"]
+        for c in hybrid.search("What are tuition fees in Spain for bachelor's students?", limit=5)
+    ]
+    spain_all_ids = [
+        c["chunk_id"]
+        for c in hybrid.search("What are all documented costs for studying in Spain?", limit=5)
+    ]
+    poland_ids = [
+        c["chunk_id"]
+        for c in hybrid.search("What are all documented costs for studying in Poland?", limit=5)
+    ]
+
+    assert "guide.pdf_p28_c1" in spain_tuition_ids
+    assert "guide.pdf_p24_c1" not in spain_tuition_ids
+    assert {"guide.pdf_p28_c1", "guide.pdf_p29_c1"}.issubset(set(spain_all_ids))
+    assert "guide.pdf_p32_c1" in poland_ids
+    assert "guide.pdf_p24_c1" not in poland_ids
+
+
+def test_retrieve_country_rows_overfetches_past_filtered_multicountry_chunks():
+    overview_chunks = [
+        {
+            "chunk_id": f"guide.pdf_p{i}_c1",
+            "text": "إيطاليا وألمانيا وإسبانيا: معلومات عامة.",
+            "metadata": {"source": "guide.pdf", "page": i},
+        }
+        for i in range(1, 22)
+    ]
+    italy_work_chunk = {
+        "chunk_id": "guide.pdf_p27_c1",
+        "text": "الشغل أثناء الدراسة في إيطاليا: 20 ساعة أسبوعيا بحد أقصى 1,040 ساعة في السنة.",
+        "metadata": {"source": "guide.pdf", "page": 27},
+    }
+    all_matching = overview_chunks + [italy_work_chunk]
+
+    class ManyMatchVectorStore:
+        def __init__(self):
+            self.limits = []
+
+        def search_by_text(self, text, limit, source=None):
+            self.limits.append(limit)
+            if text == "إيطاليا":
+                return all_matching[:limit]
+            return []
+
+    class EmptyBM25:
+        def search(self, query, limit, source=None):
+            return []
+
+    class EmptyDense:
+        def search(self, query, limit, source=None):
+            return []
+
+    vs = ManyMatchVectorStore()
+    retriever = HybridRetriever(
+        bm25_retriever=EmptyBM25(),
+        dense_retriever=EmptyDense(),
+        rrf=FakeRRF(),
+        vector_store=vs,
+    )
+
+    results = retriever.search(
+        "Compare work while studying in Spain and Italy",
+        limit=10,
+        retrieval_limit=20,
+        source="guide.pdf",
+    )
+
+    assert any(limit >= 100 for limit in vs.limits)
+    assert [chunk["chunk_id"] for chunk in results] == ["guide.pdf_p27_c1"]

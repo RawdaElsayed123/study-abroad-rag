@@ -1,23 +1,31 @@
 import asyncio
 import hashlib
+import hmac
 import json
 import logging
 import os
 import re
 import threading
 import time
+from collections import deque
+from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 from contextlib import asynccontextmanager
 
 import pymupdf
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, Header, HTTPException, UploadFile
 from pydantic import BaseModel
 from fastapi.responses import StreamingResponse
 from starlette.concurrency import run_in_threadpool
 
 from src.application import RAGApplication
 from src.generation.ollama_llm import OllamaGenerationTimeout
+from src.student_profile import (
+    normalize_student_profile,
+    summarize_student_profile,
+    update_student_profile,
+)
 
 
 logging.basicConfig(level=logging.INFO)
@@ -25,11 +33,17 @@ logger = logging.getLogger(__name__)
 rag_app = RAGApplication()
 MAX_UPLOAD_BYTES = 50 * 1024 * 1024
 UPLOAD_LOCK = threading.Lock()
+DIAGNOSTICS_LOCK = threading.Lock()
+DIAGNOSTIC_RECORDS = deque(maxlen=100)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     rag_app.initialize()
+    try:
+        rag_app.embedding_service.generate_embedding("study abroad warmup")
+    except Exception:
+        logger.warning("Embedding warmup skipped during startup", exc_info=True)
     yield
 
 
@@ -44,6 +58,406 @@ app = FastAPI(
 class QuestionRequest(BaseModel):
     question: str
     source: str | None = None
+    conversation_context: list[str] | None = None
+    student_profile: dict[str, str] | None = None
+
+
+class ClarificationRequest(BaseModel):
+    question: str
+    conversation_context: list[str] | None = None
+    student_profile: dict[str, str] | None = None
+
+
+MAX_CONVERSATION_CONTEXT_MESSAGES = 4
+MAX_CONVERSATION_CONTEXT_CHARS = 500
+COUNTRY_DEPENDENT_TOPICS = {
+    "admission",
+    "budget",
+    "documents",
+    "financial_proof",
+    "health_insurance",
+    "housing",
+    "language",
+    "monthly_living",
+    "preparatory",
+    "private_tuition",
+    "public_tuition",
+    "study_cost",
+    "study_requirements",
+    "visa",
+    "work",
+}
+CONVERSATION_TOPIC_LABELS = {
+    "admission": ("admission requirements", "متطلبات القبول"),
+    "budget": ("study budget", "ميزانية الدراسة"),
+    "documents": ("required documents", "الأوراق المطلوبة"),
+    "financial_proof": ("financial proof", "إثبات القدرة المالية"),
+    "health_insurance": ("health insurance", "التأمين الصحي"),
+    "housing": ("housing and accommodation", "السكن والإقامة"),
+    "language": ("language requirements", "متطلبات اللغة"),
+    "monthly_living": ("monthly living costs", "تكاليف المعيشة الشهرية"),
+    "preparatory": ("preparatory study", "السنة التحضيرية"),
+    "private_tuition": ("private university tuition", "رسوم الجامعات الخاصة"),
+    "public_tuition": ("public university tuition", "رسوم الجامعات الحكومية"),
+    "study_cost": ("study costs", "تكاليف الدراسة"),
+    "study_requirements": ("study requirements", "متطلبات الدراسة"),
+    "visa": ("visa requirements", "متطلبات التأشيرة"),
+    "work": ("work during or after studies", "العمل أثناء الدراسة أو بعدها"),
+}
+
+
+def _conversation_context_messages(
+    conversation_context: list[str] | None,
+) -> list[str]:
+    if not conversation_context:
+        return []
+    return [
+        message.strip()[:MAX_CONVERSATION_CONTEXT_CHARS]
+        for message in conversation_context[-MAX_CONVERSATION_CONTEXT_MESSAGES:]
+        if isinstance(message, str) and message.strip()
+    ]
+
+
+def _is_follow_up_question(question: str, generator) -> bool:
+    normalized = generator._normalize_arabic_query(question).casefold()
+    if normalized.strip().startswith(("and ", "then ", "also ")):
+        return True
+    markers = (
+        "what about",
+        "and what",
+        "and after",
+        "compare it",
+        "compare them",
+        "compare that",
+        "طب",
+        "طيب",
+        "ماذا عن",
+        "وماذا عن",
+        "وبعد",
+        "وال",
+        "قارنها",
+        "قارنهم",
+        "قارن ذلك",
+    )
+    return any(marker in normalized for marker in markers)
+
+
+def _is_comparison_question(question: str, generator) -> bool:
+    normalized = generator._normalize_arabic_query(question).casefold()
+    markers = (
+        "compare",
+        "comparison",
+        "which is cheaper",
+        "which one is cheaper",
+        "قارن",
+        "ايهما",
+        "مين ارخص",
+        "انهي ارخص",
+        "الاقل تكلفه",
+    )
+    return any(marker in normalized for marker in markers)
+
+
+def _is_comparison_cost_question(question: str, generator) -> bool:
+    normalized = generator._normalize_arabic_query(question).casefold()
+    return any(
+        marker in normalized
+        for marker in (
+            "cheaper",
+            "cheapest",
+            "less expensive",
+            "more expensive",
+            "ارخص",
+            "الاقل تكلفه",
+            "اعلي تكلفه",
+        )
+    )
+
+
+def _references_prior_comparison(question: str, generator) -> bool:
+    normalized = generator._normalize_arabic_query(question).casefold()
+    return any(
+        marker in normalized
+        for marker in (
+            "compare it",
+            "compare them",
+            "compare that",
+            "قارنها",
+            "قارنهم",
+            "قارن ذلك",
+        )
+    )
+
+
+def _starts_new_question(question: str, generator) -> bool:
+    normalized = generator._normalize_arabic_query(question).strip().casefold()
+    return normalized.startswith(("new question", "سؤال جديد"))
+
+
+def _study_level_in_context(text: str, generator) -> str | None:
+    normalized = generator._normalize_arabic_query(text).casefold()
+    levels = (
+        ("Bachelor's", ("bachelor", "undergraduate", "بكالوريوس")),
+        ("Master's", ("master", "postgraduate", "ماجستير")),
+        ("Doctorate", ("doctorate", "doctoral", "phd", "دكتوراه")),
+    )
+    for level, markers in levels:
+        if any(marker in normalized for marker in markers):
+            return level
+    return None
+
+
+def _contextual_topic(question: str, generator) -> str:
+    topic = generator._classify_question(question)
+    if topic != "general":
+        return topic
+
+    normalized = generator._normalize_arabic_query(question).casefold()
+    topic_cues = (
+        ("housing", ("accommodation", "housing", "rent", "السكن", "الايجار")),
+        (
+            "work",
+            (
+                "after graduation",
+                "after graduating",
+                "post-graduation",
+                "post graduation",
+                "بعد التخرج",
+                "بعد ما اتخرج",
+            ),
+        ),
+    )
+    for candidate, markers in topic_cues:
+        if any(marker in normalized for marker in markers):
+            return candidate
+    return topic
+
+
+def _latest_context_topic(history: list[str], generator) -> str | None:
+    for message in reversed(history):
+        topic = _contextual_topic(message, generator)
+        if topic in CONVERSATION_TOPIC_LABELS:
+            return topic
+    return None
+
+
+def _latest_context_country_turn(history: list[str], generator):
+    for message in reversed(history):
+        countries = generator._detect_countries(message)
+        if countries:
+            return message, countries
+    return None
+
+
+def _effective_student_profile(
+    question: str,
+    history: list[str],
+    supplied_profile: object,
+) -> dict[str, str]:
+    profile: dict[str, str] = {}
+    for message in history:
+        profile = update_student_profile(message, profile)
+    profile.update(normalize_student_profile(supplied_profile))
+    return update_student_profile(question, profile)
+
+
+def _contextualize_question(
+    question: str,
+    conversation_context: list[str] | None,
+    generator,
+    student_profile: object = None,
+) -> tuple[str, str | None]:
+    history = _conversation_context_messages(conversation_context)
+    if _starts_new_question(question, generator):
+        return question, None
+    provided_profile = normalize_student_profile(student_profile)
+    if not history and not provided_profile:
+        return question, None
+    profile = _effective_student_profile(question, history, student_profile)
+
+    current_countries = generator._detect_countries(question)
+    current_topic = _contextual_topic(question, generator)
+    comparison = _is_comparison_question(question, generator)
+    if current_topic == "general" and comparison and _is_comparison_cost_question(
+        question, generator
+    ):
+        current_topic = "study_cost"
+    follow_up = _is_follow_up_question(question, generator)
+    if not current_countries and current_topic not in COUNTRY_DEPENDENT_TOPICS:
+        if not follow_up and not comparison:
+            return question, None
+
+    prior_country_turn = _latest_context_country_turn(history, generator)
+    if prior_country_turn is None and profile.get("target_country"):
+        profile_countries = generator._detect_countries(profile["target_country"])
+        if profile_countries:
+            prior_country_turn = ("Student profile context", profile_countries)
+
+    comparison_reference = _references_prior_comparison(question, generator)
+    resolved_countries = list(current_countries)
+    inherited_topic = None
+
+    if current_countries:
+        if comparison and comparison_reference and len(current_countries) == 1:
+            if prior_country_turn and len(prior_country_turn[1]) == 1:
+                previous_country = prior_country_turn[1][0]
+                if previous_country not in resolved_countries:
+                    resolved_countries.insert(0, previous_country)
+            else:
+                return question, (
+                    "Which country are you comparing with "
+                    f"{generator.COUNTRY_NAMES_EN.get(current_countries[0], current_countries[0])}?"
+                    if generator._query_language(question) == "en"
+                    else "ما الدولة التي تريد مقارنتها بهذه الدولة؟"
+                )
+        elif not comparison and current_topic == "general" and follow_up:
+            inherited_topic = _latest_context_topic(history, generator)
+            if inherited_topic is None:
+                country_names = [
+                    generator.COUNTRY_NAMES_EN.get(country, country)
+                    for country in current_countries
+                ]
+                country_label = " and ".join(country_names)
+                return question, (
+                    f"What would you like to know about {country_label}?"
+                    if generator._query_language(question) == "en"
+                    else "ما الجانب الذي تريد معرفته عن الدولة؟"
+                )
+    elif prior_country_turn:
+        prior_countries = prior_country_turn[1]
+        if comparison:
+            if len(prior_countries) < 2:
+                return question, (
+                    "Which other country should I compare it with?"
+                    if generator._query_language(question) == "en"
+                    else "ما الدولة الأخرى التي تريد المقارنة بها؟"
+                )
+            resolved_countries = prior_countries
+        elif len(prior_countries) == 1:
+            resolved_countries = prior_countries
+        else:
+            return question, (
+                "Which country should I use for this follow-up?"
+                if generator._query_language(question) == "en"
+                else "تقصد أي دولة في سؤالك؟"
+            )
+    elif current_topic in COUNTRY_DEPENDENT_TOPICS or follow_up or comparison:
+        return question, (
+            "Which country should I use for this follow-up?"
+            if generator._query_language(question) == "en"
+            else "تقصد أي دولة في سؤالك؟"
+        )
+
+    if current_topic == "general":
+        if inherited_topic is None and (not comparison or not comparison_reference):
+            language = generator._query_language(question)
+            if comparison:
+                return question, (
+                    "What aspect would you like to compare?"
+                    if language == "en"
+                    else "ما الجانب الذي تريد المقارنة فيه؟"
+                )
+            return question, (
+                "What would you like to know about this country?"
+                if language == "en"
+                else "ما الموضوع الذي تريد الاستفسار عنه؟"
+            )
+        if inherited_topic is None:
+            inherited_topic = _latest_context_topic(history, generator)
+        if inherited_topic is None:
+            return question, (
+                "What would you like to compare?"
+                if generator._query_language(question) == "en"
+                else "ما الجانب الذي تريد المقارنة فيه؟"
+            )
+
+    language = generator._query_language(question)
+    include_country_context = not current_countries or (
+        comparison and len(resolved_countries) > len(current_countries)
+    )
+    country_names = [
+        (
+            generator.COUNTRY_NAMES_EN.get(country, country)
+            if language == "en"
+            else country
+        )
+        for country in resolved_countries
+    ] if include_country_context else []
+    context_lines = []
+    if country_names:
+        if language == "en":
+            context_lines.append("Study country context: " + ", ".join(country_names) + ".")
+        else:
+            context_lines.append("سياق الدولة المقصودة: " + "، ".join(country_names) + ".")
+
+    if not current_countries or follow_up:
+        level = None
+        for message in reversed(history):
+            level = _study_level_in_context(message, generator)
+            if level is not None:
+                break
+        if level:
+            if language == "en":
+                context_lines.append(f"Study level context: {level}.")
+            else:
+                localized_level = {
+                    "Bachelor's": "بكالوريوس",
+                    "Master's": "ماجستير",
+                    "Doctorate": "دكتوراه",
+                }[level]
+                context_lines.append(f"المرحلة الدراسية: {localized_level}.")
+
+    if inherited_topic:
+        topic_label = CONVERSATION_TOPIC_LABELS[inherited_topic][
+            0 if language == "en" else 1
+        ]
+        context_lines.append(
+            f"{'Comparison' if comparison else 'Follow-up'} topic: {topic_label}."
+            if language == "en"
+            else (
+                f"موضوع المقارنة: {topic_label}."
+                if comparison
+                else f"موضوع المتابعة: {topic_label}."
+            )
+        )
+
+    profile_summary = summarize_student_profile(profile)
+    if profile_summary and (
+        not current_countries or follow_up or comparison
+    ) and (
+        current_topic in COUNTRY_DEPENDENT_TOPICS or follow_up or comparison
+    ):
+        context_lines.append(
+            "Student profile context (provided by the user; not guide evidence): "
+            + profile_summary
+        )
+
+    if not context_lines:
+        return question, None
+    return question + "\n" + "\n".join(context_lines), None
+
+
+def _configured_admin_password() -> str:
+    return os.getenv("STUDY_ABROAD_ADMIN_PASSWORD", "").strip()
+
+
+def _require_admin(authorization: str | None) -> None:
+    expected = _configured_admin_password()
+    if not expected:
+        raise HTTPException(
+            status_code=503,
+            detail="Administrator diagnostics are not configured.",
+        )
+
+    scheme, _, supplied = (authorization or "").partition(" ")
+    if scheme.casefold() != "bearer" or not hmac.compare_digest(
+        supplied,
+        expected,
+    ):
+        raise HTTPException(
+            status_code=403,
+            detail="Administrator authentication is required.",
+        )
 
 
 @app.get("/")
@@ -104,7 +518,6 @@ def list_documents():
     result = [
         {
             "source": document["source"],
-            "document_path": document["document_path"],
             "chunks": document["chunks"],
             "pages": sorted(document["pages"]),
         }
@@ -115,6 +528,68 @@ def list_documents():
     return {
         "documents": result,
         "chunks_loaded": len(chunks),
+    }
+
+
+@app.post("/clarify")
+def clarify_question(request: ClarificationRequest):
+    generator = rag_app.answer_generator
+    topic = generator._classify_question(request.question)
+    countries = generator._detect_countries(request.question)
+    normalized = generator._normalize_arabic_query(request.question)
+    history = _conversation_context_messages(request.conversation_context)
+    profile = _effective_student_profile(
+        request.question,
+        history,
+        request.student_profile,
+    )
+    prior_country_turn = _latest_context_country_turn(history, generator)
+    if prior_country_turn is None and profile.get("target_country"):
+        profile_countries = generator._detect_countries(profile["target_country"])
+        if profile_countries:
+            prior_country_turn = ("Student profile context", profile_countries)
+    context_resolves_country = (
+        prior_country_turn is not None
+        and not _starts_new_question(request.question, generator)
+        and (
+            len(prior_country_turn[1]) == 1
+            or (
+                _is_comparison_question(request.question, generator)
+                and len(prior_country_turn[1]) > 1
+            )
+        )
+    )
+    cost_topics = {
+        "study_cost",
+        "budget",
+        "public_tuition",
+        "private_tuition",
+        "monthly_living",
+        "housing",
+        "financial_proof",
+    }
+    has_country_specific_instrument = any(
+        term in normalized
+        for term in ("sperrkonto", "blocked account", "الحساب المغلق", "حساب مغلق")
+    )
+    needs_clarification = (
+        not countries
+        and not context_resolves_country
+        and not has_country_specific_instrument
+        and topic in {
+            *cost_topics,
+            "documents",
+            "visa",
+            "study_requirements",
+            "admission",
+            "health_insurance",
+            "language",
+            "work",
+        }
+    )
+    return {
+        "needs_clarification": needs_clarification,
+        "needs_currency": needs_clarification and topic in cost_topics,
     }
 
 
@@ -316,24 +791,47 @@ def _ask_question_result(
         len(request.question),
     )
     try:
-        if progress_callback is None:
+        contextual_question, clarification = _contextualize_question(
+            request.question,
+            request.conversation_context,
+            rag_app.answer_generator,
+            request.student_profile,
+        )
+        if clarification is not None:
+            result = {
+                "answer": clarification,
+                "sources": [],
+                "retrieved_chunks": [],
+            }
+        elif progress_callback is None:
             if request.source is None:
-                result = rag_app.ask(request.question)
+                result = rag_app.ask(contextual_question)
             else:
                 result = rag_app.ask(
-                    request.question,
+                    contextual_question,
                     source=request.source
                 )
         else:
             result = rag_app.ask(
-                request.question,
+                contextual_question,
                 source=request.source,
                 progress_callback=progress_callback,
             )
-        return {
-            "answer": result["answer"],
+        diagnostic = {
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "question": request.question,
+            "answer": result.get("answer", ""),
             "sources": result.get("sources", []),
             "retrieved_chunks": result.get("retrieved_chunks", []),
+        }
+        with DIAGNOSTICS_LOCK:
+            DIAGNOSTIC_RECORDS.append(diagnostic)
+        return {
+            "answer": result["answer"],
+            # Keep the existing response fields, but never send evidence to
+            # an unauthenticated answer client.
+            "sources": [],
+            "retrieved_chunks": [],
             "budget_estimates": result.get("budget_estimates"),
             "tuition_estimate": result.get("tuition_estimate")
         }
@@ -358,6 +856,16 @@ def _ask_question_result(
             time.perf_counter() - started,
             request.source or "all",
         )
+
+
+@app.get("/admin/diagnostics")
+def get_admin_diagnostics(
+    authorization: str | None = Header(default=None),
+):
+    _require_admin(authorization)
+    with DIAGNOSTICS_LOCK:
+        records = list(reversed(DIAGNOSTIC_RECORDS))
+    return {"records": records}
 
 
 @app.post("/ask")

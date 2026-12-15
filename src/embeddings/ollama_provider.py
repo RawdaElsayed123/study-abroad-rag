@@ -48,7 +48,8 @@ class OllamaEmbeddingProvider(BaseEmbeddingProvider):
                 f"{self.base_url}/api/embed",
                 json={
                     "model": self.model,
-                    "input": texts
+                    "input": texts,
+                    "keep_alive": "10m",
                 },
                 timeout=(10, self.timeout)
             )

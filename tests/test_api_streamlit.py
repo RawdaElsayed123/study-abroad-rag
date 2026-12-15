@@ -16,6 +16,13 @@ def client():
     return TestClient(api.app)
 
 
+@pytest.fixture(autouse=True)
+def clear_admin_diagnostics(monkeypatch):
+    with api.DIAGNOSTICS_LOCK:
+        api.DIAGNOSTIC_RECORDS.clear()
+    monkeypatch.delenv("STUDY_ABROAD_ADMIN_PASSWORD", raising=False)
+
+
 def test_health_advertises_guide_source_filtering(client):
     response = client.get("/health")
 
@@ -270,13 +277,11 @@ def test_documents_endpoint_groups_chunks_by_document_identity(
         "documents": [
             {
                 "source": "guide.pdf",
-                "document_path": "one/guide.pdf",
                 "chunks": 2,
                 "pages": [1, 2],
             },
             {
                 "source": "guide.pdf",
-                "document_path": "two/guide.pdf",
                 "chunks": 1,
                 "pages": [1],
             },
@@ -285,7 +290,7 @@ def test_documents_endpoint_groups_chunks_by_document_identity(
     }
 
 
-def test_ask_endpoint_returns_source_excerpts(client, monkeypatch):
+def test_public_ask_endpoint_never_returns_source_excerpts(client, monkeypatch):
     monkeypatch.setattr(api.rag_app, "ask", lambda query: {
         "answer": "Grounded answer",
         "sources": [{"source": "guide.pdf", "page": 3}],
@@ -301,7 +306,9 @@ def test_ask_endpoint_returns_source_excerpts(client, monkeypatch):
     response = client.post("/ask", json={"question": "What is in the guide?"})
 
     assert response.status_code == 200
-    assert response.json()["retrieved_chunks"][0]["text"] == "Relevant excerpt"
+    assert response.json()["answer"] == "Grounded answer"
+    assert response.json()["sources"] == []
+    assert response.json()["retrieved_chunks"] == []
 
 
 def test_ask_endpoint_passes_optional_source_scope(client, monkeypatch):
@@ -321,6 +328,7 @@ def test_ask_endpoint_passes_optional_source_scope(client, monkeypatch):
     )
 
     assert response.status_code == 200
+    assert response.json()["retrieved_chunks"] == []
     ask.assert_called_once_with(
         "What does the Guide say?",
         source="guide.pdf"
@@ -376,8 +384,102 @@ def test_streamed_ask_reports_progress_and_keeps_source_scope(
     assert response.headers["content-type"].startswith("text/event-stream")
     assert '"stage": "bm25_retrieval"' in response.text
     assert '"stage": "generation"' in response.text
-    assert '"source": "guide.pdf"' in response.text
+    assert '"answer": "Grounded answer"' in response.text
+    assert '"retrieved_chunks": []' in response.text
     assert '"type": "result"' in response.text
+
+
+def test_admin_diagnostics_rejects_unauthenticated_access(client, monkeypatch):
+    monkeypatch.setenv("STUDY_ABROAD_ADMIN_PASSWORD", "test-admin-secret")
+
+    response = client.get("/admin/diagnostics")
+
+    assert response.status_code == 403
+    assert "records" not in response.json()
+
+
+def test_admin_diagnostics_requires_configuration(client):
+    response = client.get(
+        "/admin/diagnostics",
+        headers={"Authorization": "Bearer anything"},
+    )
+
+    assert response.status_code == 503
+    assert "records" not in response.json()
+
+
+def test_admin_diagnostics_returns_evidence_only_with_valid_password(
+    client,
+    monkeypatch,
+):
+    monkeypatch.setenv("STUDY_ABROAD_ADMIN_PASSWORD", "test-admin-secret")
+    monkeypatch.setattr(api.rag_app, "ask", lambda query: {
+        "answer": "Grounded answer",
+        "sources": [{"source": "guide.pdf", "page": 3}],
+        "retrieved_chunks": [{
+            "chunk_id": "chunk-private",
+            "text": "Private source excerpt",
+            "score": 0.91,
+            "metadata": {
+                "source": "guide.pdf",
+                "page": 3,
+                "document_path": "knowledge/documents/guide.pdf",
+            },
+        }],
+    })
+
+    public_response = client.post("/ask", json={"question": "Question"})
+    denied_response = client.get(
+        "/admin/diagnostics",
+        headers={"Authorization": "Bearer wrong-password"},
+    )
+    admin_response = client.get(
+        "/admin/diagnostics",
+        headers={"Authorization": "Bearer test-admin-secret"},
+    )
+
+    assert public_response.status_code == 200
+    assert public_response.json()["sources"] == []
+    assert public_response.json()["retrieved_chunks"] == []
+    assert denied_response.status_code == 403
+    assert admin_response.status_code == 200
+    record = admin_response.json()["records"][0]
+    assert record["question"] == "Question"
+    assert record["answer"] == "Grounded answer"
+    assert record["retrieved_chunks"][0]["text"] == "Private source excerpt"
+    assert record["retrieved_chunks"][0]["metadata"]["document_path"] == (
+        "knowledge/documents/guide.pdf"
+    )
+
+
+@pytest.mark.parametrize(
+    ("question", "expected", "expected_currency"),
+    [
+        ("What is the cost of studying abroad?", True, True),
+        ("What documents do I need?", True, False),
+        ("What are the visa requirements?", True, False),
+        ("محتاج فلوس كام؟", True, True),
+        ("كم المبلغ المطلوب للدراسة؟", True, True),
+        ("كم محتاج فلوس للدراسة بره؟", True, True),
+        ("تكلفة الدراسة في الخارج كام؟", True, True),
+        ("محتاج ميزانية قد إيه للدراسة؟", True, True),
+        ("How much does studying in Spain cost?", False, False),
+        ("What are tuition fees in Spain for bachelor's students?", False, False),
+        ("What documents do I need for Italy?", False, False),
+    ],
+)
+def test_clarification_endpoint_uses_country_and_topic_routing(
+    client,
+    question,
+    expected,
+    expected_currency,
+):
+    response = client.post("/clarify", json={"question": question})
+
+    assert response.status_code == 200
+    assert response.json()["needs_clarification"] is expected
+    assert response.json()["needs_currency"] is expected_currency
+    assert "sources" not in response.json()
 
 
 def test_streamed_ask_emits_timeout_error_after_generation_failure(

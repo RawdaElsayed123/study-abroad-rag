@@ -1,8 +1,9 @@
 
 import re
-import unicodedata
 
 from rank_bm25 import BM25Okapi
+
+from src.query_normalization import normalize_for_matching, prepare_retrieval_query
 
 
 class BM25Retriever:
@@ -13,23 +14,7 @@ class BM25Retriever:
 
     @staticmethod
     def normalize_arabic(text: str) -> str:
-
-        text = unicodedata.normalize("NFKC", text)
-        text = text.lower()
-
-        # Remove Arabic diacritics
-        text = re.sub(r"[\u064B-\u065F\u0670]", "", text)
-
-        # Remove Tatweel
-        text = text.replace("ـ", "")
-
-        # Normalize Arabic letters
-        text = re.sub(r"[إأآٱ]", "ا", text)
-        text = text.replace("ى", "ي")
-        text = text.replace("ؤ", "و")
-        text = text.replace("ئ", "ي")
-
-        return text
+        return normalize_for_matching(text)
 
     @staticmethod
     def tokenize(text: str) -> list[str]:
@@ -75,7 +60,7 @@ class BM25Retriever:
         if limit <= 0:
             raise ValueError("Limit must be greater than zero")
 
-        tokenized_query = self.tokenize(query)
+        tokenized_query = self.tokenize(prepare_retrieval_query(query))
 
         scores = self.bm25.get_scores(tokenized_query)
 

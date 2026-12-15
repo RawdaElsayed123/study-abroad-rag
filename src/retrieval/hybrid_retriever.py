@@ -2,9 +2,13 @@
 import re
 import logging
 import time
-import unicodedata
 from collections.abc import Callable
 
+from src.query_normalization import (
+    COUNTRY_ALIASES,
+    contains_country_alias,
+    normalize_query_text,
+)
 from src.retrieval.bm25_retriever import BM25Retriever
 from src.retrieval.dense_retriever import DenseRetriever
 from src.retrieval.reranker import RRFFusion
@@ -15,44 +19,7 @@ logger = logging.getLogger(__name__)
 
 class HybridRetriever:
 
-    COUNTRY_ALIASES = {
-        "ألمانيا": [
-            "ألمانيا", "المانيا",
-            "الألمانية", "الالمانية",
-            "ألماني", "الماني",
-            "الألماني", "الالماني",
-            "germany", "german"
-        ],
-        "إسبانيا": [
-            "إسبانيا", "اسبانيا",
-            "الإسبانية", "الاسبانية",
-            "إسباني", "اسباني",
-            "spain", "spanish"
-        ],
-        "إيطاليا": [
-            "إيطاليا", "ايطاليا",
-            "الإيطالية", "الايطالية",
-            "إيطالي", "ايطالي",
-            "italy", "italian"
-        ],
-        "المجر": [
-            "المجر", "هنغاريا",
-            "مجري", "مجرية",
-            "hungary", "hungarian"
-        ],
-        "بولندا": [
-            "بولندا", "البولندية",
-            "بولندي", "poland", "polish"
-        ],
-        "تركيا": [
-            "تركيا", "التركية",
-            "تركي", "turkey", "turkish"
-        ],
-        "جورجيا": [
-            "جورجيا", "الجورجية",
-            "جورجي", "georgia", "georgian"
-        ]
-    }
+    COUNTRY_ALIASES = COUNTRY_ALIASES
 
     BILINGUAL_BM25_CONCEPTS = (
         (
@@ -112,11 +79,14 @@ class HybridRetriever:
             "شروط متطلبات القبول الثانوية السنة التحضيرية اللغة الأوراق التأشيرة الإثبات المالي التأمين الصحي",
         ),
         (
-            ("cost", "costs", "tuition", "fee", "fees", "living", "housing", "rent",
-             "تكلفة", "تكاليف", "مصاريف", "رسوم", "معيشة", "سكن",
+            ("cost", "costs", "tuition", "tuition fees", "university fees", "fee", "fees",
+             "bachelor", "bachelors", "bachelor's", "undergraduate", "master", "masters", "master's",
+             "living", "housing", "rent", "all costs", "all documented costs", "budget", "money",
+             "تكلفة", "تكاليف", "مصاريف", "رسوم", "معيشة", "سكن", "مبلغ", "فلوس", "ميزانية",
+             "بكالوريوس", "ماجستير", "جامعات", "حكومي", "خاص", "كل التكاليف", "جميع التكاليف", "كل المصاريف",
              "تكلف كام", "يكلف كام", "بتكلف كام", "هتكلف كام", "هيكلف كام",
-             "هصرف كام", "الدراسة بكام", "التكلفة كام", "المصاريف كام", "بكام"),
-            "حكومي خاص مساهمة فصلية مصاريف المعيشة السكن الجامعي شقة مشتركة",
+             "هصرف كام", "الدراسة بكام", "التكلفة كام", "المصاريف كام", "بكام", "قد ايه", "قد إيه"),
+            "الجامعات والمصاريف حكومي خاص البكالوريوس الماجستير يورو زلوتي دولار سنويا للفصل شهريا مساهمة فصلية مصاريف المعيشة المعيشة والسكن السكن الجامعي سكن جامعي غرفة في شقة مشتركة التأشيرة الإثبات المالي تأمين رسوم التقديم",
         ),
     )
 
@@ -142,22 +112,7 @@ class HybridRetriever:
 
     @staticmethod
     def _normalize(text: str) -> str:
-        text = unicodedata.normalize("NFKC", text or "")
-        text = text.lower()
-
-        text = re.sub(
-            r"[\u064B-\u065F\u0670\u0640]",
-            "",
-            text
-        )
-
-        text = re.sub(r"[أإآٱ]", "ا", text)
-        text = text.replace("ى", "ي")
-        text = text.replace("ؤ", "و")
-        text = text.replace("ئ", "ي")
-        text = text.replace("ة", "ه")
-
-        return text
+        return normalize_query_text(text)
 
     def _detect_countries(self, query: str) -> list[str]:
         normalized_query = self._normalize(query)
@@ -166,22 +121,34 @@ class HybridRetriever:
 
         for country, aliases in self.normalized_aliases.items():
             if any(
-                alias in normalized_query
+                contains_country_alias(normalized_query, alias)
                 for alias in aliases
             ):
                 detected.append(country)
 
         return detected
 
+    _COMPARATIVE_COUNTRY_MENTION_RE = re.compile(
+        r"(?:أغلى|أرخص|أفضل|أقل|أعلى|أصعب|أسهل|اكثر|أكثر)\s+من\s+"
+        r"(?:ألمانيا|المانيا|إيطاليا|ايطاليا|إسبانيا|اسبانيا|المجر|هنغاريا|بولندا|تركيا|جورجيا)|"
+        r"\b(?:more\s+expensive|cheaper|higher|lower|better|worse|easier|harder)\s+than\s+"
+        r"(?:germany|italy|spain|hungary|poland|turkey|georgia)\b",
+        re.IGNORECASE,
+    )
+
+    @classmethod
+    def _strip_comparative_country_mentions(cls, text: str) -> str:
+        return cls._COMPARATIVE_COUNTRY_MENTION_RE.sub(" ", text or "")
+
     def _mentions_country(
         self,
         text: str,
         country: str
     ) -> bool:
-        normalized_text = self._normalize(text)
+        normalized_text = self._normalize(self._strip_comparative_country_mentions(text))
 
         return any(
-            alias in normalized_text
+            contains_country_alias(normalized_text, alias)
             for alias in self.normalized_aliases[country]
         )
 
@@ -205,17 +172,21 @@ class HybridRetriever:
         rows = []
         seen_chunks = set()
 
+        # Over-fetch text matches before filtering out multi-country chunks so
+        # dedicated single-country pages beyond the first N storage rows are not truncated.
+        fetch_limit = max(limit * 5, 100)
+
         for country in countries:
             for alias in self.COUNTRY_ALIASES[country]:
                 if source is None:
                     search_results = self.vector_store.search_by_text(
                         text=alias,
-                        limit=limit
+                        limit=fetch_limit
                     )
                 else:
                     search_results = self.vector_store.search_by_text(
                         text=alias,
-                        limit=limit,
+                        limit=fetch_limit,
                         source=source
                     )
 
@@ -277,15 +248,20 @@ class HybridRetriever:
         text = (text or "").casefold()
         markers = (
             "sperrkonto", "blocked account", "11,904", "11 904", "11904",
-            "videx", "tlscontact", "studienkolleg", "dsh-2", "aps",
-            "thanaweya amma", "egyptian thanaweya", "الثانوية العامة المصرية",
-            "الثانوية المصرية", "امتحان التثبيت",
+            "videx", "tlscontact", "studienkolleg", "dsh-2",
+            "امتحان التثبيت", "feststellungsprüfung", "feststellungspruefung",
         )
         if any(marker in text for marker in markers):
             return True
-        return bool(re.search(r"\b992\b|\bc1\b", text)) and any(
+        if re.search(r"\baps\b", text):
+            return True
+        if re.search(r"\b992\b", text) and any(
+            term in text for term in ("euro", "eur", "يورو")
+        ):
+            return True
+        return bool(re.search(r"\bc1\b", text)) and any(
             term in text
-            for term in ("euro", "eur", "يورو", "german", "ألماني", "الماني", "dsh")
+            for term in ("german", "ألماني", "الماني", "dsh")
         )
 
     def _expand_bm25_query(self, query: str) -> str:

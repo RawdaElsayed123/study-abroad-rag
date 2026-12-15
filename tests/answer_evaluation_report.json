@@ -1,0 +1,1637 @@
+{
+  "report_schema_version": 1,
+  "created_at_utc": "2026-12-07T11:12:12.832892+00:00",
+  "evaluation": {
+    "execution_type": "real_ollama_and_qdrant",
+    "preset": "stratified",
+    "target_case_count": 39,
+    "generation_model": "qwen2.5:3b-instruct",
+    "embedding_model": "bge-m3",
+    "timeout_counts_as_failure": true,
+    "status": "completed",
+    "last_started_at_utc": "2026-12-07T11:28:35.451595+00:00",
+    "last_error": "TimeoutError: Evaluation exceeded 900s",
+    "last_completed_at_utc": "2026-12-07T11:31:46.943955+00:00"
+  },
+  "environment": {
+    "qdrant_collection": "rag_documents",
+    "qdrant_points": 72,
+    "indexed_chunks_total": 72
+  },
+  "case_results": [
+    {
+      "case_id": "Germany.en.direct",
+      "category": "direct",
+      "language": "en",
+      "countries": [
+        "Germany"
+      ],
+      "query": "What is the Egyptian high-school admission route for studying in Germany?",
+      "contextualized_query": "What is the Egyptian high-school admission route for studying in Germany?",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 27.969,
+      "answer_chars": 1126,
+      "answer_language": "en",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 3,
+      "source_pages": [
+        7,
+        24,
+        25
+      ],
+      "expected_pages": [
+        24
+      ],
+      "matched_expected_pages": [
+        24
+      ],
+      "expected_pages_covered": true,
+      "abstention_ok": null,
+      "answer_pass": true,
+      "answer": "Academic admission and preparatory-track requirements for Germany (p. 7, p. 25, p. 24):\n- Egyptian Thanaweya Amma (official rule since 2022): a score of 60% or higher may qualify students for the preparatory year (Studienkolleg), followed by the assessment exam (Feststellungsprüfung); it does not grant direct university admission.\n- Direct university admission: requires one successfully completed academic year at an Egyptian university after secondary school.\n- Eligible study tracks by high-school stream: Science-Biology (علمي علوم) opens all Studienkolleg tracks; Science-Math (علمي رياضة) opens the technical track (T); Literary (أدبي) opens the humanities track (G).\n- Public Studienkolleg details: no tuition fees (registration fee around 130 EUR per semester in Munich as an example), duration is 2 semesters, and application deadlines are January 15 and July 15.\n- Language requirements for admission: public bachelor's programs are mostly in German (B2 required at application, DSH-2 or C1 for enrollment); English-taught master's programs typically require IELTS 6.5 or TOEFL around 85–87 (varies by university)."
+    },
+    {
+      "case_id": "Germany.ar.direct",
+      "category": "direct",
+      "language": "ar",
+      "countries": [
+        "Germany"
+      ],
+      "query": "ما مسار قبول طالب مصري حاصل على الثانوية العامة للدراسة في ألمانيا؟",
+      "contextualized_query": "ما مسار قبول طالب مصري حاصل على الثانوية العامة للدراسة في ألمانيا؟",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 11.312,
+      "answer_chars": 907,
+      "answer_language": "ar",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 3,
+      "source_pages": [
+        7,
+        24,
+        25
+      ],
+      "expected_pages": [
+        24
+      ],
+      "matched_expected_pages": [
+        24
+      ],
+      "expected_pages_covered": true,
+      "abstention_ok": null,
+      "answer_pass": true,
+      "answer": "شروط القبول الأكاديمي والسنة التحضيرية للدراسة في ألمانيا (صفحة 24، 25، 7):\n- الثانوية العامة المصرية (القاعدة الرسمية منذ 2022): الحصول على مجموع 60% فأكثر يؤهّل للدخول إلى السنة التحضيرية (Studienkolleg) ثم اجتياز امتحان التثبيت (Feststellungsprüfung)، ولا يمنح قبولًا جامعيًا مباشرًا.\n- القبول الجامعي المباشر: يتطلب إتمام سنة دراسية ناجحة في جامعة مصرية بعد الثانوية العامة.\n- مسارات السنة التحضيرية حسب الشعبة: شعبة علمي علوم تفتح جميع مسارات السنة التحضيرية، وشعبة علمي رياضة تفتح المسار التقني (T)، والشعبة الأدبية تفتح المسار الإنساني (G).\n- تفاصيل السنة التحضيرية الحكومية: بدون مصاريف دراسة (رسوم تسجيل حوالي 130 يورو للفصل في ميونخ كمثال)، مدتها فصلان دراسيان، ومواعيد التقديم 15 يناير و15 يوليو.\n- اللغة للقبول الجامعي: البكالوريوس في الجامعات الحكومية بالألمانية غالبًا (يتطلب B2 وقت التقديم وDSH-2 أو C1 للتسجيل الفعلي)، بينما يتوفر الماجستير بالإنجليزية بشهادة IELTS 6.5 أو TOEFL حوالي 85–87."
+    },
+    {
+      "case_id": "Spain.en.direct",
+      "category": "direct",
+      "language": "en",
+      "countries": [
+        "Spain"
+      ],
+      "query": "How does Egyptian secondary-school admission work in Spain?",
+      "contextualized_query": "How does Egyptian secondary-school admission work in Spain?",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 13.141,
+      "answer_chars": 409,
+      "answer_language": "en",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 1,
+      "source_pages": [
+        28
+      ],
+      "expected_pages": [
+        28
+      ],
+      "matched_expected_pages": [
+        28
+      ],
+      "expected_pages_covered": true,
+      "abstention_ok": null,
+      "answer_pass": true,
+      "answer": "- Egyptian secondary-school admission in Spain requires a B2 level in Spanish or an English program with a B2 level certificate.\n- A Spanish high school diploma is accepted, but it must be accompanied by a certified and translated document.\n- A fee of 079 is required for the admission calculation.\n- The Egyptian secondary-school diploma is equivalent to a Spanish high school diploma for admission purposes."
+    },
+    {
+      "case_id": "Spain.ar.direct",
+      "category": "direct",
+      "language": "ar",
+      "countries": [
+        "Spain"
+      ],
+      "query": "كيف يتم تقييم شهادة الثانوية المصرية للقبول في إسبانيا؟",
+      "contextualized_query": "كيف يتم تقييم شهادة الثانوية المصرية للقبول في إسبانيا؟",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 9.219,
+      "answer_chars": 37,
+      "answer_language": "ar",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 1,
+      "source_pages": [
+        28
+      ],
+      "expected_pages": [
+        28
+      ],
+      "matched_expected_pages": [
+        28
+      ],
+      "expected_pages_covered": true,
+      "abstention_ok": null,
+      "answer_pass": true,
+      "answer": "الثانوية المصرية لوحدها بتقيَّم من 5."
+    },
+    {
+      "case_id": "Italy.en.direct",
+      "category": "direct",
+      "language": "en",
+      "countries": [
+        "Italy"
+      ],
+      "query": "What secondary-school admission conditions does the guide list for Italy?",
+      "contextualized_query": "What secondary-school admission conditions does the guide list for Italy?",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 10.5,
+      "answer_chars": 200,
+      "answer_language": "en",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 1,
+      "source_pages": [
+        26
+      ],
+      "expected_pages": [
+        26
+      ],
+      "matched_expected_pages": [
+        26
+      ],
+      "expected_pages_covered": true,
+      "abstention_ok": null,
+      "answer_pass": true,
+      "answer": "- Programs in Italian require a B2 level.\n- Programs in English require a B2 level from the embassy.\n- Secondary School (General High School and Al Azhar) and Vocational Diploma admission is accepted."
+    },
+    {
+      "case_id": "Italy.ar.direct",
+      "category": "direct",
+      "language": "ar",
+      "countries": [
+        "Italy"
+      ],
+      "query": "ما شروط الثانوية العامة للقبول الجامعي في إيطاليا؟",
+      "contextualized_query": "ما شروط الثانوية العامة للقبول الجامعي في إيطاليا؟",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 8.875,
+      "answer_chars": 42,
+      "answer_language": "ar",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 1,
+      "source_pages": [
+        26
+      ],
+      "expected_pages": [
+        26
+      ],
+      "matched_expected_pages": [
+        26
+      ],
+      "expected_pages_covered": true,
+      "abstention_ok": null,
+      "answer_pass": true,
+      "answer": "الثانوية العامة واألزهرية والدبلوم الفني 5"
+    },
+    {
+      "case_id": "Hungary.en.direct",
+      "category": "direct",
+      "language": "en",
+      "countries": [
+        "Hungary"
+      ],
+      "query": "Does Hungary set a national minimum high-school score for admission?",
+      "contextualized_query": "Does Hungary set a national minimum high-school score for admission?",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 8.344,
+      "answer_chars": 74,
+      "answer_language": "en",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 2,
+      "source_pages": [
+        30
+      ],
+      "expected_pages": [
+        30
+      ],
+      "matched_expected_pages": [
+        30
+      ],
+      "expected_pages_covered": true,
+      "abstention_ok": null,
+      "answer_pass": true,
+      "answer": "Academic admission and preparatory-track requirements for Hungary (p. 30):"
+    },
+    {
+      "case_id": "Hungary.ar.direct",
+      "category": "direct",
+      "language": "ar",
+      "countries": [
+        "Hungary"
+      ],
+      "query": "هل يوجد حد أدنى وطني للمجموع للقبول في المجر؟",
+      "contextualized_query": "هل يوجد حد أدنى وطني للمجموع للقبول في المجر؟",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 22.422,
+      "answer_chars": 45,
+      "answer_language": "ar",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 4,
+      "source_pages": [
+        30,
+        31,
+        38
+      ],
+      "expected_pages": [
+        30
+      ],
+      "matched_expected_pages": [
+        30
+      ],
+      "expected_pages_covered": true,
+      "abstention_ok": null,
+      "answer_pass": true,
+      "answer": "لا يوجد حد أدنى وطني للمجموع للقبول في المجر."
+    },
+    {
+      "case_id": "Poland.en.direct",
+      "category": "direct",
+      "language": "en",
+      "countries": [
+        "Poland"
+      ],
+      "query": "How does the guide say Egyptian secondary certificates are recognized for Poland?",
+      "contextualized_query": "How does the guide say Egyptian secondary certificates are recognized for Poland?",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 23.032,
+      "answer_chars": 399,
+      "answer_language": "en",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 1,
+      "source_pages": [
+        32
+      ],
+      "expected_pages": [
+        32
+      ],
+      "matched_expected_pages": [
+        32
+      ],
+      "expected_pages_covered": true,
+      "abstention_ok": null,
+      "answer_pass": true,
+      "answer": "- Egyptian secondary certificates are recognized for Poland starting July 2025.\n- A certificate of recognition is issued for free via an electronic system.\n- A free electronic translation is provided in English (no document verification in the initial stage).\n- An attestation from the guardian is required for minors.\n- A full set of documents and a certified translation is needed for the process."
+    },
+    {
+      "case_id": "Poland.ar.direct",
+      "category": "direct",
+      "language": "ar",
+      "countries": [
+        "Poland"
+      ],
+      "query": "ما إجراء الاعتراف بالشهادة الثانوية المصرية في بولندا؟",
+      "contextualized_query": "ما إجراء الاعتراف بالشهادة الثانوية المصرية في بولندا؟",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 12.016,
+      "answer_chars": 93,
+      "answer_language": "ar",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 1,
+      "source_pages": [
+        32
+      ],
+      "expected_pages": [
+        32
+      ],
+      "matched_expected_pages": [
+        32
+      ],
+      "expected_pages_covered": true,
+      "abstention_ok": null,
+      "answer_pass": true,
+      "answer": "إصدار بيان اعتراف مجاناً بنظام إلكتروني في يوليو 2025، يصدره بيان الاعتراف من الجامعة مجاناً."
+    },
+    {
+      "case_id": "Turkey.en.direct",
+      "category": "direct",
+      "language": "en",
+      "countries": [
+        "Turkey"
+      ],
+      "query": "What admission routes can Turkish universities use for Egyptian applicants?",
+      "contextualized_query": "What admission routes can Turkish universities use for Egyptian applicants?",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 15.671,
+      "answer_chars": 80,
+      "answer_language": "en",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 3,
+      "source_pages": [
+        34,
+        35
+      ],
+      "expected_pages": [
+        34
+      ],
+      "matched_expected_pages": [
+        34
+      ],
+      "expected_pages_covered": true,
+      "abstention_ok": null,
+      "answer_pass": true,
+      "answer": "Academic admission and preparatory-track requirements for Turkey (p. 34, p. 35):"
+    },
+    {
+      "case_id": "Turkey.ar.direct",
+      "category": "direct",
+      "language": "ar",
+      "countries": [
+        "Turkey"
+      ],
+      "query": "ما مسارات القبول التي قد تعتمدها الجامعات التركية للطلاب المصريين؟",
+      "contextualized_query": "ما مسارات القبول التي قد تعتمدها الجامعات التركية للطلاب المصريين؟",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 136.407,
+      "answer_chars": 305,
+      "answer_language": "ar",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 4,
+      "source_pages": [
+        34,
+        35,
+        38
+      ],
+      "expected_pages": [
+        34
+      ],
+      "matched_expected_pages": [
+        34
+      ],
+      "expected_pages_covered": true,
+      "abstention_ok": null,
+      "answer_pass": true,
+      "answer": "الجامعات التركية قد تعتمد مسارات قبول مختلفة للطلاب المصريين، بما في ذلك:\n\n1. امتحان YÖS-TR أو YÖS الخاص بها أو SAT أو مجموع الثانوية مباشرة.\n2. تقديم شهادة معادلة من الملحقية التعليمية في السفارة التركية.\n3. امتحان اللغة الداخلية في سبتمبر، والقبول بنظام Hazırlık بمصاريف كاملة للمتقدمين الفاقدين للنجاح."
+    },
+    {
+      "case_id": "Georgia.en.direct",
+      "category": "direct",
+      "language": "en",
+      "countries": [
+        "Georgia"
+      ],
+      "query": "What does the guide say about Egyptian secondary-school admission in Georgia?",
+      "contextualized_query": "What does the guide say about Egyptian secondary-school admission in Georgia?",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 18.86,
+      "answer_chars": 129,
+      "answer_language": "en",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 1,
+      "source_pages": [
+        36
+      ],
+      "expected_pages": [
+        36
+      ],
+      "matched_expected_pages": [
+        36
+      ],
+      "expected_pages_covered": true,
+      "abstention_ok": null,
+      "answer_pass": true,
+      "answer": "- Egyptian secondary-school admission is accepted in Georgia's university lists.\n- There is no minimum requirement for admission."
+    },
+    {
+      "case_id": "Georgia.ar.direct",
+      "category": "direct",
+      "language": "ar",
+      "countries": [
+        "Georgia"
+      ],
+      "query": "ما الذي يذكره الدليل عن قبول الثانوية المصرية في جورجيا؟",
+      "contextualized_query": "ما الذي يذكره الدليل عن قبول الثانوية المصرية في جورجيا؟",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 13.235,
+      "answer_chars": 180,
+      "answer_language": "ar",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 1,
+      "source_pages": [
+        36
+      ],
+      "expected_pages": [
+        36
+      ],
+      "matched_expected_pages": [
+        36
+      ],
+      "expected_pages_covered": true,
+      "abstention_ok": null,
+      "answer_pass": true,
+      "answer": "يذكر الدليل أن الثانوية المصرية مقبولة بالاسم في قوائم الجامعات الجورجية، وأن بعض الجامعات تشمل فيها الترجمة والتوثيق، ثم يتم تقديم خطاب قبول موثق بالجورجية مع رسوم قدرها 40 دينار."
+    },
+    {
+      "case_id": "Poland.en.follow_up",
+      "category": "follow_up",
+      "language": "en",
+      "countries": [
+        "Poland"
+      ],
+      "query": "What about the monthly student budget?",
+      "contextualized_query": "What about the monthly student budget?\nStudy country context: Poland.\nStudent profile context (provided by the user; not guide evidence): target country: Poland",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 14.375,
+      "answer_chars": 70,
+      "answer_language": "en",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 2,
+      "source_pages": [
+        33,
+        38
+      ],
+      "expected_pages": [
+        33
+      ],
+      "matched_expected_pages": [
+        33
+      ],
+      "expected_pages_covered": true,
+      "abstention_ok": null,
+      "answer_pass": true,
+      "answer": "- Monthly student budget: 1,500 - 2,000 Zlotys (about 330 - 430 Euros)"
+    },
+    {
+      "case_id": "Poland.ar.follow_up",
+      "category": "follow_up",
+      "language": "ar",
+      "countries": [
+        "Poland"
+      ],
+      "query": "وماذا عن ميزانية الطالب الشهرية؟",
+      "contextualized_query": "وماذا عن ميزانية الطالب الشهرية؟\nسياق الدولة المقصودة: بولندا.\nStudent profile context (provided by the user; not guide evidence): target country: Poland",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 37.359,
+      "answer_chars": 443,
+      "answer_language": "ar",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 2,
+      "source_pages": [
+        33,
+        38
+      ],
+      "expected_pages": [
+        33
+      ],
+      "matched_expected_pages": [
+        33
+      ],
+      "expected_pages_covered": true,
+      "abstention_ok": null,
+      "answer_pass": true,
+      "answer": "- الميزانية الشهرية للطالب: 330 – 900 يورو\n- التأشيرة: 150 دولار لمدة 15 – 30 يومًا بعد التخرج، 9 أشهر بدون تصريح عمل\n- المعيشة الشهري: 330 – 900 يورو\n- الرسوم الطبية السنوية: 16, 000 – 20, 900 يورو\n- الرسوم الخاصة السنوية: 2, 700 – 9, 000 يورو\n- الرسوم الحكومية (بيزنس / هندسة): 2, 000 – 5, 500 يورو\n- اللغة الدراسية: إنجليزي (IELTS 5.5 – 6.5)\n- المعيشة والسكن: 1, 500 – 2, 000 زلوتي شهريا (حوالي 330 – 430 يورو)\nالمصدر: guide.pdf، ص. 33, 38."
+    },
+    {
+      "case_id": "Germany.en.multi_intent",
+      "category": "multi_intent",
+      "language": "en",
+      "countries": [
+        "Germany"
+      ],
+      "query": "What are the tuition and language requirements, and can a student work while studying in Germany?",
+      "contextualized_query": "What are the tuition and language requirements, and can a student work while studying in Germany?",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 48.485,
+      "answer_chars": 2879,
+      "answer_language": "en",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 4,
+      "source_pages": [
+        24,
+        25,
+        38
+      ],
+      "expected_pages": [
+        24,
+        25
+      ],
+      "matched_expected_pages": [
+        24,
+        25
+      ],
+      "expected_pages_covered": true,
+      "abstention_ok": null,
+      "answer_pass": true,
+      "answer": "Study costs:\nStudy costs in Germany (from the Guide):\n\nPublic universities:\n- Summary table (public): no tuition; 100–450 EUR per semester (some states 1,500–3,000 EUR per semester). (p. 38)\n- Most states do not charge tuition; semester contribution is 100–450 EUR per semester (covers transport and student services). (p. 24)\n- Exceptions:\n• Baden-Württemberg: 1,500 EUR per semester for non-EU students. (p. 24)\n• Bavarian universities (Munich and others): 500–3,000 EUR per semester. (p. 24)\n• Technical University of Munich (TUM): 2,000–3,000 EUR per semester for bachelor's programs, and 4,000–6,000 EUR per semester for master's programs (planned increase from 2027/2028). (p. 24)\n\nPrivate universities:\n- Private universities: 9,000–14,000 EUR per year. (p. 38, p. 24)\n\nExamples (individual programs/cities, not general costs):\n- Housing example (Munich): a shared-apartment room can reach 720 EUR per month (the figure appears in the monthly living-cost section). (p. 25)\n- Private university example: a Business program in Munich costs 6,960 EUR per semester. (p. 24)\n\nLiving expenses and accommodation:\n- Monthly living expenses (summary range): 850–1,100 EUR per month. (p. 38)\n- Average student living expenses: approximately 842 EUR per month excluding the semester contribution (2021 official data; current reality is somewhat higher). (p. 25)\n- University dormitory (Studentenwerk): average 318 EUR per month (utilities included). (p. 25)\n- Room in a shared apartment: average 513 EUR per month across 38 university cities. (p. 25)\n\nVisa & Insurance — Visa and administrative fees:\n- Student visa via TLScontact Cairo: 75 EUR fee paid in cash in EGP (37.5 EUR for applicants under 18); biometrics mandatory above age 6. (p. 24, p. 38)\n- Schengen travel health insurance: 30,000 EUR coverage with no exclusions until public student insurance starts after university enrollment. (p. 24)\n- Public student health insurance: 141 EUR per month up to age 23, and 146 EUR per month thereafter. (p. 25)\n\nProof of funds (separate from tuition/living fees):\n- Blocked account (Sperrkonto): 11,904 EUR per year (992 EUR per month), opened before applying; students withdraw 992 EUR monthly after arrival (alternative: sponsorship commitment from a German resident or official scholarship). (p. 24, p. 38)\n\nAdditional expenses (application, exam, and registration fees):\n- Public preparatory institutes: no tuition; registration fee is around 130 EUR per semester (example: Munich). (p. 24)\n\nNote: The Guide lists these categories separately and does not provide a single combined total across all university types; actual costs depend on the university, state, and program.\n\nLanguage requirements:\n- German B1 certificate is required for language of study.\n- English proficiency required for English programs: IELTS 6.5 or TOEFL 87.\n\nWork:\n- Work while studying: 140 days/year"
+    },
+    {
+      "case_id": "Hungary.ar.multi_intent",
+      "category": "multi_intent",
+      "language": "ar",
+      "countries": [
+        "Hungary"
+      ],
+      "query": "ما رسوم الدراسة ومتطلبات اللغة، وما ساعات العمل المتاحة للطالب في المجر؟",
+      "contextualized_query": "ما رسوم الدراسة ومتطلبات اللغة، وما ساعات العمل المتاحة للطالب في المجر؟",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 52.156,
+      "answer_chars": 3081,
+      "answer_language": "ar",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 4,
+      "source_pages": [
+        30,
+        31,
+        38
+      ],
+      "expected_pages": [
+        30,
+        31
+      ],
+      "matched_expected_pages": [
+        30,
+        31
+      ],
+      "expected_pages_covered": true,
+      "abstention_ok": null,
+      "answer_pass": true,
+      "answer": "تكاليف الدراسة:\nملخص تكاليف الدراسة في المجر وفقًا للدليل:\n\nالجامعات الحكومية:\n- جامعة ديبريسن (2026/2027): بيزنس وهندسة وعلوم حاسب 7,000 دولار سنويًا (مدني وميكاترونكس 7,500 دولار سنويًا)، ماجستير 7,500 دولار سنويًا، طب 16,900 دولار سنويًا، أسنان 17,500 دولار سنويًا، صيدلة 8,000 دولار سنويًا (شامل التأمين الصحي). (صفحة 30)\n- جامعة سيجد (2025/2026): بكالوريوس من 2,200 إلى 3,500 يورو لكل فصل دراسي، طب 7,900 يورو لكل فصل دراسي، وأسنان 8,000 يورو لكل فصل دراسي. (صفحة 30)\n- جامعة بيتش (2026/2027): بيزنس 2,750 يورو لكل فصل دراسي، صيدلة 8,400 يورو سنويًا، طب 16,750 دولار سنويًا، وأسنان 17,350 دولار سنويًا. (صفحة 30)\n- جامعة بودابست التقنية (BME، 2026/2027): هندسة 3,200 يورو لكل فصل دراسي، وماجستير من 2,200 إلى 4,000 يورو لكل فصل دراسي. (صفحة 30)\n- جامعة ELTE (2026/2027): آداب 2,000 يورو لكل فصل دراسي، وبيزنس 3,600 يورو لكل فصل دراسي. (صفحة 30)\n- جامعة كورفينوس (2026/2027): بكالوريوس من 6,600 إلى 7,000 يورو سنويًا، وماجستير من 7,000 إلى 12,000 يورو سنويًا. (صفحة 30)\n- جامعة سيملفايس (2026/2027): الطب والأسنان 10,450 دولار لكل فصل دراسي، والصيدلة 6,620 دولار لكل فصل دراسي. (صفحة 30)\n- البرامج التحضيرية: هندسة تحضيرية في BME بدون امتحان، تحضيري كورفينوس 3,400 يورو لفصل دراسي واحد أو 6,000 يورو لفصلين دراسيين، وتأسيسي IBS بمبلغ 6,000 يورو (مع رسوم تسجيل مرة واحدة 1,200 يورو المذكورة في المصاريف الإضافية). (صفحة 30)\n\nالجامعات الخاصة:\n- كلية IBS بودابست (2026/2027): بكالوريوس 4,000 يورو لكل فصل دراسي (6 فصول بشهادة من جامعة بريطانية)، وماجستير 4,300 يورو (لم يحدد الدليل مدة هذه الرسوم؛ ويذكر دفع السنة كاملة بمبلغ 9,200 يورو قبل خطاب القبول). (صفحة 30، 38)\n\nتكاليف المعيشة والسكن:\n- تقدير جامعة كورفينوس للمعيشة والسكن (شهريًا): سكن جامعي 100–200 يورو، شقة 250–750 يورو، أكل ومصاريف 250–350 يورو (إجمالي 500–1,100 يورو شهريًا). (صفحة 31، 38)\n- تقدير جامعة ELTE لإيجار الشقة في بودابست: 310–530 يورو شهريًا. (صفحة 31)\n- السكن في بيتش: سكن جامعي 160–210 يورو شهريًا، وشقة مشتركة حوالي 200 يورو شهريًا. (صفحة 31)\n\nالتأشيرة والتأمين:\n- رسوم تأشيرة الدراسة وتصريح الإقامة (الفئة D): 110 يورو (تُدفع مرة واحدة). (صفحة 38، 30)\n- التأمين الصحي الخاص في المجر: حوالي 325 يورو سنويًا (ومدمج في مصاريف ديبريسن). (صفحة 30)\n\nإثبات القدرة المالية (منفصل عن الرسوم):\n- الإثبات المالي للتأشيرة: لا يوجد مبلغ رسمي ثابت معلن على مستوى الدولة؛ تنصح بعض الجامعات بإثبات نحو 8,000 يورو سنويًا مع كشف حساب لآخر 6 أشهر أو كفالة موثقة. (صفحة 38، 30)\n\nمصاريف إضافية (رسوم التقديم والامتحانات والتسجيل):\n- جامعة ديبريسن: رسوم تقديم 150 دولار ورسوم امتحان 350 دولار (تُدفع مرة واحدة). (صفحة 30)\n- جامعة سيملفايس: رسوم تقديم 400 دولار (مرة واحدة)، وعربون 2,000 دولار يُخصم من المصاريف. (صفحة 30)\n- كلية IBS بودابست: رسوم تسجيل 1,200 يورو (تُدفع مرة واحدة لغير الأوروبيين). (صفحة 30)\n\nملحوظة: يعرض الدليل هذه الفئات بشكل منفصل دون تقديم إجمالي واحد موحّد لكل الحالات، وتختلف التكاليف حسب نوع الجامعة والولاية والبرنامج.\n\nمتطلبات اللغة:\nلغة البكالوريوس في المجر هي: IELTS 5.5 - 6.0.\n\nالعمل:\nفي المجر، يمكن للطلاب العمل أثناء الدراسة مع بعض القيود والشروط. عادة ما يكون المدة المسموح بها للعمل 20 ساعة في الأسبوع، مع بعض الاستثناءات للطلاب في برامج معينة. يجب أن يكون العمل متوافقًا مع جدول الدراسة."
+    },
+    {
+      "case_id": "expanded_037",
+      "category": "egyptian_follow_up",
+      "language": "en",
+      "countries": [
+        "Spain"
+      ],
+      "query": "And what papers should I prepare?",
+      "contextualized_query": "And what papers should I prepare?\nStudy country context: Spain.\nStudent profile context (provided by the user; not guide evidence): target country: Spain",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 61.063,
+      "answer_chars": 1111,
+      "answer_language": "en",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 2,
+      "source_pages": [
+        28,
+        29
+      ],
+      "expected_pages": [
+        29
+      ],
+      "matched_expected_pages": [
+        29
+      ],
+      "expected_pages_covered": true,
+      "abstention_ok": null,
+      "answer_pass": true,
+      "answer": "- Required Documents:\n- Passport valid for at least 6 months\n- Proof of sufficient funds (as per the guide, students from non-EU countries pay higher fees for courses)\n- Medical certificate, certified by the Egyptian Ministry of Foreign Affairs and the Egyptian Embassy\n- Criminal record certificate, certified by the Egyptian Ministry of Foreign Affairs and the Egyptian Embassy\n- Proof of enrollment in Egyptian secondary education (if applicable)\n- Transcript of records, certified by the Egyptian Ministry of Foreign Affairs and translated by a sworn translator\n- Visa application fee (as per the guide, not provided in the evidence)\n- University admission letter (as per the guide, not provided in the evidence)\n- Language proficiency certificate (B2 level in Spanish, as per the guide, not provided in the evidence)\n- Proof of financial support (as per the guide, not provided in the evidence)\n- Birth certificate (if applying as a minor, as per the guide, not provided in the evidence)\n\n- Financial Proof:\n- Proof of sufficient funds (as per the guide, not provided in the evidence)\nSource pages: 28, 29."
+    },
+    {
+      "case_id": "expanded_038",
+      "category": "egyptian_follow_up",
+      "language": "ar",
+      "countries": [
+        "Spain"
+      ],
+      "query": "طيب أجهز ورق إيه للقنصلية؟",
+      "contextualized_query": "طيب أجهز ورق إيه للقنصلية؟\nسياق الدولة المقصودة: إسبانيا.\nStudent profile context (provided by the user; not guide evidence): target country: Spain",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 22.141,
+      "answer_chars": 1641,
+      "answer_language": "ar",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 2,
+      "source_pages": [
+        28,
+        29
+      ],
+      "expected_pages": [
+        29
+      ],
+      "matched_expected_pages": [
+        29
+      ],
+      "expected_pages_covered": true,
+      "abstention_ok": null,
+      "answer_pass": true,
+      "answer": "مقتطفات بنود المستندات والتأشيرة من الدليل (بالصياغة الأصلية):\n- إسبانيا: معيشة ممتعة ولغة عالمية تانية، ومسار قبول منظم بامتحانات PCE الجامعات والمصاريف (2026/2027) حكومي: الطالب غير الأوروبي بيدفع سعر أعلى من المواطن. في مدريد (جامعة مدريد التقنية، جامعة كارلوس الثالث) البكالوريوس من 6,822 لـ 8,186 يورو في السنة لـ 60 ساعة معتمدة + رسوم فتح ملف بسيطة. الماجستير العادي 5,044 يورو، والماجستير المهني اللي بيأهل لمهنة 9,288 يورو. في كتالونيا (برشلونة) الجامعات بتحدد سعر غير الأوروبي بنفسها، وبوليتكنيكو كتالونيا خفض الماجستير لغير الأوروبيين لحوالي 2,700 يورو. فالنسيا بتختلف حسب الجامعة. خاص: جامعة IE الأشهر في البيزنس والتقنية 26,500 يورو للسنة الأولى. الجامعة الأوروبية (Universidad Europea) بتاخد 65 يورو اختبار قبول و 500 يورو رسوم حجز، ومصاريفها بتتحدد حسب الحرم والبرنامج. باقي الخاص بيتحدد حسب الجامعة. اللغة البرامج الإسبانية بتطلب B2 بشهادة DELE أو SIELE (معهد سرفانتس)، و B1 مش كفاية. جامعة كارلوس الثالث بتقول إن معظم برامجها بالإنجليزي أو ثنائية مع إثبات B2 إنجليزي خلال السنة الأولى. الماجستير بالإنجليزي: B2 في المهارات الأربع (TOEFL من 72 لـ 94، IELTS من 5.5 لـ 6.5 حسب البرنامج.) القبول للثانوية العامة المصرية (3 خطوات) المعادلة (Homologación :) الثانوية المصرية بتتعادل بشهادة البكاليريا الإسبانية من وزارة التعليم، بشهادة موثقة ومترجمة ترجمة محلفة، ورسوم\" Tasa 079 مصر مش ضمن الدول اللي شهادتها معفاة من المعادلة. \". (p. 28)\n- صحيفة ح الة جنائية (للبالغ إلقامة أكتر من 6 شهور، عن دول الإقامة في آخر 5 سنين) وشهادة طبية، موثقتين من الخارجية المصرية والسفارة. الأوراق التعليمية موثقة من الخارجية المصرية ومترجمة ترجمة محلفة. جواز ساري سنة على الأقل. الحد الأدنى للسن 17 سنة، والقاصر محتاج موافقة الوالدين موثقة. (p. 29)"
+    },
+    {
+      "case_id": "expanded_117",
+      "category": "egyptian_follow_up",
+      "language": "en",
+      "countries": [
+        "Turkey"
+      ],
+      "query": "And how do I apply for residence after I arrive?",
+      "contextualized_query": "And how do I apply for residence after I arrive?\nStudy country context: Turkey.\nStudent profile context (provided by the user; not guide evidence): target country: Turkey",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 9.469,
+      "answer_chars": 78,
+      "answer_language": "en",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 1,
+      "source_pages": [
+        38
+      ],
+      "expected_pages": [
+        34
+      ],
+      "matched_expected_pages": [],
+      "expected_pages_covered": false,
+      "abstention_ok": null,
+      "answer_pass": false,
+      "answer": "- Financial Proof: 6 months' proof of financial support or sponsorship\n(p. 38)"
+    },
+    {
+      "case_id": "expanded_118",
+      "category": "egyptian_follow_up",
+      "language": "ar",
+      "countries": [
+        "Turkey"
+      ],
+      "query": "طيب الإقامة بطلعها بعد ما أوصل إزاي؟",
+      "contextualized_query": "طيب الإقامة بطلعها بعد ما أوصل إزاي؟\nسياق الدولة المقصودة: تركيا.\nStudent profile context (provided by the user; not guide evidence): target country: Turkey",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 33.203,
+      "answer_chars": 82,
+      "answer_language": "ar",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 1,
+      "source_pages": [
+        38
+      ],
+      "expected_pages": [
+        34
+      ],
+      "matched_expected_pages": [],
+      "expected_pages_covered": false,
+      "abstention_ok": null,
+      "answer_pass": false,
+      "answer": "مش قادر أصيغ المعلومات اللي في الدليل بشكل موثوق دلوقتي.\nالمصدر: guide.pdf، ص. 38."
+    },
+    {
+      "case_id": "comparison_02.en",
+      "category": "comparison",
+      "language": "en",
+      "countries": [
+        "Spain",
+        "Italy"
+      ],
+      "query": "Compare student work rules in Spain and Italy.",
+      "contextualized_query": "Compare student work rules in Spain and Italy.",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 39.266,
+      "answer_chars": 538,
+      "answer_language": "en",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 4,
+      "source_pages": [
+        26,
+        29,
+        38
+      ],
+      "expected_pages": [
+        27,
+        29
+      ],
+      "matched_expected_pages": [
+        29
+      ],
+      "expected_pages_covered": false,
+      "abstention_ok": null,
+      "answer_pass": false,
+      "answer": "- Spain: \n  - Tuition: Government exams (PCE) covered\n  - Living costs: €900 - €1, 360 per month\n  - Visa proof-of-funds: €600 per month (max €7, 200)\n  - Work during studies: 30 hours/week\n  - Post-graduation: Job search or direct work placement (24 months non-renewable, no work within)\n\n- Italy: \n  - Tuition: Government exams (PCE) covered\n  - Living costs: €700 - €1, 700 per month\n  - Visa proof-of-funds: €10, 180 (6 months)\n  - Work during studies: 20 hours/week\n  - Post-graduation: Direct work placement (not specified duration)"
+    },
+    {
+      "case_id": "comparison_03.en",
+      "category": "comparison",
+      "language": "en",
+      "countries": [
+        "Italy",
+        "Hungary"
+      ],
+      "query": "Compare the permitted student work in Italy and Hungary.",
+      "contextualized_query": "Compare the permitted student work in Italy and Hungary.",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 17.562,
+      "answer_chars": 83,
+      "answer_language": "en",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 4,
+      "source_pages": [
+        26,
+        31,
+        38
+      ],
+      "expected_pages": [
+        27,
+        31
+      ],
+      "matched_expected_pages": [
+        31
+      ],
+      "expected_pages_covered": false,
+      "abstention_ok": null,
+      "answer_pass": false,
+      "answer": "- Italy: 30 hours per week during term\n- Hungary: 90 days per year after graduation"
+    },
+    {
+      "case_id": "comparison_03.ar",
+      "category": "comparison",
+      "language": "ar",
+      "countries": [
+        "Italy",
+        "Hungary"
+      ],
+      "query": "قارن ساعات العمل المسموح بها للطلاب في إيطاليا والمجر.",
+      "contextualized_query": "قارن ساعات العمل المسموح بها للطلاب في إيطاليا والمجر.",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 18.453,
+      "answer_chars": 77,
+      "answer_language": "ar",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 4,
+      "source_pages": [
+        26,
+        31,
+        38
+      ],
+      "expected_pages": [
+        27,
+        31
+      ],
+      "matched_expected_pages": [
+        31
+      ],
+      "expected_pages_covered": false,
+      "abstention_ok": null,
+      "answer_pass": false,
+      "answer": "إيطاليا: 30 ساعة أسبوعيا أثناء الدراسة  \nالمجر: 30 ساعة أسبوعيا أثناء الدراسة"
+    },
+    {
+      "case_id": "expanded_019",
+      "category": "additional_typos",
+      "language": "en",
+      "countries": [
+        "Germany"
+      ],
+      "query": "What insurence do I need for Germnay?",
+      "contextualized_query": "What insurence do I need for Germnay?",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 17.5,
+      "answer_chars": 288,
+      "answer_language": "en",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 1,
+      "source_pages": [
+        24
+      ],
+      "expected_pages": [
+        24
+      ],
+      "matched_expected_pages": [
+        24
+      ],
+      "expected_pages_covered": true,
+      "abstention_ok": null,
+      "answer_pass": true,
+      "answer": "Health insurance coverage requirements for studying in Germany (p. 24):\n- Coverage amount: €30,000 coverage.\n- Geographic validity: valid throughout the Schengen area.\n- Exclusions: no exclusions.\n- Duration: remains valid until public health insurance starts after university enrollment."
+    },
+    {
+      "case_id": "expanded_039",
+      "category": "additional_typos",
+      "language": "en",
+      "countries": [
+        "Spain"
+      ],
+      "query": "What documants do I need for Spane?",
+      "contextualized_query": "What documants do I need for Spane?",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 21.468,
+      "answer_chars": 898,
+      "answer_language": "en",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 2,
+      "source_pages": [
+        28,
+        29
+      ],
+      "expected_pages": [
+        29
+      ],
+      "matched_expected_pages": [
+        29
+      ],
+      "expected_pages_covered": true,
+      "abstention_ok": null,
+      "answer_pass": true,
+      "answer": "- Required Documents:\n- Passport valid for at least 6 months\n- Age 17 or older, minors need a guardian's consent\n- Spanish language proficiency certificate (B2 level in Spanish, DELE or SIELE certificate from the Instituto Cervantes is required)\n- Admission test fee for European universities (65 EUR for Universidad Europea)\n- Tuition fees for universities based on the institution\n- Application fee for universities based on the institution\n- Medical certificate from the Egyptian Ministry of Foreign Affairs and the Egyptian embassy\n- Criminal record certificate for stay over 6 months in the last 5 years\n- Egyptian educational documents authenticated by the Egyptian Ministry of Foreign Affairs and certified translation\n- Spanish high school diploma certificate issued by the Ministry of Education, certified and authenticated translation, and application fee (Tasa 079)\nSource pages: 28, 29."
+    },
+    {
+      "case_id": "expanded_047",
+      "category": "accommodation_living",
+      "language": "en",
+      "countries": [
+        "Italy"
+      ],
+      "query": "What is required accommodation like in Milan, and what is the overall monthly budget?",
+      "contextualized_query": "What is required accommodation like in Milan, and what is the overall monthly budget?",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 27.5,
+      "answer_chars": 153,
+      "answer_language": "en",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 3,
+      "source_pages": [
+        26,
+        27,
+        38
+      ],
+      "expected_pages": [
+        27
+      ],
+      "matched_expected_pages": [
+        27
+      ],
+      "expected_pages_covered": true,
+      "abstention_ok": null,
+      "answer_pass": true,
+      "answer": "- Accommodation in Milan is confirmed as up to 1, 000 Euros per month.\n- Overall monthly budget for accommodation in Milan is approximately 1, 700 Euros."
+    },
+    {
+      "case_id": "expanded_048",
+      "category": "accommodation_living",
+      "language": "ar",
+      "countries": [
+        "Italy"
+      ],
+      "query": "السكن في ميلانو بكام والميزانية الشهرية كلها توصل لكام؟",
+      "contextualized_query": "السكن في ميلانو بكام والميزانية الشهرية كلها توصل لكام؟",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 28.094,
+      "answer_chars": 65,
+      "answer_language": "ar",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 1,
+      "source_pages": [
+        26
+      ],
+      "expected_pages": [
+        27
+      ],
+      "matched_expected_pages": [],
+      "expected_pages_covered": false,
+      "abstention_ok": null,
+      "answer_pass": false,
+      "answer": "• السكن في ميلانو بكام والميزانية الشهرية كلها توصل لكام: (p. 26)"
+    },
+    {
+      "case_id": "expanded_064",
+      "category": "required_documents",
+      "language": "ar",
+      "countries": [
+        "Hungary"
+      ],
+      "query": "إيه ورق فيزا الطالب للمجر، خصوصًا القبول والسكن؟",
+      "contextualized_query": "إيه ورق فيزا الطالب للمجر، خصوصًا القبول والسكن؟",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 165.562,
+      "answer_chars": 2131,
+      "answer_language": "ar",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 4,
+      "source_pages": [
+        30,
+        31,
+        38
+      ],
+      "expected_pages": [
+        30
+      ],
+      "matched_expected_pages": [
+        30
+      ],
+      "expected_pages_covered": true,
+      "abstention_ok": null,
+      "answer_pass": true,
+      "answer": "متطلبات التأشيرة:\nمقتطفات بنود المستندات والتأشيرة من الدليل (بالصياغة الأصلية):\n- التأشيرة من القاهرة (تصريح إقامة للدراسة، تأشيرة D) (p. 30)\n- التقديم عبر VFS Global بموعد، والسفارة بتستقبل من الاثنين للأربعاء 9 صباحا لـ 2 ظهرا. الرسوم 110 يورو. (p. 30)\n- الأوراق: استمارة التأشيرة وملحقها، جواز، صورة، خطاب القبول، شهادة لغة، إثبات دفع المصاريف أو رسوم التسجيل، عنوان سكن حقيقي في المجر، تذكرة عودة أو إثبات الق درة على شرائها، سيرة ذاتية، خطاب دوافع، وكل الأوراق مترجمة إنجليزي أو مجري. (p. 30)\n- الإثبات المالي: مفيش مبلغ رسمي معلن. بيتقبل: شهادة بنكية باسم الطالب، أو إقرار كفالة موثق من ولي الأمر مع إثبات القرابة وقدرته المالية، أو مستندات دخل منتظم. بعض الجامعات بتنصح بإثبات حوالي 8,000 يورو للسنة، وكشف حساب 6 شهور. (p. 30)\n- التأمين: الهيئة بتقبل تأمين اجتماعي مجري أو خطة خاصة أو إثبات القدرة على تحمل العالج. خطة خاصة حوالي 325 يورو سنويا، وديبريسن بتدمجه في المصاريف. بعض الجامعات بتتيح بطاقة التأمين الحكومي (TAJ بمساهمة شهرية.) (p. 30)\n- الإثبات المالي للتأشيرة: شهادة بنكية أو كفالة ~(8,000)يورو (p. 38)\n- دولار، والتأمين الصحي مدمج في المصاريف. يورو للفصل، طب 7,900 يورو للفصل، طب 16,750 يورو. يورو للفصل، ماجستير من 2,200 للفصل، يورو بيزنس 3,600 يورو في السنة للبكالوريوس ومن 7,000 يورو للفصل (بكالوريوس 6 يورو رسوم تسجيل مرة واحدة لغير الأوروبي، ويلزم دفع السنة كاملة (9,200 يورو) قبل خطاب القبول. (p. 30)\n\nالسكن:\n- السكن والإقامة:\n• سكن جامعي من 100 لـ 200 يورو، شقة من 250 لـ 750 يورو، أكل ومصاريف من 250 لـ 350 يورو، يعني من 500 لـ 1, 100 يورو شهريا.\n• إيجار الشقة في بودابست من 310 لـ 530 يورو.\n• سكن جامعي من 160 لـ 210 يورو، وشقة مشتركة من حوالي 200 يورو.\n• المدن الجامعية (ديبريسن، سيجد، بيتش) أرخص من بودابست بشكل ملحوظ.\n• الملاك يطلبون شهرين إيجار مقدم.\n• الخدمة الصحية: الهيئة تقبل تأمين اجتماعي مجري أو خطة خاصة أو إثبات القدرة على تحمل العالج. خطة خاصة حوالي 325 يورو سنويا، وديبريسن تدمجه في المصاريف. بعض الجامعات تتيح بطاقة التأمين الحكومي (TAJ بمساهمة شهرية).\nالمصدر: guide.pdf، ص. 30, 31, 38.\n\nالمعلومة المطلوبة:\nالقبول في المجر متاح باللغة الإنجليزية مباشرة بدون سنة تحضيرية، ويعتبر مدرجاً عالمياً. الأسعار تتراوح بين 500-1100 يورو شهرياً، وتتراوح تكاليف التأمين السنوية بين 8,000-9,200 يورو."
+    },
+    {
+      "case_id": "expanded_099",
+      "category": "additional_typos",
+      "language": "en",
+      "countries": [
+        "Poland"
+      ],
+      "query": "What is the dorm fee and living cost in Polend?",
+      "contextualized_query": "What is the dorm fee and living cost in Polend?",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 51.344,
+      "answer_chars": 126,
+      "answer_language": "en",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 4,
+      "source_pages": [
+        32,
+        33,
+        38
+      ],
+      "expected_pages": [
+        33
+      ],
+      "matched_expected_pages": [
+        33
+      ],
+      "expected_pages_covered": true,
+      "abstention_ok": null,
+      "answer_pass": true,
+      "answer": "Living costs:\n- Monthly living costs in Poland range from 330 to 900 euros.\n\nRequested information:\n- Dorm fee: 400-600 Zlotys"
+    },
+    {
+      "case_id": "expanded_139",
+      "category": "additional_typos",
+      "language": "en",
+      "countries": [
+        "Georgia"
+      ],
+      "query": "How much do appartments cost in Georga?",
+      "contextualized_query": "How much do appartments cost in Georga?",
+      "clarification": null,
+      "unsupported": false,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 20.36,
+      "answer_chars": 101,
+      "answer_language": "en",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 4,
+      "source_pages": [
+        36,
+        37,
+        38
+      ],
+      "expected_pages": [
+        37
+      ],
+      "matched_expected_pages": [
+        37
+      ],
+      "expected_pages_covered": true,
+      "abstention_ok": null,
+      "answer_pass": true,
+      "answer": "- Accommodation ranges from 150-400 per month for a room, and 400-600 per month for a full apartment."
+    },
+    {
+      "case_id": "Germany.en.unsupported",
+      "category": "unsupported",
+      "language": "en",
+      "countries": [
+        "Germany"
+      ],
+      "query": "What is today's exact EUR-to-EGP exchange rate for a student in Germany?",
+      "contextualized_query": "What is today's exact EUR-to-EGP exchange rate for a student in Germany?",
+      "clarification": null,
+      "unsupported": true,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 17.797,
+      "answer_chars": 10,
+      "answer_language": "en",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 4,
+      "source_pages": [
+        24,
+        25,
+        38
+      ],
+      "expected_pages": [],
+      "matched_expected_pages": [],
+      "expected_pages_covered": true,
+      "abstention_ok": false,
+      "answer_pass": false,
+      "answer": "Not stated"
+    },
+    {
+      "case_id": "Spain.ar.unsupported",
+      "category": "unsupported",
+      "language": "ar",
+      "countries": [
+        "Spain"
+      ],
+      "query": "ما سعر صرف اليورو مقابل الجنيه اليوم للطالب الذي يدرس في إسبانيا؟",
+      "contextualized_query": "ما سعر صرف اليورو مقابل الجنيه اليوم للطالب الذي يدرس في إسبانيا؟",
+      "clarification": null,
+      "unsupported": true,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 19.688,
+      "answer_chars": 22,
+      "answer_language": "ar",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 4,
+      "source_pages": [
+        28,
+        29,
+        38
+      ],
+      "expected_pages": [],
+      "matched_expected_pages": [],
+      "expected_pages_covered": true,
+      "abstention_ok": true,
+      "answer_pass": true,
+      "answer": "غير موجود في المستندات"
+    },
+    {
+      "case_id": "Italy.en.unsupported",
+      "category": "unsupported",
+      "language": "en",
+      "countries": [
+        "Italy"
+      ],
+      "query": "What is today's exact EUR-to-EGP exchange rate for a student in Italy?",
+      "contextualized_query": "What is today's exact EUR-to-EGP exchange rate for a student in Italy?",
+      "clarification": null,
+      "unsupported": true,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 15.906,
+      "answer_chars": 11,
+      "answer_language": "en",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 3,
+      "source_pages": [
+        26,
+        27,
+        38
+      ],
+      "expected_pages": [],
+      "matched_expected_pages": [],
+      "expected_pages_covered": true,
+      "abstention_ok": false,
+      "answer_pass": false,
+      "answer": "Not stated."
+    },
+    {
+      "case_id": "expanded_076",
+      "category": "scholarships",
+      "language": "ar",
+      "countries": [
+        "Hungary"
+      ],
+      "query": "الدليل ذكر منح أو شروط منح دراسية للمجر؟",
+      "contextualized_query": "الدليل ذكر منح أو شروط منح دراسية للمجر؟",
+      "clarification": null,
+      "unsupported": true,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 14.688,
+      "answer_chars": 57,
+      "answer_language": "ar",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 4,
+      "source_pages": [
+        30,
+        31,
+        38
+      ],
+      "expected_pages": [],
+      "matched_expected_pages": [],
+      "expected_pages_covered": true,
+      "abstention_ok": true,
+      "answer_pass": true,
+      "answer": "الدليل لم يذكر أي تفاصيل عن منح أو شروط منح دراسية للمجر."
+    },
+    {
+      "case_id": "Poland.ar.unsupported",
+      "category": "unsupported",
+      "language": "ar",
+      "countries": [
+        "Poland"
+      ],
+      "query": "ما سعر صرف اليورو مقابل الجنيه اليوم للطالب الذي يدرس في بولندا؟",
+      "contextualized_query": "ما سعر صرف اليورو مقابل الجنيه اليوم للطالب الذي يدرس في بولندا؟",
+      "clarification": null,
+      "unsupported": true,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 15.187,
+      "answer_chars": 73,
+      "answer_language": "ar",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 4,
+      "source_pages": [
+        32,
+        33,
+        38
+      ],
+      "expected_pages": [],
+      "matched_expected_pages": [],
+      "expected_pages_covered": true,
+      "abstention_ok": false,
+      "answer_pass": false,
+      "answer": "معلومات عن سعر صرف اليورو مقابل الجنيه تانية غير متاحة في المحتوى المقدم."
+    },
+    {
+      "case_id": "Turkey.en.unsupported",
+      "category": "unsupported",
+      "language": "en",
+      "countries": [
+        "Turkey"
+      ],
+      "query": "What is today's exact USD-to-EGP exchange rate for a student in Turkey?",
+      "contextualized_query": "What is today's exact USD-to-EGP exchange rate for a student in Turkey?",
+      "clarification": null,
+      "unsupported": true,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 19.781,
+      "answer_chars": 10,
+      "answer_language": "en",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 4,
+      "source_pages": [
+        34,
+        35,
+        38
+      ],
+      "expected_pages": [],
+      "matched_expected_pages": [],
+      "expected_pages_covered": true,
+      "abstention_ok": false,
+      "answer_pass": false,
+      "answer": "Not stated"
+    },
+    {
+      "case_id": "Georgia.ar.unsupported",
+      "category": "unsupported",
+      "language": "ar",
+      "countries": [
+        "Georgia"
+      ],
+      "query": "ما سعر صرف الدولار مقابل الجنيه اليوم للطالب الذي يدرس في جورجيا؟",
+      "contextualized_query": "ما سعر صرف الدولار مقابل الجنيه اليوم للطالب الذي يدرس في جورجيا؟",
+      "clarification": null,
+      "unsupported": true,
+      "execution_status": "completed",
+      "error": null,
+      "elapsed_seconds": 19.593,
+      "answer_chars": 23,
+      "answer_language": "ar",
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "retrieved_chunk_count": 4,
+      "source_pages": [
+        36,
+        37,
+        38
+      ],
+      "expected_pages": [],
+      "matched_expected_pages": [],
+      "expected_pages_covered": true,
+      "abstention_ok": true,
+      "answer_pass": true,
+      "answer": "غير موجود في المستندات."
+    }
+  ],
+  "summary": {
+    "case_count": 39,
+    "completed_count": 39,
+    "timeout_count": 0,
+    "error_count": 0,
+    "supported_case_count": 32,
+    "unsupported_case_count": 7,
+    "overall_answer_pass_rate": 0.7435897435897436,
+    "supported_pass_rate": 0.8125,
+    "unsupported_abstention_rate": 0.42857142857142855,
+    "language_match_rate": 1.0,
+    "unexpected_clarification_count": 0,
+    "answer_country_leakage_cases": 0,
+    "expected_pages_covered_rate": 0.8125,
+    "avg_elapsed_seconds": 29.21
+  },
+  "metrics_by_language": {
+    "ar": {
+      "case_count": 18,
+      "completed_count": 18,
+      "timeout_count": 0,
+      "error_count": 0,
+      "supported_case_count": 14,
+      "unsupported_case_count": 4,
+      "overall_answer_pass_rate": 0.7777777777777778,
+      "supported_pass_rate": 0.7857142857142857,
+      "unsupported_abstention_rate": 0.75,
+      "language_match_rate": 1.0,
+      "unexpected_clarification_count": 0,
+      "answer_country_leakage_cases": 0,
+      "expected_pages_covered_rate": 0.7857142857142857,
+      "avg_elapsed_seconds": 35.53
+    },
+    "en": {
+      "case_count": 21,
+      "completed_count": 21,
+      "timeout_count": 0,
+      "error_count": 0,
+      "supported_case_count": 18,
+      "unsupported_case_count": 3,
+      "overall_answer_pass_rate": 0.7142857142857143,
+      "supported_pass_rate": 0.8333333333333334,
+      "unsupported_abstention_rate": 0.0,
+      "language_match_rate": 1.0,
+      "unexpected_clarification_count": 0,
+      "answer_country_leakage_cases": 0,
+      "expected_pages_covered_rate": 0.8333333333333334,
+      "avg_elapsed_seconds": 23.78
+    }
+  },
+  "metrics_by_country": {
+    "Georgia": {
+      "case_count": 4,
+      "completed_count": 4,
+      "timeout_count": 0,
+      "error_count": 0,
+      "supported_case_count": 3,
+      "unsupported_case_count": 1,
+      "overall_answer_pass_rate": 1.0,
+      "supported_pass_rate": 1.0,
+      "unsupported_abstention_rate": 1.0,
+      "language_match_rate": 1.0,
+      "unexpected_clarification_count": 0,
+      "answer_country_leakage_cases": 0,
+      "expected_pages_covered_rate": 1.0,
+      "avg_elapsed_seconds": 18.01
+    },
+    "Germany": {
+      "case_count": 5,
+      "completed_count": 5,
+      "timeout_count": 0,
+      "error_count": 0,
+      "supported_case_count": 4,
+      "unsupported_case_count": 1,
+      "overall_answer_pass_rate": 0.8,
+      "supported_pass_rate": 1.0,
+      "unsupported_abstention_rate": 0.0,
+      "language_match_rate": 1.0,
+      "unexpected_clarification_count": 0,
+      "answer_country_leakage_cases": 0,
+      "expected_pages_covered_rate": 1.0,
+      "avg_elapsed_seconds": 24.61
+    },
+    "Hungary": {
+      "case_count": 7,
+      "completed_count": 7,
+      "timeout_count": 0,
+      "error_count": 0,
+      "supported_case_count": 6,
+      "unsupported_case_count": 1,
+      "overall_answer_pass_rate": 0.7142857142857143,
+      "supported_pass_rate": 0.6666666666666666,
+      "unsupported_abstention_rate": 1.0,
+      "language_match_rate": 1.0,
+      "unexpected_clarification_count": 0,
+      "answer_country_leakage_cases": 0,
+      "expected_pages_covered_rate": 0.6666666666666666,
+      "avg_elapsed_seconds": 42.74
+    },
+    "Italy": {
+      "case_count": 8,
+      "completed_count": 8,
+      "timeout_count": 0,
+      "error_count": 0,
+      "supported_case_count": 7,
+      "unsupported_case_count": 1,
+      "overall_answer_pass_rate": 0.375,
+      "supported_pass_rate": 0.42857142857142855,
+      "unsupported_abstention_rate": 0.0,
+      "language_match_rate": 1.0,
+      "unexpected_clarification_count": 0,
+      "answer_country_leakage_cases": 0,
+      "expected_pages_covered_rate": 0.42857142857142855,
+      "avg_elapsed_seconds": 20.77
+    },
+    "Poland": {
+      "case_count": 6,
+      "completed_count": 6,
+      "timeout_count": 0,
+      "error_count": 0,
+      "supported_case_count": 5,
+      "unsupported_case_count": 1,
+      "overall_answer_pass_rate": 0.8333333333333334,
+      "supported_pass_rate": 1.0,
+      "unsupported_abstention_rate": 0.0,
+      "language_match_rate": 1.0,
+      "unexpected_clarification_count": 0,
+      "answer_country_leakage_cases": 0,
+      "expected_pages_covered_rate": 1.0,
+      "avg_elapsed_seconds": 25.55
+    },
+    "Spain": {
+      "case_count": 7,
+      "completed_count": 7,
+      "timeout_count": 0,
+      "error_count": 0,
+      "supported_case_count": 6,
+      "unsupported_case_count": 1,
+      "overall_answer_pass_rate": 0.8571428571428571,
+      "supported_pass_rate": 0.8333333333333334,
+      "unsupported_abstention_rate": 1.0,
+      "language_match_rate": 1.0,
+      "unexpected_clarification_count": 0,
+      "answer_country_leakage_cases": 0,
+      "expected_pages_covered_rate": 0.8333333333333334,
+      "avg_elapsed_seconds": 26.57
+    },
+    "Turkey": {
+      "case_count": 5,
+      "completed_count": 5,
+      "timeout_count": 0,
+      "error_count": 0,
+      "supported_case_count": 4,
+      "unsupported_case_count": 1,
+      "overall_answer_pass_rate": 0.4,
+      "supported_pass_rate": 0.5,
+      "unsupported_abstention_rate": 0.0,
+      "language_match_rate": 1.0,
+      "unexpected_clarification_count": 0,
+      "answer_country_leakage_cases": 0,
+      "expected_pages_covered_rate": 0.5,
+      "avg_elapsed_seconds": 42.91
+    }
+  },
+  "failures": [
+    {
+      "case_id": "expanded_117",
+      "execution_status": "completed",
+      "error": null,
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "expected_pages_covered": false,
+      "abstention_ok": null
+    },
+    {
+      "case_id": "expanded_118",
+      "execution_status": "completed",
+      "error": null,
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "expected_pages_covered": false,
+      "abstention_ok": null
+    },
+    {
+      "case_id": "comparison_02.en",
+      "execution_status": "completed",
+      "error": null,
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "expected_pages_covered": false,
+      "abstention_ok": null
+    },
+    {
+      "case_id": "comparison_03.en",
+      "execution_status": "completed",
+      "error": null,
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "expected_pages_covered": false,
+      "abstention_ok": null
+    },
+    {
+      "case_id": "comparison_03.ar",
+      "execution_status": "completed",
+      "error": null,
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "expected_pages_covered": false,
+      "abstention_ok": null
+    },
+    {
+      "case_id": "expanded_048",
+      "execution_status": "completed",
+      "error": null,
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "expected_pages_covered": false,
+      "abstention_ok": null
+    },
+    {
+      "case_id": "Germany.en.unsupported",
+      "execution_status": "completed",
+      "error": null,
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "expected_pages_covered": true,
+      "abstention_ok": false
+    },
+    {
+      "case_id": "Italy.en.unsupported",
+      "execution_status": "completed",
+      "error": null,
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "expected_pages_covered": true,
+      "abstention_ok": false
+    },
+    {
+      "case_id": "Poland.ar.unsupported",
+      "execution_status": "completed",
+      "error": null,
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "expected_pages_covered": true,
+      "abstention_ok": false
+    },
+    {
+      "case_id": "Turkey.en.unsupported",
+      "execution_status": "completed",
+      "error": null,
+      "language_match": true,
+      "unexpected_clarification": false,
+      "answer_country_leakage": [],
+      "expected_pages_covered": true,
+      "abstention_ok": false
+    }
+  ]
+}
