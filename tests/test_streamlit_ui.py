@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+import pytest
 import requests
 import streamlit as st
 from streamlit.testing.v1 import AppTest
@@ -648,3 +649,88 @@ def test_arabic_hungary_tuition_eur_clarification_preserves_payload(monkeypatch)
     assert "فئات التكاليف المطلوبة: الرسوم الدراسية." in clarified_q
     assert "المرحلة الدراسية: بكالوريوس." in clarified_q
     assert "العملة المفضلة: EUR" in clarified_q
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "How much are tuition fees in Spain?",
+        "How much does medicine cost in Hungary?",
+        "How much do I need per month to live in Poland?",
+        "How much money must I show in the bank for Italy?",
+        "الطب في جورجيا بكام؟",
+        "السكن في تركيا بكام؟",
+        "هصرف كام في الشهر في ألمانيا؟",
+        "الفيزا بتاعة المجر بتاخد قد ايه؟",
+    ],
+)
+def test_clear_question_is_submitted_without_any_clarification(monkeypatch, question):
+    _configure_api(monkeypatch)
+    calls = []
+
+    def post(url, **kwargs):
+        calls.append((url, kwargs["json"]["question"]))
+        return _answer_event()
+
+    monkeypatch.setattr(requests, "post", post)
+    app = AppTest.from_file(str(UI_PATH))
+    app.session_state["language"] = "en"
+    app.session_state["active_section"] = "assistant"
+    app.run()
+    app.chat_input[0].set_value(question).run()
+
+    assert not app.exception
+    assert calls == [("http://127.0.0.1:8000/ask/stream", question)]
+
+
+def test_clear_question_without_a_country_asks_only_for_the_country(monkeypatch):
+    _configure_api(monkeypatch)
+    submitted = []
+
+    def post(url, **kwargs):
+        if url.endswith("/clarify"):
+            return FakeResponse({"needs_clarification": True, "needs_currency": True})
+        submitted.append(kwargs["json"]["question"])
+        return _answer_event()
+
+    monkeypatch.setattr(requests, "post", post)
+    app = AppTest.from_file(str(UI_PATH))
+    app.session_state["language"] = "en"
+    app.session_state["active_section"] = "assistant"
+    app.run()
+    app.chat_input[0].set_value("How much are tuition fees?").run()
+    next(x for x in app.selectbox if x.label == "Study destination").set_value("Spain")
+    next(x for x in app.button if x.label == "Continue").click().run()
+
+    assert not app.exception
+    assert len(submitted) == 1
+    assert submitted[0].startswith("How much are tuition fees?")
+    assert "Study country: Spain." in submitted[0]
+
+
+@pytest.mark.parametrize("fails", [False, True])
+def test_answer_is_shown_outside_the_collapsed_status_box(monkeypatch, fails):
+    _configure_api(monkeypatch)
+
+    def post(url, **kwargs):
+        if fails:
+            raise requests.Timeout
+        return _answer_event("VISIBLE ANSWER")
+
+    monkeypatch.setattr(requests, "post", post)
+    app = AppTest.from_file(str(UI_PATH))
+    app.session_state["language"] = "en"
+    app.session_state["active_section"] = "assistant"
+    app.run()
+    app.chat_input[0].set_value("Can I work while studying in Italy?").run()
+
+    expected = ui.TEXT["en"]["generation_timeout"] if fails else "VISIBLE ANSWER"
+    reply = app.chat_message[-1]
+    shown = [item.value for item in (*reply.markdown, *reply.error)]
+    hidden = [
+        item.value
+        for status in app.status
+        for item in (*status.markdown, *status.error)
+    ]
+    assert expected in shown
+    assert expected not in hidden

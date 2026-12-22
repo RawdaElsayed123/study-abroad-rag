@@ -140,10 +140,15 @@ def test_two_country_comparison_preserves_both_countries_for_each_topic(generato
 
     generator.generate(query)
 
-    assert len(generator.retriever.calls) == 2
-    assert all("Germany" in call["query"] for call in generator.retriever.calls)
-    assert all("Spain" in call["query"] for call in generator.retriever.calls)
-    assert all("Compare " in call["query"] for call in generator.retriever.calls)
+    # Evidence is retrieved for one country at a time (see
+    # test_single_topic_comparison_retrieves_each_country_separately), so both
+    # topics must reach both countries without ever sharing a search.
+    queries = [call["query"] for call in generator.retriever.calls]
+    assert len(queries) == 4
+    assert all(("Germany" in query) != ("Spain" in query) for query in queries)
+    for country in ("Germany", "Spain"):
+        assert any("study costs" in q and country in q for q in queries)
+        assert any("work" in q and country in q for q in queries)
 
 
 def test_single_country_multi_intent_does_not_retrieve_other_country_evidence(generator):

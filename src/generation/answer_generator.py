@@ -5,6 +5,14 @@ import time
 import unicodedata
 from collections.abc import Callable
 
+from src.generation.guide_facts import (
+    answer_from_guide,
+    asks_after_graduation,
+    detect_topics,
+    names_tuition_only,
+    study_level,
+    subject_names,
+)
 from src.query_normalization import (
     COUNTRY_ALIASES,
     COUNTRY_NAMES_EN,
@@ -475,10 +483,18 @@ class AnswerGenerator:
     @staticmethod
     def _contains_term(query, terms):
         normalized_query = AnswerGenerator._normalize_arabic_query(query)
-        return any(
-            AnswerGenerator._normalize_arabic_query(term) in normalized_query
-            for term in terms
-        )
+        for term in terms:
+            normalized_term = AnswerGenerator._normalize_arabic_query(term)
+            if normalized_term not in normalized_query:
+                continue
+            # English terms must start a word: "rent" is not in "parents".
+            if not normalized_term[:1].isascii() or re.search(
+                rf"(?<![a-z]){re.escape(normalized_term)}",
+                normalized_query,
+                re.IGNORECASE,
+            ):
+                return True
+        return False
 
     def _detect_countries(self, query):
         found = []
@@ -1014,6 +1030,24 @@ Answer in {language_name} only:
 
     def _classify_question(self, query):
         query = self._without_student_profile_context(query)
+        topic = self._classify_by_terms(query)
+        if topic not in {"general", "study_cost"}:
+            return topic
+
+        # The term lists above miss everyday wordings ("do I need IELTS", "a
+        # part-time job") and read any priced item as a general study cost.
+        guide_topics = detect_topics(query)
+        if topic == "study_cost":
+            if len(guide_topics) == 1:
+                return self.GUIDE_TOPIC_CLASSES[guide_topics[0]]
+            return topic
+        if guide_topics[:3] == ["admission", "language", "documents"]:
+            return "study_requirements"
+        if guide_topics:
+            return self.GUIDE_TOPIC_CLASSES[guide_topics[0]]
+        return topic
+
+    def _classify_by_terms(self, query):
         normalized = self._normalize_arabic_query(query).casefold()
 
         # Respect explicit clarified cost-category metadata appended by the UI.
@@ -1072,7 +1106,8 @@ Answer in {language_name} only:
             and not has_money_noun
             and not self._contains_term(query, ["بكام", "بكم", "قد ايه"])
         ):
-            return "study_requirements"
+            guide_topics = detect_topics(query)
+            return "language" if guide_topics == ["language"] else "study_requirements"
 
         if self._is_post_arrival_residence_query(query):
             return "residence_permit"
@@ -1212,6 +1247,23 @@ Answer in {language_name} only:
 
         return "general"
 
+    GUIDE_TOPIC_CLASSES = {
+        "admission": "admission",
+        "masters": "admission",
+        "dates": "admission",
+        "language": "language",
+        "documents": "documents",
+        "tuition": "study_cost",
+        "living": "monthly_living",
+        "housing": "housing",
+        "visa": "visa",
+        "funds": "financial_proof",
+        "insurance": "health_insurance",
+        "work": "work",
+        "residence": "residence_permit",
+        # Scholarships have no class of their own.
+        "scholarship": "general",
+    }
 
     @staticmethod
     def _unique_chunks(chunks):
@@ -5331,6 +5383,14 @@ Answer in {language_name} only:
             if not any(term in answer_lower for term in ("exclusion", "استثناء")):
                 return False
 
+        # The cover must last until public insurance starts; losing that condition
+        # or the page number makes a correct amount misleading.
+        if re.search(r"لحد ما|until", source_lower) and not (
+            re.search(r"until|حتى|حتي|لحد|إلى أن|الى ان", answer_lower)
+            and re.search(r"\bpp?\.|\bpages?\b|ص\.|صفحة", answer_lower)
+        ):
+            return False
+
         if not self._ANNUAL_PERIOD_RE.search(source_text) and self._ANNUAL_PERIOD_RE.search(answer_text):
             return False
 
@@ -7592,7 +7652,7 @@ Answer in {language_name} only:
 
         clauses = re.split(
             r"[,،;؛?!؟]|\b(?:and|also|as well as|plus)\b|"
-            r"و(?=(?:هل|ايه|ما|شروط|متطلبات|الاوراق|التامين|العمل|السكن|"
+            r"(?<!\w)و(?=(?:هل|ايه|ما|شروط|متطلبات|الاوراق|التامين|العمل|السكن|"
             r"تكاليف|مصاريف|الدراسه|المعيشه|رسوم|قواعد|اقدر|اشتغل))",
             normalized,
         )
@@ -7610,6 +7670,13 @@ Answer in {language_name} only:
         if (
             len(cleaned_clauses) >= 2
             and cleaned_clauses[0].startswith(("لو ", "اذا ", "if "))
+        ):
+            cleaned_clauses = cleaned_clauses[1:]
+        # So does stating the plan before the actual questions.
+        if len(cleaned_clauses) >= 2 and re.match(
+            r"(?:انا )?(?:عايز|عاوز|عايزه|عاوزه|نفسي|ناوي|اريد|اود)(?: ان)?(?: اسافر)? ادرس|"
+            r"i(?: want| would like| plan|'d like|'m planning| am planning) to study",
+            cleaned_clauses[0],
         ):
             cleaned_clauses = cleaned_clauses[1:]
 
@@ -7641,7 +7708,14 @@ Answer in {language_name} only:
                     topic = "study_cost"
 
             if topic == "general":
-                unknown.append(clause)
+                # Joining words, and fragments that only continue the previous
+                # clause ("and what is its estimate"), are not a new question.
+                if re.search(r"\w{3,}", clause) and not re.search(
+                    r"\b(?:its|estimate|options?|registration|(?:could|can|should) i do)\b|"
+                    r"^(?:طيب|طب|كمان|وكمان)$",
+                    clause,
+                ):
+                    unknown.append(clause)
             elif topic not in {item[0] for item in detected}:
                 detected.append((topic, clause))
 
@@ -7661,6 +7735,26 @@ Answer in {language_name} only:
             detected.append(("general", "، ".join(unknown)))
         return detected
 
+    @staticmethod
+    def _narrowed_topic_label(query, topic, label, language):
+        """Keep the subject and study stage when a question is re-asked per topic."""
+        english = language == "en"
+        subjects = subject_names(query)
+        if topic == "study_cost" and subjects:
+            names = [subject[0 if english else 1] for subject in subjects]
+            return (
+                f"tuition fees for {' and '.join(names)}" if english
+                else f"الرسوم الدراسية لتخصص {' و'.join(names)}"
+            )
+        guide_topics = detect_topics(query)
+        if topic == "study_cost" and names_tuition_only(query):
+            return "tuition fees" if english else "الرسوم الدراسية"
+        if topic == "admission" and "dates" in guide_topics:
+            return "application deadlines" if english else "مواعيد التقديم"
+        if topic == "work" and asks_after_graduation(query):
+            return "work after graduation" if english else "العمل بعد التخرج"
+        return label
+
     def _focused_intent_query(self, query, topic, clause, all_topics):
         language = self._query_language(query)
         labels = {
@@ -7675,6 +7769,7 @@ Answer in {language_name} only:
             "preparatory": ("preparatory study", "السنة التحضيرية"),
             "private_tuition": ("private university tuition", "رسوم الجامعات الخاصة"),
             "public_tuition": ("public university tuition", "رسوم الجامعات الحكومية"),
+            "residence_permit": ("residence permit after arrival", "تصريح الإقامة بعد الوصول"),
             "study_cost": ("study costs", "تكاليف الدراسة"),
             "study_requirements": ("study requirements", "متطلبات الدراسة"),
             "visa": ("visa requirements", "متطلبات التأشيرة"),
@@ -7683,6 +7778,7 @@ Answer in {language_name} only:
         label = labels.get(topic, (clause, clause))[0 if language == "en" else 1]
         if topic == "study_cost" and "monthly_living" in all_topics:
             label = "tuition fees" if language == "en" else "الرسوم الدراسية"
+        label = self._narrowed_topic_label(query, topic, label, language)
 
         countries = self._detect_countries(query)
         country_names = [
@@ -7782,6 +7878,7 @@ Answer in {language_name} only:
             "preparatory": ("Preparatory study", "السنة التحضيرية"),
             "private_tuition": ("Private tuition", "رسوم الجامعات الخاصة"),
             "public_tuition": ("Public tuition", "رسوم الجامعات الحكومية"),
+            "residence_permit": ("Residence permit", "تصريح الإقامة"),
             "study_cost": ("Study costs", "تكاليف الدراسة"),
             "study_requirements": ("Study requirements", "متطلبات الدراسة"),
             "visa": ("Visa requirements", "متطلبات التأشيرة"),
@@ -7858,12 +7955,38 @@ Answer in {language_name} only:
             "housing": ("housing and accommodation", "السكن والإقامة"),
             "language": ("language requirements", "متطلبات اللغة"),
             "monthly_living": ("monthly living costs", "تكاليف المعيشة"),
+            "residence_permit": ("residence permit after arrival", "تصريح الإقامة بعد الوصول"),
             "study_cost": ("study costs", "تكاليف الدراسة"),
             "study_requirements": ("study requirements", "متطلبات الدراسة"),
             "visa": ("visa requirements", "متطلبات التأشيرة"),
             "work": ("student work rules", "قواعد عمل الطلاب"),
         }
+        guide_topics = detect_topics(query)
+        if guide_topics == ["masters"]:
+            topic = "masters"
+            labels["masters"] = (
+                "master's admission requirements", "شروط القبول في الماجستير"
+            )
         label = labels.get(topic, ("requirements", "المتطلبات"))[0 if language == "en" else 1]
+        label = self._narrowed_topic_label(query, topic, label, language)
+        level = study_level(query)
+        if level and topic in {"study_cost", "language", "admission"}:
+            label += (
+                f" for {level[0]} degree" if language == "en"
+                else f" للمرحلة {level[1]}"
+            )
+        if 1 < len(guide_topics) <= 3 and topic != "study_requirements":
+            # Compare every topic asked about, not only the first one.
+            topics = dict.fromkeys(
+                self.GUIDE_TOPIC_CLASSES[item] for item in guide_topics
+            )
+            label = (", " if language == "en" else "، ").join(
+                self._narrowed_topic_label(
+                    query, item, labels[item][0 if language == "en" else 1], language
+                )
+                for item in topics
+                if item in labels
+            ) or label
         sections = []
         sources = []
         chunks = []
@@ -7907,6 +8030,33 @@ Answer in {language_name} only:
             "tuition_estimate": None,
         }
 
+    def _guide_answer_result(self, query, guide_answer, retrieved_chunks):
+        """Shape a direct guide answer like every other generated answer."""
+        selected_chunks = self._filter_context(query=query, chunks=retrieved_chunks)
+        budget_estimates = self._build_budget_estimates(
+            query=query, chunks=selected_chunks
+        )
+        tuition_estimate = None
+        if not budget_estimates and self._classify_question(query) in {
+            "study_cost", "public_tuition", "private_tuition"
+        }:
+            tuition_estimate = self._build_tuition_estimate(
+                query=query, chunks=selected_chunks
+            )
+        sources = []
+        for chunk in guide_answer["chunks"]:
+            metadata = chunk.get("metadata") or {}
+            item = {"source": metadata.get("source"), "page": metadata.get("page")}
+            if item not in sources:
+                sources.append(item)
+        return {
+            "answer": guide_answer["answer"],
+            "sources": sources,
+            "retrieved_chunks": guide_answer["chunks"],
+            "budget_estimates": budget_estimates,
+            "tuition_estimate": tuition_estimate,
+        }
+
     # ==========================================
     # Main generation
     # ==========================================
@@ -7937,13 +8087,10 @@ Answer in {language_name} only:
                 progress_callback=progress_callback,
             )
 
-        normalized_comparison_query = self._normalize_arabic_query(query).casefold()
-        is_comparison = any(
-            marker in normalized_comparison_query
-            for marker in ("compare", "comparison", "قارن", "مقارنه", "مقارنة")
-        )
         question_topic = self._classify_question(query)
-        if is_comparison and len(countries) > 1 and question_topic != "general":
+        # Each named country is answered from its own evidence, whether or not
+        # the question uses the word "compare".
+        if len(countries) > 1 and question_topic != "general":
             return self._generate_country_comparison(
                 query,
                 countries,
@@ -8040,6 +8187,24 @@ Answer in {language_name} only:
                 "budget_estimates": None,
                 "tuition_estimate": None,
             }
+
+        guide_answer = None
+        if len(countries) == 1:
+            guide_answer = answer_from_guide(
+                self._without_student_profile_context(query),
+                countries[0],
+                retrieved_chunks,
+                language,
+            )
+        if guide_answer is not None:
+            logger.info(
+                "answer_stage=guide_facts elapsed_seconds=%.3f country=%s "
+                "selected_chunks=%d model_calls=0",
+                time.perf_counter() - request_started,
+                countries[0],
+                len(guide_answer["chunks"]),
+            )
+            return self._guide_answer_result(query, guide_answer, retrieved_chunks)
 
         if progress_callback is not None:
             progress_callback("context_construction")

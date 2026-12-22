@@ -6,6 +6,9 @@ DEFAULT_EMBEDDING_MODEL = "bge-m3"
 DEFAULT_OLLAMA_BASE_URL = "http://localhost:11434"
 DEFAULT_EMBEDDING_BATCH_SIZE = 16
 DEFAULT_MAX_GENERATION_CONTEXT_CHUNKS = 4
+# The only indexed document that user-facing questions may search. The vector
+# collection can also hold unrelated files, which must never reach an answer.
+OFFICIAL_GUIDE_SOURCE = "guide.pdf"
 EMBEDDING_DIMENSIONS = 1024
 
 

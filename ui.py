@@ -6,6 +6,7 @@ from urllib.parse import urlparse
 import requests
 import streamlit as st
 
+from src.generation.guide_facts import is_specific_question
 from src.student_profile import (
     normalize_student_profile,
     student_profile_for_question,
@@ -1040,8 +1041,13 @@ def _submit_question(
             st.caption(detail)
 
     answer = text["request_failed"]
+    answered = False
     with st.chat_message("assistant"):
-        with st.status(text["stage_request_received"], expanded=False) as status:
+        status = st.status(text["stage_request_received"], expanded=False)
+        # Below the status box, which is collapsed and would hide the text.
+        # Reserved now so the previous answer does not linger while waiting.
+        reply = st.empty()
+        with status:
             try:
                 response = requests.post(
                     f"{API_URL}/ask/stream",
@@ -1083,31 +1089,29 @@ def _submit_question(
                         if stream_error.get("status_code") == 503
                         else text["request_failed"]
                     )
-                    st.error(answer)
                 elif not isinstance(result, dict) or not isinstance(result.get("answer"), str):
                     status.update(label=text["stage_failed"], state="error")
                     answer = text["invalid_response"]
-                    st.error(answer)
                 else:
                     answer = result["answer"].strip() or text["request_failed"]
                     status.update(label=text["stage_answer_ready"], state="complete")
-                    st.markdown(answer)
+                    answered = True
             except requests.HTTPError as error:
                 answer = _api_error_message(error, text)
                 status.update(label=text["stage_failed"], state="error")
-                st.error(answer)
             except requests.Timeout:
                 answer = text["generation_timeout"]
                 status.update(label=text["stage_failed"], state="error")
-                st.error(answer)
             except requests.RequestException:
                 answer = text["service_unavailable"]
                 status.update(label=text["stage_failed"], state="error")
-                st.error(answer)
             except (ValueError, TypeError):
                 answer = text["invalid_response"]
                 status.update(label=text["stage_failed"], state="error")
-                st.error(answer)
+        if answered:
+            reply.markdown(answer)
+        else:
+            reply.error(answer)
 
     st.session_state.messages.append({"role": "assistant", "content": answer})
 
@@ -1221,27 +1225,31 @@ def _render_assistant(
                 and _is_country_dependent_question(question)
             )
         )
-        needs_topic_detail = cost_question and not explicit_categories and not all_costs
+        # A question that names its topic can be answered as it stands; only an
+        # open-ended cost question needs its scope, level or currency narrowed.
+        needs_topic_detail = (
+            cost_question
+            and not explicit_categories
+            and not all_costs
+            and not is_specific_question(question)
+        )
         study_level = (
             _study_level_in_question(question)
             or _study_level_in_context(conversation_context)
             or student_profile.get("study_level")
         )
-        needs_level = (
-            cost_question
-            and not study_level
-            and ("tuition" in explicit_categories or all_costs)
-        )
-        if needs_country or needs_topic_detail or needs_level:
+        if needs_country or needs_topic_detail:
             pending = {
                 "question": question,
                 "language": _question_language(question, language),
                 "country": country,
                 "needs_cost_categories": needs_topic_detail,
                 "cost_categories": ["all"] if all_costs else explicit_categories,
-                "needs_study_level": needs_level,
+                "needs_study_level": False,
                 "study_level": study_level,
-                "needs_currency": cost_question and not _has_explicit_currency(question),
+                "needs_currency": (
+                    needs_topic_detail and not _has_explicit_currency(question)
+                ),
                 "currency_done": False,
             }
             st.session_state["pending_clarification"] = pending
@@ -1394,6 +1402,9 @@ if "student_profile" not in st.session_state:
     st.session_state.student_profile = {}
 if st.session_state.get("active_section") not in {"home", "assistant"}:
     st.session_state.active_section = "home"
+# Translated labels make Streamlit treat the page selector as a new widget and
+# reset it; assigning the value here keeps the student's page.
+st.session_state.active_section = st.session_state.active_section
 if "pending_clarification" not in st.session_state:
     st.session_state.pending_clarification = None
 if "admin_authorized" not in st.session_state:

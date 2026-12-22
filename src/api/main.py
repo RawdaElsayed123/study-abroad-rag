@@ -20,6 +20,8 @@ from fastapi.responses import StreamingResponse
 from starlette.concurrency import run_in_threadpool
 
 from src.application import RAGApplication
+from src.config import OFFICIAL_GUIDE_SOURCE
+from src.generation.guide_facts import is_specific_question
 from src.generation.ollama_llm import OllamaGenerationTimeout
 from src.student_profile import (
     normalize_student_profile,
@@ -82,6 +84,7 @@ COUNTRY_DEPENDENT_TOPICS = {
     "preparatory",
     "private_tuition",
     "public_tuition",
+    "residence_permit",
     "study_cost",
     "study_requirements",
     "visa",
@@ -99,6 +102,7 @@ CONVERSATION_TOPIC_LABELS = {
     "preparatory": ("preparatory study", "السنة التحضيرية"),
     "private_tuition": ("private university tuition", "رسوم الجامعات الخاصة"),
     "public_tuition": ("public university tuition", "رسوم الجامعات الحكومية"),
+    "residence_permit": ("residence permit after arrival", "تصريح الإقامة بعد الوصول"),
     "study_cost": ("study costs", "تكاليف الدراسة"),
     "study_requirements": ("study requirements", "متطلبات الدراسة"),
     "visa": ("visa requirements", "متطلبات التأشيرة"),
@@ -283,6 +287,16 @@ def _contextualize_question(
     ):
         current_topic = "study_cost"
     follow_up = _is_follow_up_question(question, generator)
+    if current_countries and current_topic == "general" and not comparison:
+        # "Are there scholarships in Poland?" is complete on its own; only a
+        # bare "Poland" or "what about Poland?" still needs a topic.
+        complete = (
+            not follow_up
+            and question.rstrip().endswith(("?", "؟"))
+            and len(question.split()) >= 4
+        )
+        if complete or is_specific_question(question):
+            return question, None
     if not current_countries and current_topic not in COUNTRY_DEPENDENT_TOPICS:
         if not follow_up and not comparison:
             return question, None
@@ -446,13 +460,14 @@ def _require_admin(authorization: str | None) -> None:
     if not expected:
         raise HTTPException(
             status_code=503,
-            detail="Administrator diagnostics are not configured.",
+            detail="Administrator access is not configured.",
         )
 
     scheme, _, supplied = (authorization or "").partition(" ")
     if scheme.casefold() != "bearer" or not hmac.compare_digest(
-        supplied,
-        expected,
+        # Bytes, because comparing non-ASCII text raises instead of failing.
+        supplied.encode("utf-8"),
+        expected.encode("utf-8"),
     ):
         raise HTTPException(
             status_code=403,
@@ -495,6 +510,9 @@ def list_documents():
             continue
 
         source = metadata.get("source")
+        if source != OFFICIAL_GUIDE_SOURCE:
+            # Other indexed files are private; do not reveal that they exist.
+            continue
         document_path = metadata.get("document_path")
         document_id = metadata.get("document_id")
         identity = document_id or document_path or source or chunk.get("chunk_id")
@@ -527,7 +545,7 @@ def list_documents():
 
     return {
         "documents": result,
-        "chunks_loaded": len(chunks),
+        "chunks_loaded": sum(document["chunks"] for document in result),
     }
 
 
@@ -580,6 +598,7 @@ def clarify_question(request: ClarificationRequest):
             *cost_topics,
             "documents",
             "visa",
+            "residence_permit",
             "study_requirements",
             "admission",
             "health_insurance",
@@ -732,7 +751,13 @@ def _ingest_uploaded_pdf(filename: str, content: bytes) -> dict:
 
 
 @app.post("/ingest")
-async def ingest_pdf(file: UploadFile = File(...)):
+async def ingest_pdf(
+    file: UploadFile = File(...),
+    authorization: str | None = Header(default=None),
+):
+    # An upload can replace the official guide, so this comes before anything
+    # else, including checks that would reveal the application's state.
+    _require_admin(authorization)
     if not rag_app.initialized:
         raise HTTPException(
             status_code=503,

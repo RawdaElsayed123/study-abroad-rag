@@ -1834,7 +1834,16 @@ def test_spain_and_poland_all_documented_costs_cover_categories_in_both_language
             assert marker in answer, f"Missing {marker!r} for {query}"
 
 
-def test_prompt_trimming_removes_offtopic_sections_and_keeps_spain_poland_prompts_compact():
+def test_prompt_trimming_removes_offtopic_sections_and_keeps_spain_poland_prompts_compact(
+    monkeypatch,
+):
+    # These questions are now answered from the guide without the model. The
+    # prompt path remains the fallback, so exercise it directly.
+    monkeypatch.setattr(
+        "src.generation.answer_generator.answer_from_guide",
+        lambda *args, **kwargs: None,
+    )
+
     class CaptureLLM:
         def __init__(self, reply):
             self.reply = reply

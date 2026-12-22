@@ -95,8 +95,12 @@ class HybridRetriever:
         bm25_retriever: BM25Retriever,
         dense_retriever: DenseRetriever,
         rrf: RRFFusion,
-        vector_store=None
+        vector_store=None,
+        required_source: str | None = None
     ):
+        # When set, every search is confined to this document, including
+        # searches whose caller names no source.
+        self.required_source = required_source
         self.bm25_retriever = bm25_retriever
         self.dense_retriever = dense_retriever
         self.rrf = rrf
@@ -210,7 +214,37 @@ class HybridRetriever:
                     seen_chunks.add(chunk_key)
                     rows.append(result)
 
+        rows.extend(self._page_continuations(rows, seen_chunks))
         return rows
+
+    def _page_continuations(self, rows: list[dict], seen_chunks: set) -> list[dict]:
+        """
+        Find the rest of a country's page when it was split mid-section.
+
+        Such a chunk may never repeat the country's name, so a text match alone
+        silently loses its facts. It belongs to the country only if every other
+        named chunk on that page does.
+        """
+        pages = {}
+        for chunk in getattr(self.bm25_retriever, "documents", None) or []:
+            metadata = chunk.get("metadata") or {}
+            if metadata.get("page") is not None:
+                key = (metadata.get("source"), metadata["page"])
+                pages.setdefault(key, []).append(chunk)
+
+        continuations = []
+        for row in rows:
+            metadata = row.get("metadata") or {}
+            siblings = pages.pop((metadata.get("source"), metadata.get("page")), [])
+            named = [self._countries_in_text(c.get("text", "")) for c in siblings]
+            if len(set().union(*named)) != 1:
+                continue
+            for chunk, countries in zip(siblings, named):
+                key = chunk.get("chunk_id") or chunk.get("text", "")
+                if not countries and key not in seen_chunks:
+                    seen_chunks.add(key)
+                    continuations.append(chunk)
+        return continuations
 
     def _country_priority(
         self,
@@ -296,6 +330,13 @@ class HybridRetriever:
             raise ValueError(
                 "Limits must be greater than zero"
             )
+
+        if self.required_source is not None:
+            if source is not None and source != self.required_source:
+                raise ValueError(
+                    "Only the official study abroad guide can be searched."
+                )
+            source = self.required_source
 
         # 1. Detect countries in the question
         target_countries = self._detect_countries(query)
@@ -385,6 +426,16 @@ class HybridRetriever:
                 seen_ids.add(chunk_id)
 
             unique_results.append(result)
+
+        # Second barrier: never rely on the individual searches alone to keep
+        # other indexed documents out of user-facing evidence.
+        if self.required_source is not None:
+            unique_results = [
+                result
+                for result in unique_results
+                if (result.get("metadata") or {}).get("source")
+                == self.required_source
+            ]
 
         # An explicit country is a hard evidence boundary. Ranking alone can
         # still leave unrelated, high-scoring country chunks in the candidate

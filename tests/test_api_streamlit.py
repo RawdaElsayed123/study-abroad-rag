@@ -31,6 +31,12 @@ def test_health_advertises_guide_source_filtering(client):
 
 
 @pytest.fixture
+def admin_headers(monkeypatch):
+    monkeypatch.setenv("STUDY_ABROAD_ADMIN_PASSWORD", "test-admin-secret")
+    return {"Authorization": "Bearer test-admin-secret"}
+
+
+@pytest.fixture
 def pdf_bytes():
     document = pymupdf.open()
     page = document.new_page()
@@ -42,6 +48,7 @@ def pdf_bytes():
 
 def test_ingest_endpoint_uses_existing_application_pipeline(
     client,
+    admin_headers,
     monkeypatch,
     tmp_path,
     pdf_bytes
@@ -67,6 +74,7 @@ def test_ingest_endpoint_uses_existing_application_pipeline(
 
     response = client.post(
         "/ingest",
+        headers=admin_headers,
         files={"file": ("guide.pdf", pdf_bytes, "application/pdf")}
     )
 
@@ -79,6 +87,7 @@ def test_ingest_endpoint_uses_existing_application_pipeline(
 
 def test_ingest_endpoint_skips_identical_indexed_upload(
     client,
+    admin_headers,
     monkeypatch,
     tmp_path,
     pdf_bytes
@@ -115,6 +124,7 @@ def test_ingest_endpoint_skips_identical_indexed_upload(
 
     response = client.post(
         "/ingest",
+        headers=admin_headers,
         files={"file": ("guide.pdf", pdf_bytes, "application/pdf")}
     )
 
@@ -126,6 +136,7 @@ def test_ingest_endpoint_skips_identical_indexed_upload(
 
 def test_failed_replacement_is_retried_on_next_upload(
     client,
+    admin_headers,
     monkeypatch,
     tmp_path,
     pdf_bytes
@@ -176,6 +187,7 @@ def test_failed_replacement_is_retried_on_next_upload(
 
     failed = client.post(
         "/ingest",
+        headers=admin_headers,
         files={
             "file": (
                 "guide.pdf",
@@ -186,6 +198,7 @@ def test_failed_replacement_is_retried_on_next_upload(
     )
     retried = client.post(
         "/ingest",
+        headers=admin_headers,
         files={
             "file": (
                 "guide.pdf",
@@ -213,6 +226,7 @@ def test_failed_replacement_is_retried_on_next_upload(
 )
 def test_ingest_endpoint_rejects_invalid_files(
     client,
+    admin_headers,
     monkeypatch,
     filename,
     content,
@@ -222,11 +236,70 @@ def test_ingest_endpoint_rejects_invalid_files(
 
     response = client.post(
         "/ingest",
+        headers=admin_headers,
         files={"file": (filename, content, "application/pdf")}
     )
 
     assert response.status_code == 400
     assert message in response.json()["detail"]
+
+
+@pytest.mark.parametrize("filename", ["guide.pdf", "other.pdf"])
+@pytest.mark.parametrize(
+    ("password", "authorization", "status"),
+    [
+        ("test-admin-secret", None, 403),
+        ("test-admin-secret", "", 403),
+        ("test-admin-secret", "Bearer", 403),
+        ("test-admin-secret", "Bearer wrong", 403),
+        ("test-admin-secret", "Basic test-admin-secret", 403),
+        ("test-admin-secret", "Bearer test-admin-secre\u00e9", 403),
+        # Without a configured password nobody is an administrator.
+        (None, None, 503),
+        (None, "Bearer ", 503),
+        ("   ", "Bearer    ", 503),
+    ],
+)
+def test_unauthorized_upload_cannot_touch_the_guide(
+    client, monkeypatch, tmp_path, pdf_bytes, filename, password, authorization, status
+):
+    if password is not None:
+        monkeypatch.setenv("STUDY_ABROAD_ADMIN_PASSWORD", password)
+    monkeypatch.setattr(api.rag_app, "initialized", True)
+    monkeypatch.setattr(api.rag_app.ingestion_pipeline, "documents_root", tmp_path)
+    ingest = Mock()
+    store = Mock()
+    monkeypatch.setattr(api.rag_app, "ingest_pdf", ingest)
+    monkeypatch.setattr(api.rag_app, "vector_store", store)
+    headers = (
+        {} if authorization is None
+        else {"Authorization": authorization.encode("latin-1")}
+    )
+
+    response = client.post(
+        "/ingest",
+        headers=headers,
+        files={"file": (filename, pdf_bytes, "application/pdf")},
+    )
+
+    assert response.status_code == status
+    ingest.assert_not_called()
+    assert store.mock_calls == []
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_only_ingest_can_change_data_and_it_requires_an_administrator():
+    """A new writing route must be reviewed and added here deliberately."""
+    routes = {
+        (method, path)
+        for path, methods in api.app.openapi()["paths"].items()
+        for method in methods
+    }
+    assert routes == {
+        ("get", "/"), ("get", "/health"), ("get", "/documents"),
+        ("get", "/admin/diagnostics"), ("post", "/clarify"),
+        ("post", "/ask"), ("post", "/ask/stream"), ("post", "/ingest"),
+    }
 
 
 def test_documents_endpoint_groups_chunks_by_document_identity(

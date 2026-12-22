@@ -12,7 +12,9 @@ class QdrantStore:
     def __init__(
         self,
         collection_name: str = "rag_documents",
-        url: str = "http://localhost:6333",
+        # Not "localhost": Qdrant listens on IPv4 loopback only, and Windows
+        # tries IPv6 first, adding two seconds to every connection.
+        url: str = "http://127.0.0.1:6333",
         vector_size: int = 1024
     ):
         self.collection_name = collection_name

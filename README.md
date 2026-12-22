@@ -142,12 +142,12 @@ Make sure the Ollama service is running.
 
 ### 5. Start Qdrant
 
-Qdrant is expected to be available locally at `http://localhost:6333`.
+Qdrant is expected to be available locally at `http://127.0.0.1:6333`.
 
 Using Docker:
 
 ```bash
-docker run -p 6333:6333 -p 6334:6334 -v qdrant_storage:/qdrant/storage qdrant/qdrant
+docker run -p 127.0.0.1:6333:6333 -p 127.0.0.1:6334:6334 -v qdrant_storage:/qdrant/storage qdrant/qdrant
 ```
 
 ### 6. Ingest a PDF Document
@@ -164,6 +164,8 @@ result = app.ingest_pdf("knowledge/documents/guide.pdf")
 
 print(result)
 ```
+
+Over HTTP, `POST /ingest` is for administrators only. Set `STUDY_ABROAD_ADMIN_PASSWORD` on the API and send it as `Authorization: Bearer <password>`; until it is set, the endpoint refuses every upload.
 
 The pipeline extracts the PDF content, creates chunks, generates embeddings, and stores them in Qdrant.
 

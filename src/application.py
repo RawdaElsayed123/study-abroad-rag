@@ -6,6 +6,7 @@ from src.embeddings.ollama_provider import OllamaEmbeddingProvider
 
 from src.config import (
     EMBEDDING_DIMENSIONS,
+    OFFICIAL_GUIDE_SOURCE,
     embedding_model_name,
     generation_context_chunk_limit,
     ollama_base_url,
@@ -60,7 +61,8 @@ class RAGApplication:
             bm25_retriever=self.bm25_retriever,
             dense_retriever=self.dense_retriever,
             rrf=self.rrf,
-            vector_store=self.vector_store
+            vector_store=self.vector_store,
+            required_source=OFFICIAL_GUIDE_SOURCE
         )
 
         # 4. Generation components
@@ -149,6 +151,10 @@ class RAGApplication:
             raise ValueError("Query cannot be empty")
         if source is not None and not source.strip():
             raise ValueError("Source cannot be empty")
+        if source is not None and source != OFFICIAL_GUIDE_SOURCE:
+            raise ValueError(
+                "Only the official study abroad guide can be searched."
+            )
 
         # Handle an empty knowledge base
         if self.documents_count == 0:

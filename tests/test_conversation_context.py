@@ -548,13 +548,16 @@ def test_ambiguous_context_returns_clarification_without_retrieval(monkeypatch):
         (
             "And how do I apply for residence after I arrive?",
             ["I am planning to study in Turkey."],
-            "visa",
+            # Not "visa": residence after arrival is a separate procedure, as
+            # test_post_arrival_residence_query_retrieves_residence_section_only
+            # requires for this same question.
+            "residence_permit",
             "Turkey",
         ),
         (
             "طيب الإقامة بطلعها بعد ما أوصل إزاي؟",
             ["أنا بفكر أدرس في تركيا."],
-            "visa",
+            "residence_permit",
             "تركيا",
         ),
     ],

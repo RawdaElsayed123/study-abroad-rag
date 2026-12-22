@@ -433,3 +433,16 @@ def test_delete_failure_reports_incomplete_rollback_when_cleanup_fails(
         point.payload is not None and point.payload.get("text") == "old"
         for point in store.client.points.values()
     )
+
+
+def test_qdrant_is_published_and_contacted_on_ipv4_loopback_only():
+    import inspect
+    import re
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    compose = (root / "compose.yaml").read_text(encoding="utf-8")
+    published = re.findall(r'^\s+- "([^"]*633\d)"\s*$', compose, re.MULTILINE)
+    assert published == ["127.0.0.1:6333:6333", "127.0.0.1:6334:6334"]
+    url = inspect.signature(QdrantStore.__init__).parameters["url"].default
+    assert url == "http://127.0.0.1:6333"
