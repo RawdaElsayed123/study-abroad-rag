@@ -6,14 +6,15 @@ country rules, a fact is shown only when its source wording is found in the
 retrieved guide text; its page comes from that text. If any fact of a topic is
 missing, there is no answer from here.
 
-Questions naming Germany keep their own path, with two exact exceptions: whether
-Egyptians need an APS certificate, and the price of student health insurance.
+Questions naming Germany keep their own path, with three exact exceptions: whether
+Egyptians need an APS certificate, the price of student health insurance, and how
+or when to renew the residence permit.
 """
 
 import re
 
 from src.generation.guide_facts import (
-    _NAMED_PLACE, _compact, _compile, _format_number, detect_topics,
+    _NAMED_PLACE, _compact, _compile, _format_number, _residence_question, detect_topics,
 )
 from src.query_normalization import normalize_query_text
 
@@ -249,6 +250,23 @@ FACTS = {
             "Public student insurance is about {0} EUR per month up to age {1}, and {2} EUR per month after that. It continues until age {3}; after {4} it becomes much more expensive.",
             "التأمين الحكومي للطالب نحو {0} يورو شهريًا حتى سن {1}، و{2} يورو شهريًا بعدها. ويستمر حتى سن {3}، وبعد سن {4} يصبح أغلى بكثير."),
     }),
+    "germany_renewal": ((
+        "التجديد في كل الدول شهادة قيد حديثة إثبات مالي للسنة الجاية وتأمين صحي ساري التأخر في التجديد",
+        "لو اتأخر في التخرج الإقامة بتتمد طالما الطالب مقيد ومتقدم فعليا بتجدد بشهادة القيد",
+    ), {
+        "conditions": (
+            "التجديد في كل الدول بيعتمد على تلات حاجات: شهادة قيد حديثة، إثبات مالي للسنة الجاية، وتأمين صحي ساري",
+            "Conditions, the same in all countries and not specific to Germany: a recent enrolment certificate, proof of funds for the coming year, and valid health insurance.",
+            "الشروط عامة لكل الدول وليست خاصة بألمانيا: شهادة قيد حديثة، وإثبات مالي للسنة القادمة، وتأمين صحي ساري."),
+        "when": (
+            "التأخر في التجديد: قدم قبل الانتهاء بـ # لـ # يوم على الأقل",
+            "When to apply, also a general rule: at least {0} to {1} days before the permit expires.",
+            "موعد التقديم، وهو قاعدة عامة أيضًا: قبل انتهاء الإقامة بـ{0} إلى {1} يومًا على الأقل."),
+        "delay": (
+            "بولندا والمجر وألمانيا بتجدد بشهادة القيد وتقدم الطالب",
+            "Only if graduation is delayed: Germany, like Poland and Hungary, renews on the basis of the enrolment certificate and the student's progress.",
+            "في حالة التأخر في التخرج فقط: تجدد ألمانيا، مثل بولندا والمجر، بناءً على شهادة القيد وتقدم الطالب."),
+    }),
     # The table rows of page 7 are not in the search index, only its title and the
     # note below it. The Italy figure is in the opening sentence (see _LEADS) and
     # is checked against the PDF itself by tests/test_first_year_cost.py.
@@ -301,6 +319,8 @@ _LEADS = {
     "aps": ("Egyptians do not need an APS certificate for Germany.", "شهادة APS غير مطلوبة من المصريين للدراسة في ألمانيا."),
     "germany_insurance": ("The price of public student health insurance in Germany depends on the student's age.",
                           "يتوقف سعر التأمين الصحي الحكومي للطالب في ألمانيا على عمره."),
+    "germany_renewal": ("Renewing a student residence permit in Germany follows the general rules the guide gives for all countries.",
+                        "يتبع تجديد إقامة الطالب في ألمانيا القواعد العامة التي يذكرها الدليل لكل الدول."),
     "first_year_base": ("The guide gives a base estimate for the whole first year in Italy, 11,000–15,000 EUR at a public university (table on page 7), and says medicine, dentistry and private universities cost more.",
                         "يذكر الدليل تقديرًا أساسيًا للسنة الأولى الكاملة في إيطاليا، من 11,000 إلى 15,000 يورو في جامعة حكومية (جدول الصفحة 7)، ويذكر أن الطب وطب الأسنان والجامعات الخاصة أعلى."),
     "first_year": ("The guide's rough estimate for the whole first year at a public university in Italy is 11,000–15,000 EUR (table on page 7).",
@@ -444,7 +464,7 @@ def _age(question: str) -> int | None:
 
 
 def _exact_germany_topic(query: str, question: str) -> str | None:
-    """The only two Germany questions answered here; anything broader is not."""
+    """The only three Germany questions answered here; anything broader is not."""
     topics = set(detect_topics(query))
     if re.search(r"\baps\b", question) and topics <= {"admission", "masters", "visa"}:
         return "aps"
@@ -454,6 +474,8 @@ def _exact_germany_topic(query: str, question: str) -> str | None:
         r"travel|schengen|cover|visa|private|سفر|شنجن|شنغن|تغطي|تاشيره|فيزا|خاص", question
     ):
         return "germany_insurance"
+    if topics == {"residence"} and _residence_question(query) == "renewal":
+        return "germany_renewal"
     return None
 
 

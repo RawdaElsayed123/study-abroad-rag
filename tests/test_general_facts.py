@@ -23,7 +23,7 @@ PAGES = {
     "degree": {4, 5}, "military": {5, 6}, "several": {13}, "apostille": {11}, "lost": {19},
     "scam": {21}, "parents": {18}, "halal": {17}, "absence": {37}, "travel": {6, 18, 35},
     "refund": {13, 15, 32}, "first_year": {7},
-    "aps": {24}, "contact": {18}, "germany_insurance": {15},
+    "aps": {24}, "contact": {18}, "germany_insurance": {15}, "germany_renewal": {16, 19},
 }
 
 

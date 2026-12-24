@@ -123,7 +123,97 @@ def test_bringing_a_parent_is_still_recognised(question, country):
     *OWN_PERMIT, *WITH_PARENTS, *GETS_A_PERMIT, *BRINGS_A_PARENT, *AND_THE_STUDY, *FATHER_WITH_ENDINGS,
 ])
 def test_germany_keeps_its_own_route(question):
-    assert find_topic(question.format("ألمانيا"), ["ألمانيا"]) is None
+    # Only its renewal question has verified general rules of its own.
+    expected = "germany_renewal" if "بتتجدد" in question else None
+    assert find_topic(question.format("ألمانيا"), ["ألمانيا"]) == expected
+
+
+RENEWAL_GERMANY = [
+    # as asked in the live check, and in plain formal Arabic and English
+    "إقامة ابني في ألمانيا بتتجدد إزاي؟",
+    "كيف أجدد إقامة الطالب في ألمانيا؟",
+    "كيف يتجدد تصريح الإقامة في ألمانيا؟",
+    "How do I renew the residence permit in Germany?",
+    # when to renew
+    "متى أجدد إقامة الطالب في ألمانيا؟",
+    "الإقامة في ألمانيا بتتجدد إمتى؟",
+    "When do I renew the residence permit in Germany?",
+]
+
+
+@pytest.mark.parametrize("question", RENEWAL_GERMANY)
+def test_renewing_the_permit_in_germany(generator, question):  # noqa: F811
+    assert find_topic(question, ["ألمانيا"]) == "germany_renewal"
+    answer = _ask(generator, question)
+    facts = [line for line in answer.splitlines() if line.startswith("- ")]
+    assert len(facts) == 3
+    english = question.isascii()
+    conditions, when, delay = facts
+    page = "(p. {})" if english else "(ص. {})"
+    # Conditions: said to be general, not German.
+    for text in (
+        ["same in all countries and not specific to Germany", "enrolment certificate", "proof of funds for the coming year", "valid health insurance"]
+        if english else ["عامة لكل الدول وليست خاصة بألمانيا", "شهادة قيد حديثة", "إثبات مالي للسنة القادمة", "تأمين صحي ساري"]
+    ):
+        assert text in conditions
+    assert page.format(16) in conditions and page.format(16) in when
+    assert ("general rule: at least 40 to 60 days before" if english else "قاعدة عامة أيضًا: قبل انتهاء الإقامة بـ40 إلى 60 يومًا على الأقل") in when
+    # The third fact holds for a late graduation only, and says so first.
+    assert delay.startswith("- Only if graduation is delayed:" if english else "- في حالة التأخر في التخرج فقط:")
+    assert page.format(19) in delay
+    assert ("all countries" if english else "لكل الدول") in answer.splitlines()[0]
+
+
+@pytest.mark.parametrize("question", RENEWAL_GERMANY)
+def test_no_renewal_fee_or_place_is_given_for_germany(generator, question):  # noqa: F811
+    answer = _ask(generator, question)
+    assert not re.search(r"يورو|رسوم|EUR|\bfee|مكتب|office|Ausländer|البلدية|municipal|TLS", answer)
+
+
+@pytest.mark.parametrize("question", [
+    # arrival, registration and the first permit
+    "What do I have to do about my residence permit after I arrive in Germany?",
+    "أعمل إيه عشان الإقامة بعد ما أوصل ألمانيا؟",
+    "كيف أستخرج تصريح الإقامة بعد الوصول إلى ألمانيا؟",
+    "How do I register my address for the residence permit in Germany?",
+    "إقامة ابني في ألمانيا بتطلع إزاي أول مرة؟",
+    # other things about the permit
+    "كم مدة إقامة الطالب في ألمانيا؟",
+    "كم رسوم إقامة الطالب في ألمانيا؟",
+    "كم رسوم تجديد الإقامة في ألمانيا؟",
+    # renewing something else
+    "كيف أجدد جواز السفر في ألمانيا؟",
+    "How do I renew the health insurance in Germany?",
+])
+def test_other_questions_about_germany_do_not_get_the_renewal_rules(question):
+    assert find_topic(question, ["ألمانيا"]) != "germany_renewal"
+
+
+@pytest.mark.parametrize("country", COUNTRIES)
+@pytest.mark.parametrize("question", [
+    "إقامة ابني في {} بتتجدد إزاي؟", "كيف أجدد إقامة الطالب في {}؟", "متى أجدد إقامة الطالب في {}؟",
+])
+def test_renewal_in_other_countries_is_unchanged(generator, question, country):  # noqa: F811
+    question = question.format(country)
+    assert find_topic(question, [country]) is None
+    answer = _ask(generator, question)
+    assert "ألمانيا" not in answer and "(ص. 16)" not in answer and "(ص. 19)" not in answer
+
+
+def test_renewal_in_two_countries_is_not_answered_for_germany():
+    assert find_topic("كيف أجدد إقامة الطالب في ألمانيا وإيطاليا؟", ["ألمانيا", "إيطاليا"]) is None
+
+
+@pytest.mark.parametrize("question", [
+    "ما شروط تجديد الإقامة في ألمانيا؟",
+    "إيه الورق المطلوب لتجديد إقامة ألمانيا؟",
+    "قبل كام يوم أجدد إقامة ألمانيا؟",
+    "لو ابني اتأخر في التخرج في ألمانيا، الإقامة بتتجدد؟",
+    "If graduation is delayed, is the residence permit renewed in Germany?",
+])
+def test_wordings_outside_the_narrow_rule_are_not_covered_yet(question):
+    """Known limit: these also contain words the approved rule does not include."""
+    assert find_topic(question, ["ألمانيا"]) is None
 
 
 @pytest.mark.parametrize("question, country", [
