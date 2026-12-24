@@ -4,8 +4,9 @@ guide_index_snapshot.json holds the guide.pdf chunks exactly as stored in
 Qdrant. Extracting the PDF again with the installed libraries moves some
 numbers around, so re-ingesting requires refreshing and rechecking it.
 
-Only keyword search and answer composition run here. Embeddings,
-Qdrant and the language model are not used: any model call fails the test.
+Only keyword search and answer composition run here. Embeddings, Qdrant and the
+language model are not used: the model always fails, so these tests also prove
+that the verified facts are returned without it.
 """
 
 import json
