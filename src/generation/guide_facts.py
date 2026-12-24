@@ -1532,6 +1532,72 @@ def _requested_facts(query: str, country: str, topic: str, chosen: list[dict]) -
     return [{**shared[0], "text": _ONE_UNIVERSITY_ENGLISH[names[0]]}, {**shared[0], "text": _GENERAL_ENGLISH}]
 
 
+# Words a question about the residence permit may consist of. The facts are put in
+# another order only when every word is known and asks for one thing, so "the time
+# allowed to apply", "the income needed" or a second question never qualifies.
+_RESIDENCE_NOUNS = frozenset("اقامه الاقامه اقامته اقامتها residence residency".split())
+_RESIDENCE_NEUTRAL = frozenset((
+    "تصريح التصريح بطاقه كارت الطالب طالب للطالب الطلاب طلاب ابني ابنتي بنتي للدراسه الدراسيه في هو هي كم كام ما ايه قد "
+    "what is the a of for in student student's students my son son's daughter daughter's permit card"
+).split())
+# For each thing: the words that ask for it, the words that may go with them, and
+# the wording that shows a stored fact gives it.
+_RESIDENCE_ASKS = {
+    "duration": (
+        frozenset("مده مدته مدتها صلاحيه صلاحيته صلاحيتها valid validity duration last".split()),
+        frozenset("how long does".split()),
+        re.compile(r"\blasts\b|\bcovers the length of study\b"),
+    ),
+    "fee": (
+        frozenset("رسوم تكلفه سعر بكام بتتكلف fee fees cost price much".split()),
+        frozenset("how much does".split()),
+        re.compile(r"\bfees?\b[^.]*\{\d+\}", re.IGNORECASE),
+    ),
+    # "Renewable" does not say how or when to renew.
+    "renewal": (
+        frozenset("تجديد يجدد تجدد تتجدد بتتجدد يتجدد بيتجدد اجدد نجدد renew renewed".split()),
+        frozenset("ازاي كيف متي امتي how when do i we".split()),
+        re.compile(r"\brenew(?:ed)?\b", re.IGNORECASE),
+    ),
+}
+
+
+# Lines the UI and the API add below the question; they are not the user's words.
+_ADDED_LINE = re.compile(
+    r"\s*(?:study (?:country|level)(?: context)?|(?:follow-up|comparison) topic|requested cost categories|preferred currency|student profile context.*|"
+    r"(?:سياق )?الدوله المقصوده|المرحله الدراسيه|موضوع (?:المتابعه|المقارنه)|فيات التكاليف المطلوبه|العمله المفضله)\s*:"
+)
+
+
+def _residence_question(query: str) -> str | None:
+    """The one thing asked about the permit, or None when anything is unclear.
+
+    Every line the user wrote counts: a second line may finish the question or
+    ask for something else.
+    """
+    question = " ".join(
+        _question_text(line)[0] for line in (query or "").splitlines()
+        if not _ADDED_LINE.match(normalize_query_text(line))
+    )
+    if len(re.findall(r"[?؟]", question)) > 1 or re.search(r"[،,؛;:]", question):
+        return None
+    words = set(re.findall(r"[\w']+", question))
+    asked = [kind for kind, (cues, _, _) in _RESIDENCE_ASKS.items() if words & cues]
+    if not words & _RESIDENCE_NOUNS or len(asked) != 1:
+        return None
+    cues, companions, _ = _RESIDENCE_ASKS[asked[0]]
+    return asked[0] if words <= _RESIDENCE_NOUNS | _RESIDENCE_NEUTRAL | cues | companions else None
+
+
+def _residence_facts_in_order(query: str, chosen: list[dict]) -> list[dict]:
+    """The same facts, with those giving the one thing asked for in front."""
+    asked = _residence_question(query)
+    if asked is None:
+        return chosen
+    gives = _RESIDENCE_ASKS[asked][2]
+    return sorted(chosen, key=lambda rule: not gives.search(rule["text"][0]))
+
+
 def answer_from_guide(
     query: str,
     country: str,
@@ -1584,6 +1650,8 @@ def answer_from_guide(
             if len(topics) == 1:
                 direct = _requested_facts(query, country, topic, chosen)
                 chosen = direct or chosen
+                if topic == "residence":
+                    chosen = _residence_facts_in_order(query, chosen)
 
         lines = []
         subjects = focus & _SUBJECTS
