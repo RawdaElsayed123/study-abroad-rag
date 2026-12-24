@@ -519,8 +519,13 @@ def _lives_with_student(question: str) -> bool:
         r"\b(?:live|living|stay|staying|reside|residence|settle|move)\b.{0,40}\bwith (?:my|our|the) " + _CHILD +
         r"|\b(?:can|could|may|do|does|will|allow\w*|let|bring)\b.{0,60}\b(?:parents?|mother|father|mum|mom|dad)\b.{0,60}\b(?:live|stay|reside|residen\w+|join|settle)\b"
         r"|\b(?:residen\w+|permit)\b.{0,60}\b(?:for|to|bring|cover\w*|include\w*)\b.{0,25}\b(?:parents?|mother|father)\b"
-        r"|\b(?:اعيش|نعيش|اقيم|نقيم|اقعد|نقعد|اسكن|استقر|اخد اقامه|اقامه)\b.{0,40}\b(?:مع )?" + _AR_CHILD +
-        r"|(?:استقدام|لم شمل|يجيب|تجيب|ياخد|تاخد).{0,25}(?:والد|اهله|اهلها|ابوه|امه|مامته|باباه)"
+        r"|\b(?:اعيش|نعيش|اقيم|نقيم|اقعد|نقعد|اسكن|استقر)\b.{0,40}\b(?:مع )?" + _AR_CHILD +
+        # "اقامه الطالب" is the student's own permit; only "with" makes it a parent's.
+        r"|\bاقامه\b.{0,40}\bمع " + _AR_CHILD +
+        # "امه" must begin the word: "ياخد اقامه" asks about a permit, not a mother.
+        # "والد" only as a whole word with its usual endings, not inside "والدراسه".
+        r"|(?:استقدام|لم شمل|يجيب|تجيب|ياخد|تاخد).{0,25}(?:(?<!\w)(?:و|ل|ب)?(?:ال|ل)?والد"
+        r"(?:ه|ها|هم|ي|نا|ك|ته|تها|تهم|تي|تنا|تك|ين|ان|يه|يها|يهم|يك|ينا|ات)?(?!\w)|اهله|اهلها|ابوه|(?<!\w)(?:و|ل|ب)?(?:ال)?امه|مامته|باباه)"
         r"|(?:ولي الامر|الوالدين|والديه|والده|والدته|الاب|الام|اهله)\b.{0,40}(?:اقامه|يقيم|تقيم|يعيش|تعيش)"
         r"|(?:اقامه)\b.{0,40}(?:لولي الامر|للوالدين|والديه|لوالديه)", question))
 
