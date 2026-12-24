@@ -148,7 +148,10 @@ def test_renewing_the_permit_in_germany(generator, question):  # noqa: F811
     facts = [line for line in answer.splitlines() if line.startswith("- ")]
     assert len(facts) == 3
     english = question.isascii()
-    conditions, when, delay = facts
+    if re.search(r"متى|إمتى|When", question):
+        when, conditions, delay = facts
+    else:
+        conditions, when, delay = facts
     page = "(p. {})" if english else "(ص. {})"
     # Conditions: said to be general, not German.
     for text in (
@@ -205,15 +208,164 @@ def test_renewal_in_two_countries_is_not_answered_for_germany():
 
 
 @pytest.mark.parametrize("question", [
-    "ما شروط تجديد الإقامة في ألمانيا؟",
-    "إيه الورق المطلوب لتجديد إقامة ألمانيا؟",
-    "قبل كام يوم أجدد إقامة ألمانيا؟",
     "لو ابني اتأخر في التخرج في ألمانيا، الإقامة بتتجدد؟",
     "If graduation is delayed, is the residence permit renewed in Germany?",
 ])
 def test_wordings_outside_the_narrow_rule_are_not_covered_yet(question):
     """Known limit: these also contain words the approved rule does not include."""
     assert find_topic(question, ["ألمانيا"]) is None
+
+
+# "When" asks for the date, so its fact comes first; the three facts stay the same.
+WHEN_TO_RENEW = [
+    "متى أجدد إقامة الطالب في {}؟",
+    "إمتى أجدد إقامة ابني في {}؟",
+    "الإقامة في {} بتتجدد إمتى؟",
+    "متى تتجدد إقامة الطالب في {}؟",
+    "إقامة بنتي في {} بتتجدد إمتى؟",
+    "متى يجدد الطالب الإقامة في {}؟",
+]
+
+
+@pytest.mark.parametrize("question", WHEN_TO_RENEW)
+def test_when_to_renew_in_germany_gives_the_date_first(generator, question):  # noqa: F811
+    lead, _, *facts = _ask(generator, question.format("ألمانيا")).splitlines()
+    assert "لكل الدول" in lead
+    assert facts == [RENEWAL_LINES[fact] for fact in ("when", "conditions", "delay")]
+
+
+def test_when_to_renew_in_germany_gives_the_date_first_in_english(generator):  # noqa: F811
+    _, _, *facts = _ask(generator, "When do I renew the residence permit in Germany?").splitlines()
+    assert [fact.split(",")[0].split(":")[0] for fact in facts] == [
+        "- When to apply", "- Conditions", "- Only if graduation is delayed"]
+
+
+@pytest.mark.parametrize("question", [
+    "إقامة ابني في ألمانيا بتتجدد إزاي؟",
+    "كيف أجدد إقامة الطالب في ألمانيا؟",
+    "كيف يتجدد تصريح الإقامة في ألمانيا؟",
+    "إمتى أجدد إقامة ألمانيا إزاي؟",
+    "How do I renew the residence permit in Germany?",
+])
+def test_how_to_renew_in_germany_gives_the_conditions_first(generator, question):  # noqa: F811
+    assert find_topic(question, ["ألمانيا"]) == "germany_renewal"
+    _, _, *facts = _ask(generator, question).splitlines()
+    assert len(facts) == 3
+    if question.isascii():
+        assert facts[0].startswith("- Conditions,") and facts[1].startswith("- When to apply,")
+    else:
+        assert facts == [RENEWAL_LINES[fact] for fact in ("conditions", "when", "delay")]
+
+
+@pytest.mark.parametrize("question", [
+    # "when" about something else, or together with another question
+    "متى تنتهي إقامة ابنتي في ألمانيا؟",
+    "متى أستلم إقامة ألمانيا؟",
+    "إمتى أطلع أول إقامة في ألمانيا؟",
+    "متى أجدد جواز السفر في ألمانيا؟",
+    "متى أجدد التأمين في ألمانيا؟",
+    "متى أجدد إقامة الطالب في ألمانيا وبكام؟",
+    "أجدد الإقامة في ألمانيا إزاي وإمتى؟",
+    "متى أجدد الإقامة لو اتأخر في التخرج في ألمانيا؟",
+    "How and when do I renew the residence permit in Germany?",
+])
+def test_other_questions_with_when_do_not_get_the_renewal_rules(question):
+    assert find_topic(question, ["ألمانيا"]) != "germany_renewal"
+
+
+@pytest.mark.parametrize("country", COUNTRIES)
+@pytest.mark.parametrize("question", WHEN_TO_RENEW)
+def test_when_to_renew_in_other_countries_is_unchanged(generator, question, country):  # noqa: F811
+    question = question.format(country)
+    assert find_topic(question, [country]) is None
+    answer = _ask(generator, question)
+    assert "ألمانيا" not in answer and "(ص. 16)" not in answer and "(ص. 19)" not in answer
+
+
+# Whole questions with the fact each asks for, which comes first in the answer.
+WHOLE_RENEWAL = [
+    ("ما شروط تجديد الإقامة في {}؟", "conditions"),
+    ("إيه الورق المطلوب لتجديد إقامة {}؟", "conditions"),
+    ("قبل كام يوم أجدد إقامة {}؟", "when"),
+    ("لو ابني اتأخر في التخرج في {}، الإقامة بتتجدد إزاي؟", "delay"),
+    # small differences
+    ("ما هي شروط تجديد الإقامة في {}؟", "conditions"),
+    ("إيه شروط تجديد إقامة الطالب في {}؟", "conditions"),
+    ("إيه الورق المطلوب لتجديد إقامة ابني في {}؟", "conditions"),
+    ("قبل كام يوم نجدد إقامة بنتي في {}؟", "when"),
+    ("لو بنتي اتأخرت في التخرج في {}، الإقامة بتتجدد إزاي؟", "delay"),
+    ("لو ابني اتأخر في التخرج في {} الإقامة بتتجدد إزاي", "delay"),
+    # a line added by the UI
+    ("ما شروط تجديد الإقامة في {}؟\nالمرحلة الدراسية: بكالوريوس", "conditions"),
+]
+RENEWAL_LINES = {
+    "conditions": "- الشروط عامة لكل الدول وليست خاصة بألمانيا: شهادة قيد حديثة، وإثبات مالي للسنة القادمة، وتأمين صحي ساري. (ص. 16)",
+    "when": "- موعد التقديم، وهو قاعدة عامة أيضًا: قبل انتهاء الإقامة بـ40 إلى 60 يومًا على الأقل. (ص. 16)",
+    "delay": "- في حالة التأخر في التخرج فقط: تجدد ألمانيا، مثل بولندا والمجر، بناءً على شهادة القيد وتقدم الطالب. (ص. 19)",
+}
+
+
+@pytest.mark.parametrize("question, first", WHOLE_RENEWAL)
+def test_whole_renewal_questions_about_germany(generator, question, first):  # noqa: F811
+    question = question.format("ألمانيا")
+    assert find_topic(question, ["ألمانيا"]) == "germany_renewal"
+    lead, _, *facts = _ask(generator, question).splitlines()
+    assert "لكل الدول" in lead
+    # Exactly the three stored facts: no fee, place or limit in years is added.
+    order = [first] + [fact for fact in RENEWAL_LINES if fact != first]
+    assert facts == [RENEWAL_LINES[fact] for fact in order]
+
+
+@pytest.mark.parametrize("question", [
+    # the first permit and arrival
+    "ما شروط الإقامة في ألمانيا؟",
+    "ما شروط الحصول على الإقامة في ألمانيا؟",
+    "إيه الورق المطلوب لإقامة ألمانيا؟",
+    "إيه الورق المطلوب لأول إقامة في ألمانيا؟",
+    "إيه الورق المطلوب بعد الوصول لألمانيا؟",
+    "إيه الورق المطلوب لتأشيرة ألمانيا؟",
+    "قبل كام يوم أقدم على إقامة ألمانيا؟",
+    "بعد كام يوم أطلع إقامة ألمانيا؟",
+    # fee, length and place
+    "تجديد إقامة ألمانيا بكام؟",
+    "ما رسوم تجديد الإقامة في ألمانيا؟",
+    "ما مدة تجديد الإقامة في ألمانيا؟",
+    "فين أجدد إقامة ألمانيا؟",
+    # a second question, on the same line or the next
+    "ما شروط ورسوم تجديد الإقامة في ألمانيا؟",
+    "ما شروط تجديد الإقامة في ألمانيا وفين أقدم؟",
+    "ما شروط تجديد الإقامة في ألمانيا؟ وبكام؟",
+    "ما شروط تجديد الإقامة في ألمانيا؟\nوالرسوم كام؟",
+    # one more word
+    "ما شروط تجديد إقامة العمل في ألمانيا؟",
+    "ما شروط تجديد الإقامة في ألمانيا بعد التخرج؟",
+    "ما شروط تجديد الإقامة في ألمانيا وفرنسا؟",
+    "لو ابني اتأخر 3 سنين في التخرج في ألمانيا، الإقامة بتتجدد إزاي؟",
+    # another thing renewed, another delay, or a yes/no question
+    "إيه الورق المطلوب لتجديد جواز السفر في ألمانيا؟",
+    "ما شروط تجديد التأمين في ألمانيا؟",
+    "لو ابني اتأخر في الوصول لألمانيا، الإقامة بتتجدد إزاي؟",
+    "لو ابني رسب في ألمانيا، الإقامة بتتجدد إزاي؟",
+    "لو ابني اتأخر في التخرج في ألمانيا، الإقامة بتتلغي؟",
+    "هل الإقامة بتتجدد لو ابني اتأخر في التخرج في ألمانيا؟",
+])
+def test_anything_beyond_a_whole_renewal_question_is_not_covered(question):
+    assert find_topic(question, ["ألمانيا"]) != "germany_renewal"
+
+
+@pytest.mark.parametrize("question, _", WHOLE_RENEWAL)
+def test_whole_renewal_questions_about_two_countries_are_not_covered(question, _):
+    assert find_topic(question.format("ألمانيا وإيطاليا"), ["ألمانيا", "إيطاليا"]) is None
+
+
+@pytest.mark.parametrize("country", COUNTRIES)
+@pytest.mark.parametrize("question, _", WHOLE_RENEWAL)
+def test_whole_renewal_questions_in_other_countries_are_unchanged(generator, question, _, country, monkeypatch):  # noqa: F811
+    question = question.format(country)
+    assert find_topic(question, [country]) is None
+    answer = _ask(generator, question)
+    monkeypatch.setattr(general_facts, "_GERMANY_RENEWAL", {})
+    assert _ask(generator, question) == answer
 
 
 @pytest.mark.parametrize("question, country", [

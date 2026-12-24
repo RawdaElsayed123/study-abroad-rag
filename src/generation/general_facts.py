@@ -14,7 +14,8 @@ or when to renew the residence permit.
 import re
 
 from src.generation.guide_facts import (
-    _NAMED_PLACE, _compact, _compile, _format_number, _residence_question, detect_topics,
+    _ADDED_LINE, _NAMED_PLACE, _compact, _compile, _format_number, _question_text, _residence_question,
+    detect_topics,
 )
 from src.query_normalization import normalize_query_text
 
@@ -463,6 +464,28 @@ def _age(question: str) -> int | None:
     return int(next(group for group in match.groups() if group)) if match else None
 
 
+# Whole questions about renewing the permit in Germany, after the country's name is
+# removed, and the fact each asks for. The entire question must match, so another
+# word (first permit, fee, place, "3 years") or a second question never qualifies.
+_PERMIT = r"(?:الاقامه|اقامه(?: (?:الطالب|ابني|بنتي))?)"
+_GERMANY_RENEWAL = {
+    "conditions": re.compile(
+        rf"(?:(?:ما|ما هي|ايه) شروط تجديد|ايه الورق المطلوب لتجديد) {_PERMIT}(?: في)? ?[?؟]?"),
+    "when": re.compile(rf"قبل كام يوم (?:اجدد|نجدد) {_PERMIT}(?: في)? ?[?؟]?"),
+    "delay": re.compile(
+        r"لو (?:ابني اتاخر|بنتي اتاخرت) في التخرج(?: في)? ?[،,]? ?الاقامه بتتجدد ازاي(?: في)? ?[?؟]?"),
+}
+
+
+def _germany_renewal_fact(query: str) -> str | None:
+    """The renewal fact a supported whole question asks for, or None."""
+    first, *others = (query or "").splitlines() or [""]
+    if any(line.strip() and not _ADDED_LINE.match(normalize_query_text(line)) for line in others):
+        return None
+    question = _question_text(first)[0]
+    return next((fact for fact, pattern in _GERMANY_RENEWAL.items() if pattern.fullmatch(question)), None)
+
+
 def _exact_germany_topic(query: str, question: str) -> str | None:
     """The only three Germany questions answered here; anything broader is not."""
     topics = set(detect_topics(query))
@@ -475,6 +498,8 @@ def _exact_germany_topic(query: str, question: str) -> str | None:
     ):
         return "germany_insurance"
     if topics == {"residence"} and _residence_question(query) == "renewal":
+        return "germany_renewal"
+    if "residence" in topics and _germany_renewal_fact(query):
         return "germany_renewal"
     return None
 
@@ -586,6 +611,13 @@ def _choose(topic: str, question: str, countries: list[str]) -> tuple[str, list[
             shown.append("others")
         brief = re.search(r"\bvisit|\bweeks?\b|\bfirst\b|\bdays?\b|زيار|ازور|اسبوع|اول فتره|ايام", question)
         return ("parents_visit", shown + ["visit"], None) if brief else (topic, shown + ["visit"], False)
+    if topic == "germany_renewal":
+        # The same facts, with the one asked for in front.
+        asked = _germany_renewal_fact(question)
+        words = set(re.findall(r"\w+", question))
+        if asked is None and words & {"متي", "امتي", "when"} and not words & {"كيف", "ازاي", "how"}:
+            asked = "when"
+        return topic, sorted(everything, key=lambda fact: fact != asked), None
     if topic == "aps":
         needed = re.search(r"\bneed|requir|\bmust\b|have to|necessary|mandatory|محتاج|لازم|مطلوب|يلزم|ضروري|اجباري", question)
         return topic, everything, False if needed else None
