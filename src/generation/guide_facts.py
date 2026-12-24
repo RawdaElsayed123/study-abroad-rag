@@ -1465,6 +1465,29 @@ _ONE_UNIVERSITY = {
         "METU": r"\bmetu\b|middle east technical|الشرق الاوسط التقنيه", "Medipol": r"medipol|ميديبول",
         "BAU": r"\bbau\b|bah[cç]e[sş]ehir|بهتشه", "Koç": r"\bko[cç]\b|كوتش", "Bilkent": r"bilkent|بيلكنت", "Sabancı": r"sabanc[iı]|سابانجي",
     },
+    "إسبانيا": {"IE University": r"\bie\b", "Universidad Europea": r"universidad europea|الجامعه الاوروبيه"},
+    # "A Warsaw university" and "a university in Warsaw" are any university there.
+    "بولندا": {
+        "Public, University of Warsaw": r"(?<!medical )\buniversity of warsaw\b|(?<!\ba )\bwarsaw university\b(?! of\b)|"
+                                        r"جامعه وارسو\b(?! (?:التقنيه|الطبيه|لعلوم الحياه|للاقتصاد|الاقتصاديه))",
+        "Warsaw University of Technology": r"warsaw university of technology|وارسو التقنيه",
+        "Medical University of Warsaw": r"medical university of warsaw|warsaw medical university|وارسو الطبيه",
+        "Jagiellonian": r"jagiellonian|ياجيلونيان", "Kozminski": r"ko[zź]mi[nń]ski|كوزمينسكي",
+    },
+    # "جامعة جورجيا" may mean any university in the country, so UG is left out.
+    "جورجيا": {
+        "Tbilisi State Medical University": r"tbilisi state medical|\btsmu\b|تبليسي الطبيه",
+        "Batumi State University": r"batumi state university|جامعه باتومي", "Ilia State University": r"\bilia\b|ايليا",
+        "Kutaisi International University": r"kutaisi international|جامعه كوتايسي",
+        "Caucasus University": r"caucasus university|جامعه القوقاز\b(?! الدوليه)",
+        "Caucasus International University": r"caucasus international|القوقاز الدوليه",
+        "East European University": r"east european university|جامعه اوروبا الشرقيه",
+    },
+}
+# The universities with a fact of their own under another topic than tuition.
+_ONE_UNIVERSITY_ELSEWHERE = {
+    ("تركيا", "scholarship"): {"Medipol", "Sabancı", "Koç"},
+    ("جورجيا", "language"): {"Ilia State University"},
 }
 # One university's part of the shared Hungarian IELTS fact, same numbers.
 _ONE_UNIVERSITY_ENGLISH = {
@@ -1515,11 +1538,18 @@ def _requested_facts(query: str, country: str, topic: str, chosen: list[dict]) -
         first = named("Step 1, equivalency") if equivalency else named("Step 3, PCE exams")
         # The assessment is the next step, and the score the exams add to.
         return first + named("Step 2, assessment") if first else None
-    if topic not in {"tuition", "language"}:
+    elsewhere = _ONE_UNIVERSITY_ELSEWHERE.get((country, topic))
+    if topic not in {"tuition", "language"} and elsewhere is None:
         return None
     names = [name for name, cue in _ONE_UNIVERSITY.get(country, {}).items() if re.search(cue, question)]
     if len(names) != 1:
         return None
+    if elsewhere is not None:
+        facts = named(names[0]) if names[0] in elsewhere else []
+        if facts and topic == "language":
+            # The guide states this law right after Ilia's rule.
+            facts += named("A new law from June 2026")
+        return facts or None
     if topic == "tuition":
         facts = named(names[0])
         if names[0] == "Koç" and "med" in _focus(query):
