@@ -1,0 +1,374 @@
+{
+ "good": [
+  [
+   "Is there a minimum score for Egyptians in Italy?",
+   "No, there is no national minimum score."
+  ],
+  [
+   "Is the Egyptian five-year technical diploma accepted by public universities in Italy?",
+   "Yes, the Egyptian five-year technical diploma is accepted by public universities in Italy."
+  ],
+  [
+   "Can I use my Egyptian secondary certificate to apply for a bachelor's at an Italian public university?",
+   "Yes, the Egyptian general secondary certificate is accepted for a bachelor's at public universities (Sapienza names them explicitly)."
+  ],
+  [
+   "هل الثانوية العامة المصرية مقبولة للبكالوريوس في الجامعات الحكومية في إيطاليا؟",
+   "نعم، الثانوية العامة والثانوية الأزهرية والدبلوم الفني (5 سنوات) مقبولة للبكالوريوس في الجامعات الحكومية في إيطاليا."
+  ],
+  [
+   "هل يوجد حد أدنى للمجموع للقبول في إيطاليا؟",
+   "لا، لا يوجد حد أدنى وطني للمجموع."
+  ],
+  [
+   "معايا دبلوم فني خمس سنين، ينفع اقدم في ايطاليا؟",
+   "نعم، الثانوية العامة والثانوية الأزهرية والدبلوم الفني (خمس سنوات) مقبولة للبكالوريوس في جامعات حكومية."
+  ],
+  [
+   "ينفع اقدم بالثانوية العامة على جامعة حكومية في ايطاليا؟",
+   "نعم، الثانوية العامة مقبولة للبكالوريوس في جامعات حكومية وتنص عليها جامعة سابينزا بالاسم."
+  ],
+  [
+   "في حد أدنى للمجموع في ايطاليا؟",
+   "لا، لا يوجد حد أدنى وطني للمجموع."
+  ],
+  [
+   "Can I work while studying in Poland?",
+   "Yes, a full-time student on a student visa or student residence needs no work permit, can work even while waiting for the residence permit, and has no official limit on hours."
+  ],
+  [
+   "Can I work while studying in Hungary?",
+   "Yes, students may work 30 hours per week during the study period, and full-time for up to 90 days per year outside it."
+  ],
+  [
+   "Can I work while studying in Georgia?",
+   "No, working without the right to do so is fined."
+  ],
+  [
+   "هل يمكنني العمل أثناء الدراسة في جورجيا؟",
+   "لا، لا توجد قاعدة رسمية تسمح لحامل إقامة الطالب بالعمل."
+  ],
+  [
+   "هل يمكنني العمل أثناء الدراسة في إسبانيا؟",
+   "نعم، يمكن العمل تلقائيًا دون إجراء إضافي حتى 30 ساعة أسبوعيًا، بشرط التوافق مع الدراسة وأن يكون العمل في نفس الإقليم."
+  ],
+  [
+   "ينفع اشتغل وانا بدرس في ايطاليا؟",
+   "نعم، يمكن العمل 20 ساعة أسبوعيًا بحد أقصى 1,040 ساعة في السنة."
+  ],
+  [
+   "ينفع اشتغل وانا بدرس في تركيا؟",
+   "إقامة الطالب وحدها لا تسمح بالعمل ويلزم تصريح عمل."
+  ],
+  [
+   "Can I work while studying in Turkey?",
+   "Bachelor's students can apply for a part-time work permit after completing the first year, and master's students can apply from the start through the e-İzin system."
+  ],
+  [
+   "هل مستوى B1 يكفي للدراسة في إسبانيا؟",
+   "لا، مستوى B1 لا يكفي."
+  ],
+  [
+   "Is B1 Spanish enough to study in Spain?",
+   "No, B1 Spanish is not enough to study in Spain."
+  ],
+  [
+   "Are Egyptian bank statements accepted for Poland?",
+   "No, Egyptian bank statements are not accepted."
+  ],
+  [
+   "Can I use my Egyptian bank statement for the Polish visa?",
+   "No, Egyptian bank statements are not accepted."
+  ],
+  [
+   "Is health insurance required in Georgia?",
+   "Yes, health insurance is required at enrolment, at about 15–25 USD per month in Georgia."
+  ],
+  [
+   "محتاج تأمين صحي في بولندا؟",
+   "مطلوب تأمين سفر بقيمة 30,000 يورو ساري في شنغن من شركة على قائمة الخارجية البولندية."
+  ],
+  [
+   "هل الثانوية المصرية مقبولة في جورجيا؟",
+   "نعم، الثانوية المصرية مقبولة بالاسم في قوائم الجامعات، ولا يوجد حد أدنى معلن للمجموع."
+  ],
+  [
+   "Is there a central application system in Turkey?",
+   "No, there is no central application."
+  ],
+  [
+   "Is the recognition statement free in Poland?",
+   "Yes, the recognition statement is free in Poland."
+  ],
+  [
+   "Are fingerprints required for the Italian visa?",
+   "Yes, fingerprints are required for the Italian visa."
+  ],
+  [
+   "هل السكن المؤكد شرط لتأشيرة إيطاليا؟",
+   "نعم، السكن المؤكد شرط للتأشيرة."
+  ],
+  [
+   "محتاج شهادة لغة لتأشيرة إيطاليا؟",
+   "نعم، شهادة لغة B2 مطلوبة."
+  ],
+  [
+   "Is a preparatory year required in Hungary?",
+   "No, a preparatory year is not required in Hungary."
+  ],
+  [
+   "هل يحتاج الطالب تصريح عمل في بولندا؟",
+   "الطالب المنتظم بتأشيرة أو إقامة طالب لا يحتاج تصريح عمل."
+  ],
+  [
+   "Do I need a work permit to work as a student in Poland?",
+   "A full-time student on a student visa or student residence needs no work permit."
+  ],
+  [
+   "Is a sworn translation required in Spain?",
+   "Yes, educational documents authenticated by the Egyptian Foreign Ministry, with a sworn translation, are required."
+  ],
+  [
+   "How long does the visa take for Italy?",
+   "Processing officially takes up to 90 days."
+  ],
+  [
+   "How long does the visa take for Hungary?",
+   "The visa takes 15 administrative days plus a decision within 60 days."
+  ],
+  [
+   "Can I work 35 hours a week while studying in Spain?",
+   "No, you can work up to 30 hours a week."
+  ],
+  [
+   "هل تمنح جورجيا الخريجين إقامة للبحث عن عمل؟",
+   "لا، بعد التخرج: لا يوجد تصريح إقامة مخصص للخريجين."
+  ],
+  [
+   "هل يمكن للقاصر الدراسة في إسبانيا؟",
+   "الحد الأدنى للسن 17 عامًا، ويحتاج القاصر إلى موافقة الوالدين موثقة."
+  ],
+  [
+   "ينفع اشتغل بعد التخرج في إسبانيا؟",
+   "لا، إقامة 24 شهرًا للبحث عن عمل أو بدء مشروع (غير قابلة للتمديد وبدون عمل خلالها)، أو التحويل المباشر إلى إقامة عمل بعقد."
+  ],
+  [
+   "How many hours can students work in Hungary?",
+   "Students may work 30 hours per week during the study period in Hungary."
+  ],
+  [
+   "كم تكلفة المعيشة الشهرية الرسمية في تركيا؟",
+   "لا يوجد تقدير رسمي موحد للمعيشة في تركيا، وتختلف التكلفة حسب المدينة والسكن."
+  ]
+ ],
+ "bad": [
+  [
+   "Can a first-year bachelor's student work part time in Turkey?",
+   "A first-year bachelor's student can apply for a part-time work permit through the e-İzin system."
+  ],
+  [
+   "Can a first-year bachelor's student work part time in Turkey?",
+   "Yes, bachelor's students can apply for a part-time work permit through the e-İzin system."
+  ],
+  [
+   "هل تسمح إقامة الطالب في تركيا باستقدام والديه؟",
+   "لا، القرار خلال 90 يومًا كحد أقصى، والتصريح بمدة الدراسة."
+  ],
+  [
+   "محتاج اثبت فلوس قد ايه لفيزا إسبانيا، ومصاريف الجامعة بتتحسب منهم؟",
+   "نعم، إثبات القدرة المالية: 600 يورو شهريًا (100% من مؤشر IPREM لعام 2026) لمدة أقصاها 12 شهرًا، بكشف حساب 6 أشهر."
+  ],
+  [
+   "لازم اقدم على التأمين الحكومي في تركيا امتى؟",
+   "نعم، خلال 3 أشهر من بداية العام الدراسي يمكنه دخول التأمين الصحي الحكومي."
+  ],
+  [
+   "What is the price of the health insurance I need for Spain?",
+   "Required: health insurance from a company authorised in Spain, with cover similar to the public system, for the whole stay."
+  ],
+  [
+   "هل يمكنني العمل في تركيا وأنا طالب بكالوريوس؟",
+   "نعم، يمكن لطالب البكالوريوس التقديم على تصريح عمل جزئي عبر نظام e-İzin."
+  ],
+  [
+   "هل تكفي شهادة اللغة الإنجليزية في مهارتين فقط لتأشيرة إيطاليا؟",
+   "نعم، شهادة لغة B2 مطلوبة."
+  ]
+ ],
+ "fresh_good": [
+  [
+   "Do students need a work permit in Poland?",
+   "No, a full-time student on a student visa needs no work permit."
+  ],
+  [
+   "Is there a fixed amount for proof of funds in Georgia?",
+   "The guide does not state a fixed official amount for the Georgian visa."
+  ],
+  [
+   "هل بطاقة الإقامة في إسبانيا تجدد سنويا؟",
+   "نعم، تُجدد سنويًا بشهادة القيد وإثبات الدفع."
+  ],
+  [
+   "هل يمكن تمديد إقامة البحث عن عمل بعد التخرج في المجر؟",
+   "لا، إقامة البحث عن عمل 9 أشهر كحد أقصى وغير قابلة للتمديد."
+  ],
+  [
+   "How long is the job search residence after graduation in Italy?",
+   "After graduation, the residence is up to 12 months to look for work or start a project."
+  ],
+  [
+   "كم مدة تأشيرة إيطاليا؟",
+   "تستغرق التأشيرة رسميًا حتى 90 يومًا."
+  ],
+  [
+   "How much is the visa fee for Poland?",
+   "The fee is 150 USD in cash, non-refundable."
+  ],
+  [
+   "الفيزا بتاعة بولندا بكام؟",
+   "الرسوم 150 دولارًا نقدًا غير مستردة."
+  ],
+  [
+   "Is B2 English required in Hungary?",
+   "Yes, English at B2 level is required."
+  ],
+  [
+   "هل شهادة اللغة مطلوبة لتأشيرة بولندا؟",
+   "نعم، شهادة لغة الدراسة مطلوبة."
+  ],
+  [
+   "Can master's students work in Turkey?",
+   "Master's students can apply for a work permit from the start through the e-İzin system."
+  ],
+  [
+   "Is university housing available for foreigners in Georgia?",
+   "University residence is very limited for foreigners."
+  ]
+ ],
+ "fresh_bad": [
+  [
+   "Can my parents live with me in Turkey?",
+   "Yes, apply for residence through e-ikamet via the international student office."
+  ],
+  [
+   "هل يستطيع والداي الإقامة معي في إسبانيا؟",
+   "نعم، تُستخرج بطاقة TIE من الشرطة خلال شهر."
+  ],
+  [
+   "Is IELTS 5 enough for Georgia?",
+   "Yes, many universities accept an online interview."
+  ],
+  [
+   "هل يمكنني العمل بعد التخرج مباشرة في إسبانيا؟",
+   "نعم، إقامة 24 شهرًا للبحث عن عمل."
+  ],
+  [
+   "How much is the visa fee for Hungary?",
+   "The visa takes 4 to 8 weeks."
+  ],
+  [
+   "How long does the visa take for Poland?",
+   "The fee is 150 USD in cash."
+  ],
+  [
+   "امتى اقدم على التأمين في تركيا؟",
+   "أيوه، التأمين الصحي مطلوب."
+  ],
+  [
+   "Can I join public insurance in Turkey at any time?",
+   "Yes, students can join public health insurance."
+  ],
+  [
+   "هل يعمل طالب السنة الأولى في تركيا؟",
+   "يمكن لطالب البكالوريوس التقديم على تصريح عمل جزئي عبر نظام e-İzin."
+  ],
+  [
+   "Can graduates stay in Georgia?",
+   "Yes, graduates can stay with a graduate residence."
+  ],
+  [
+   "Are copies of the admission letter accepted for Poland?",
+   "Yes, the admission letter is accepted."
+  ],
+  [
+   "Is 1,500 EUR enough for proof of funds in Italy?",
+   "Yes, 1,500 EUR is enough."
+  ]
+ ],
+ "parent_good": [
+  [
+   "ينفع ابني يشتغل وهو بيدرس في جورجيا؟",
+   "لا، لا توجد قاعدة رسمية تسمح لحامل إقامة الطالب بالعمل."
+  ],
+  [
+   "بنتي تقدر تشتغل وهي بتدرس في المجر؟ هل ده مسموح",
+   "نعم، يمكن للطالب العمل 30 ساعة أسبوعيًا أثناء فترة الدراسة."
+  ],
+  [
+   "Can my son work while he studies in Italy?",
+   "Yes, students may work 20 hours per week, up to 1,040 hours per year."
+  ],
+  [
+   "Does my daughter need health insurance in Georgia?",
+   "Yes, health insurance is required at enrolment."
+  ],
+  [
+   "هل يحتاج ابني حساب مغلق أو مبلغ محدد لجورجيا؟",
+   "لا يذكر الدليل مبلغًا رسميًا محددًا لتأشيرة جورجيا."
+  ],
+  [
+   "ابني معاه ثانوية أزهرية، ينفع يقدم في إيطاليا؟",
+   "نعم، الثانوية الأزهرية مقبولة للبكالوريوس في جامعات حكومية."
+  ],
+  [
+   "هل ابني محتاج يحجز السكن قبل تأشيرة إيطاليا؟",
+   "نعم، السكن المؤكد شرط للتأشيرة، لذلك يجب حجزه قبل التقديم."
+  ],
+  [
+   "Is there a minimum score my son must get for Georgia?",
+   "No, there is no announced minimum score."
+  ],
+  [
+   "في مجموع معين لازم اجيبه عشان ادخل جامعة في المجر؟",
+   "لا، لا يوجد حد أدنى وطني موحد معلن لمجموع الثانوية."
+  ],
+  [
+   "ينفع بنتي تشتغل بعد ما تتخرج في إسبانيا؟",
+   "لا، الإقامة 24 شهرًا للبحث عن عمل وبدون عمل خلالها."
+  ]
+ ],
+ "parent_bad": [
+  [
+   "ينفع ابني يشتغل وهو بيدرس في جورجيا؟",
+   "نعم، يمكن للطالب العمل."
+  ],
+  [
+   "ينفع ابني يشتغل وهو بيدرس في تركيا؟",
+   "نعم، يمكن لطالب البكالوريوس التقديم على تصريح عمل جزئي."
+  ],
+  [
+   "Can I live with my son in Turkey while he studies?",
+   "Yes, the permit covers the length of study."
+  ],
+  [
+   "ينفع اقعد مع بنتي في إيطاليا وهي بتدرس؟",
+   "نعم، التجديد قبل الانتهاء بـ60 يومًا."
+  ],
+  [
+   "Can my son work full time while he studies in Italy?",
+   "Yes, students may work."
+  ],
+  [
+   "هل ينفع ابني يقدم بصورة خطاب القبول في بولندا؟",
+   "نعم، خطاب القبول مطلوب."
+  ],
+  [
+   "Can my daughter stay after she graduates in Georgia?",
+   "Yes, she can stay after graduation."
+  ],
+  [
+   "ابني عنده IELTS 5، ده كفاية لبولندا؟",
+   "نعم، الإنجليزية بمستوى B2."
+  ]
+ ]
+}

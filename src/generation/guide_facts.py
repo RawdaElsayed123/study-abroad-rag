@@ -145,12 +145,14 @@ RULES = {
         ("work", "after", "إقامة بحث عن عمل لحد # شهر مع حق الشغل خلالها، ثم البطاقة الزرقاء",
          "After graduation: a job-search residence permit for up to {0} months with the right to work, then the EU Blue Card with a first suitable contract.",
          "بعد التخرج: إقامة بحث عن عمل حتى {0} شهرًا مع حق العمل خلالها، ثم البطاقة الزرقاء الأوروبية مع أول عقد مناسب."),
-        ("residence", "!", "والطالب بيسحب منه شهريا بعد الوصول",
-         "The guide's Germany section does not state the steps, fee or deadline for the residence permit after arrival.",
-         "لا يذكر قسم ألمانيا في الدليل خطوات تصريح الإقامة بعد الوصول أو رسومه أو مهلته."),
+        # The order is from the Germany row of the table on page 15, which is not
+        # in the search index; the text names that page itself.
+        ("residence", "! nopage", "والطالب بيسحب منه شهريا بعد الوصول",
+         "After arrival, register your address with the municipality, then register with the immigration office (Ausländerbehörde), according to the table on page 15. The guide does not state the fee or deadline for this.",
+         "بعد الوصول: سجّل عنوانك في البلدية، ثم سجّل في مكتب الأجانب (Ausländerbehörde)، وفقًا لجدول الصفحة 15. ولا يذكر الدليل رسوم ذلك أو مهلته."),
         ("residence", "", "لحد ما التأمين الحكومي يبدأ بعد التسجيل في الجامعة",
-         "What it does say about arrival: public health insurance starts after university enrolment, and the blocked account is then withdrawn monthly.",
-         "ما يذكره عن فترة الوصول: يبدأ التأمين الصحي الحكومي بعد التسجيل في الجامعة، ويُسحب من الحساب المغلق شهريًا."),
+         "The guide also says this about arrival: public health insurance starts after university enrolment, and the blocked account is then withdrawn monthly.",
+         "ويذكر الدليل أيضًا عن فترة الوصول: يبدأ التأمين الصحي الحكومي بعد التسجيل في الجامعة، ويُسحب من الحساب المغلق شهريًا."),
         ("tuition", "! pub", "معظم الولايات ما بتاخدش مصاريف دراسة من الطالب الأجنبي، بس مساهمة فصلية بتغطي المواصلات والخدمات من # لـ # يورو كل فصل",
          "Public universities: most states charge no tuition, only a semester contribution of €{0}–{1} per semester covering transport and services.",
          "الجامعات الحكومية: معظم الولايات بدون رسوم دراسية، فقط مساهمة فصلية من {0} إلى {1} يورو كل فصل تغطي المواصلات والخدمات."),
@@ -256,8 +258,8 @@ RULES = {
          "Smaller cities in Catalonia: €{0}–{1} per the regional government. The guide does not say whether this is rent only or total costs.",
          "المدن الأصغر في كتالونيا: من {0} إلى {1} يورو حسب تقدير حكومة الإقليم، ولا يوضح الدليل هل هو للسكن فقط أم لإجمالي المعيشة."),
         ("work", "! during", "الطالب الجامعي يقدر يشتغل تلقائيا بدون إجراء إضافي لحد # ساعة أسبوعيا، بشرط التوافق مع الدراسة وفي نفس الإقليم، والتجاوز بينهي الإقامة",
-         "Yes. University students may work up to {0} hours per week automatically, with no extra procedure, if the work is compatible with their studies and in the same region. Exceeding the limit ends the residence.",
-         "نعم، يمكن للطالب الجامعي العمل تلقائيًا دون إجراء إضافي حتى {0} ساعة أسبوعيًا، بشرط التوافق مع الدراسة وأن يكون العمل في نفس الإقليم. وتجاوز الحد ينهي الإقامة."),
+         "University students may work up to {0} hours per week automatically, with no extra procedure, if the work is compatible with their studies and in the same region. Exceeding the limit ends the residence.",
+         "يمكن للطالب الجامعي العمل تلقائيًا دون إجراء إضافي حتى {0} ساعة أسبوعيًا، بشرط التوافق مع الدراسة وأن يكون العمل في نفس الإقليم. وتجاوز الحد ينهي الإقامة."),
         ("work", "after", "إقامة بحث عن عمل أو مشروع # شهر غير قابلة للتمديد (بدون شغل خلالها)، أو التحويل المباشر لإقامة عمل بعقد",
          "After graduation: a {0}-month residence to look for work or start a project (non-extendable, and working is not allowed during it), or a direct switch to a work residence with a contract.",
          "بعد التخرج: إقامة {0} شهرًا للبحث عن عمل أو بدء مشروع (غير قابلة للتمديد وبدون عمل خلالها)، أو التحويل المباشر إلى إقامة عمل بعقد."),
@@ -357,8 +359,8 @@ RULES = {
          "Turin: about €{5}–{6} per month (room €{0}–{1}, food €{2}–{3}, student transport €{4}).",
          "تورينو: من {5} إلى {6} يورو شهريًا تقريبًا (غرفة من {0} إلى {1}، طعام من {2} إلى {3}، مواصلات طلابية {4})."),
         ("work", "! during", "# ساعة أسبوعيا بحد أقصى # ساعة في السنة",
-         "Yes. Students may work {0} hours per week, up to {1} hours per year.",
-         "نعم، يمكن للطالب العمل {0} ساعة أسبوعيًا بحد أقصى {1} ساعة في السنة."),
+         "Students may work {0} hours per week, up to {1} hours per year.",
+         "يمكن للطالب العمل {0} ساعة أسبوعيًا بحد أقصى {1} ساعة في السنة."),
         ("work", "after", "إقامة بحث عن عمل أو تأسيس مشروع لحد # شهر، بشرط تأمين صحي وإثبات مالي وسكن",
          "After graduation: a residence of up to {0} months to look for work or start a project, on condition of health insurance, proof of funds and accommodation.",
          "بعد التخرج: إقامة للبحث عن عمل أو تأسيس مشروع حتى {0} شهرًا، بشرط التأمين الصحي والإثبات المالي والسكن."),
@@ -467,8 +469,8 @@ RULES = {
          "Corvinus estimates €{4}–{5} per month in total, including food and other expenses of €{2}–{3}.",
          "تقدّر جامعة كورفينوس الإجمالي من {4} إلى {5} يورو شهريًا، منها طعام ومصاريف من {2} إلى {3} يورو."),
         ("work", "! during", "# ساعة أسبوعيا أثناء الدراسة، ودوام كامل لحد # يوم في السنة خارج فترة الدراسة، بكارنيه طالب ساري",
-         "Yes. Students may work {0} hours per week during the study period, and full-time for up to {1} days per year outside it, with a valid student card.",
-         "نعم، يمكن للطالب العمل {0} ساعة أسبوعيًا أثناء فترة الدراسة، ودوامًا كاملًا حتى {1} يومًا في السنة خارجها، ببطاقة طالب سارية."),
+         "Students may work {0} hours per week during the study period, and full-time for up to {1} days per year outside it, with a valid student card.",
+         "يمكن للطالب العمل {0} ساعة أسبوعيًا أثناء فترة الدراسة، ودوامًا كاملًا حتى {1} يومًا في السنة خارجها، ببطاقة طالب سارية."),
         ("work", "after", "إقامة بحث عن عمل أو تأسيس مشروع # شهور كحد أقصى، غير قابلة للتمديد، والتقديم من داخل المجر قبل انتهاء الإقامة بـ # يوم",
          "After graduation: a residence of up to {0} months to look for work or start a business, non-extendable. Apply from inside Hungary at least {1} days before the current permit expires.",
          "بعد التخرج: إقامة للبحث عن عمل أو تأسيس مشروع {0} أشهر كحد أقصى وغير قابلة للتمديد، ويكون التقديم من داخل المجر قبل انتهاء الإقامة بـ{1} يومًا على الأقل."),
@@ -586,8 +588,8 @@ RULES = {
          "Kraków: a budget of PLN {2}–{3} per month.",
          "كراكوف: ميزانية من {2} إلى {3} زلوتي شهريًا."),
         ("work", "! during", "الطالب المنتظم على تأشيرة طالب أو إقامة طالب مش محتاج تصريح عمل خالص، وبيقدر يشتغل حتى أثناء انتظار تصريح الإقامة، ومفيش حد رسمي للساعات",
-         "Yes. A full-time student on a student visa or student residence needs no work permit, can work even while waiting for the residence permit, and has no official limit on hours.",
-         "نعم، الطالب المنتظم بتأشيرة أو إقامة طالب لا يحتاج تصريح عمل، ويمكنه العمل حتى أثناء انتظار تصريح الإقامة، ولا يوجد حد رسمي للساعات."),
+         "A full-time student on a student visa or student residence needs no work permit, can work even while waiting for the residence permit, and has no official limit on hours.",
+         "الطالب المنتظم بتأشيرة أو إقامة طالب لا يحتاج تصريح عمل، ويمكنه العمل حتى أثناء انتظار تصريح الإقامة، ولا يوجد حد رسمي للساعات."),
         ("work", "after", "إقامة مؤقتة # شهور للبحث عن عمل أو تأسيس مشروع (مرة واحدة)، وخريج الدراسة المنتظمة مش محتاج تصريح عمل",
          "After graduation: a one-time {0}-month temporary residence to look for work or start a business. Graduates of full-time study do not need a work permit.",
          "بعد التخرج: إقامة مؤقتة {0} أشهر للبحث عن عمل أو تأسيس مشروع (مرة واحدة)، ولا يحتاج خريج الدراسة المنتظمة تصريح عمل."),
@@ -788,8 +790,8 @@ RULES = {
          "The guide does not state a fixed official amount for the Georgian visa.",
          "لا يذكر الدليل مبلغًا رسميًا محددًا لتأشيرة جورجيا."),
         ("insurance", "!", "التأمين الصحي مطلوب عند التسجيل، حوالي # لـ # دولار شهريا، وبعض الجامعات بتدمجه",
-         "Yes. Health insurance is required at enrolment, at about US${0}–{1} per month; some universities include it in their fees.",
-         "نعم، التأمين الصحي مطلوب عند التسجيل، بنحو {0} إلى {1} دولارًا شهريًا، وبعض الجامعات تدمجه في رسومها."),
+         "Health insurance is required at enrolment, at about US${0}–{1} per month; some universities include it in their fees.",
+         "التأمين الصحي مطلوب عند التسجيل، بنحو {0} إلى {1} دولارًا شهريًا، وبعض الجامعات تدمجه في رسومها."),
         ("insurance", "", "تأمين سفر يغطي حوادث فوق # لاري",
          "The visa also needs travel insurance covering accidents above {0} GEL.",
          "تحتاج التأشيرة أيضًا إلى تأمين سفر يغطي الحوادث فوق {0} لاري."),
@@ -868,6 +870,25 @@ _AFTER_GRADUATION = re.compile(
     r"(?:residence|stay|work|options?)\b.*(?<!school )\bgraduates?\b|"
     r"graduate residence|بعد (?:ما )?(?:ال)?(?:تخرج|اتخرج)|بعد ما اخلص|الخريج|خريجين"
 )
+# Other ways to say it. These also need a word about working or staying:
+# "when he graduates, is the degree recognised?" is another question.
+_AFTER_GRADUATION_WORDS = re.compile(
+    r"\b(?:after|once|when|as soon as) (?:\w+ ){0,3}(?:graduat\w*|(?:finish|complet)\w* (?:\w+ )?(?:universit\w*|college|studies|degree|course))|"
+    r"\bafter (?:university|college)\b|"
+    r"\bgraduates?\b(?! (?:stud|school|program|degree|course|level|tuition|admission))|"
+    r"\b(?:بعد|لما|اول ما|بمجرد)(?: ما)? (?:\w+ ){0,2}(?:ال|ي|ا|ت|ن)?تخرج\w*|"
+    r"\b(?:بعد|لما|اول ما)(?: ما)? (?:\w+ ){0,2}(?:ي|ا|ت|ن)?خلص\w* (?:\w+ )?(?:ال)?(?:جامعه|كليه|دراسه|دراسته|دراستها|دراستي)\b|"
+    r"\bبعد (?:انهاء|انتهاء|اكمال|اتمام|نهايه) (?:ال)?(?:دراسه|دراسته|دراستها|دراستي|جامعه|كليه)\b|"
+    r"\b(?:ال|لل)?خريج(?:ين|ي)?\b"
+)
+_JOB_OR_STAY = re.compile(
+    r"\bjobs?\b|\bwork|\bemploy|\bstay|\bremain|\bresiden|"
+    r"شغل|اشتغل|يشتغل|\b(?:ال|لل)?عمل\b|يعمل|وظيف|يقعد|اقعد|تقعد|يفضل (?!مصر)|افضل (?:هناك|قاعد|ادور)|البقاء|يبقي|اقام"
+)
+_FROM_SCHOOL = re.compile(
+    r"\b(?:finish|complet|graduat)\w* (?:from )?(?:\w+ )?(?:high|secondary) school|"
+    r"(?:خلص\w*|تخرج\w*|انهاء|انتهاء|اتمام|خريج\w*)(?: من)? (?:ال)?(?:ثانوي|مدرسه)"
+)
 _DURING_STUDY = re.compile(
     r"\bwhile\b|\bduring\b|\bstudents?\b|\bhours?\b|part[- ]?time|"
     r"اثناء|بدرس|وانا ب|جنب الدراسه|للطالب|للطلاب|الطالب|الطلاب|ساعه|ساعات|جزيي"
@@ -880,9 +901,9 @@ _TOPIC_CUES = (
         r"proof of (?:funds|financ)|financial (?:proof|requirement|means|evidence)|blocked[- ]account|sperrkonto|bank statement|sponsorship|"
         r"(?:money|funds|balance).{0,40}\b(?:show|prove|bank|visa|account)|\b(?:show|prove|proof).{0,40}(?:money|funds|afford)|"
         r"اثبات (?:القدره|مالي|الفلوس|فلوس)|(?:الاثبات|الضمان|القدره) المالي|الاثبات المالي|حساب (?:ال)?مغلق|الحساب المغلق|كشف حساب|"
-        r"اثبت.{0,20}(?:فلوس|ماليه|مبلغ)|كفاله|(?:فلوس|مبلغ|رصيد).{0,30}(?:البنك|للفيزا|للتاشيره|في الحساب)")),
+        r"اثبت.{0,20}(?:فلوس|ماليه|مبلغ)|كفاله|كشوف|معايا (?:كام|قد ايه)\b.{0,12}(?:حساب|بنك)|(?:فلوس|مبلغ|رصيد).{0,30}(?:البنك|للفيزا|للتاشيره|في الحساب)")),
     ("insurance", re.compile(r"insurance|(?:health|medical|private) cover|تامين")),
-    ("documents", re.compile(r"\bdocuments?\b|paperwork|\bpapers?\b|checklist|مستند|وثاي?ق|\bورق|الورق|اوراق|الاوراق|ملف التقديم|ملف الفيزا")),
+    ("documents", re.compile(r"\bdocuments?\b|paperwork|\bpapers?\b|checklist|مستند|وثاي?ق|\btranslat|ترجمه|مترجم|قاصر|\bminors?\b|\bورق|الورق|اوراق|الاوراق|ملف التقديم|ملف الفيزا")),
     ("language", re.compile(
         r"\blanguage|\bielts\b|\btoefl\b|\bdele\b|\bdsh\b|\b[abc][12]\b|\bin english\b|english[- ]taught|\benglish (?:level|score|certificate|test|requirement)|"
         r"\b(?:speak|know|need|learn) (?:the )?(?:english|local language)|لغه|اللغه|لغوي|ايلتس|ايلتز|توفل|انجليزي|انكليزي")),
@@ -904,16 +925,16 @@ _RESIDENCE = re.compile(r"residen[cs]e (?:permit|card|after|process|requested)|r
 _LODGING_SENSE = re.compile(r"(?:تكاليف|تكلفه|سعر|اسعار|سكن و)ا?ل?اقامه|السكن والاقامه")
 _TUITION = re.compile(
     r"tuition|(?:university|college|study|semester|school|programme|program) fees?|\bfees\b(?=.*\b(?:universit|study|bachelor|master))|(?:universit|bachelor|master|degree).{0,25}(?:cost|price|fees?)|(?:cost|price|fees?).{0,30}(?:universit|bachelor|master|degree)|"
-    r"الرسوم الدراسيه|رسوم (?:ال)?(?:دراسه|دراسيه|جامع|بكالوريوس|ماجستير)|مصاريف (?:ال)?(?:جامع|دراس|كلي|بكالوريوس|ماجستير)|تكلفه (?:ال)?(?:جامع|بكالوريوس|ماجستير)|تيوشن"
+    r"الرسوم الدراسيه|رسوم (?:ال)?(?:دراسه|دراسيه|جامع|بكالوريوس|ماجستير)|مصاريف (?:ال)?(?:جامع|دراس|كلي|بكالوريوس|ماجستير)|تكلفه (?:ال)?(?:جامع|بكالوريوس|ماجستير)|تيوشن|جامع\w*.{0,30}(?:بكام|بكم)"
 )
 _BROAD_COST = re.compile(
     r"cost of study|costs? of studying|study(?:ing)? costs?|cost to study|studying.{0,30}\bcosts?\b|how much (?:to|does it cost to|is it to) study|(?:all|total|full|every)\b.{0,25}(?:cost|expense|budget|fees)|"
     r"(?:تكلفه|تكاليف|مصاريف) (?:ال)?دراسه|الدراسه.{0,25}(?:بكام|بكم|كام|تكلف)|(?:كل|جميع|اجمالي) (?:ال)?(?:تكاليف|مصاريف)|(?:التكلفه|الميزانيه) (?:الكليه|الاجماليه|الكامله)"
 )
-_COST = re.compile(r"\bcosts?\b|\bprices?\b|\bfees?\b|how much|expensive|cheap|بكام|بكم|\bكام\b|\bكم\b|تكلف|تكلفه|تكاليف|مصاريف|رسوم|سعر|اسعار|قد ايه")
+_COST = re.compile(r"\bfor free\b|\bcosts?\b|\bprices?\b|\bfees?\b|how much|expensive|cheap|بكام|بكم|\bكام\b|\bكم\b|تكلف|تكلفه|تكاليف|مصاريف|رسوم|سعر|اسعار|قد ايه")
 _ADMISSION = re.compile(
-    r"admission|\badmit|high[- ]?school|secondary|thanaweya|\bapply (?:to|for|at|in)\b|\bget into\b|\benter\b.{0,20}universit|entry (?:requirement|criteria)|qualif|\bsat\b|\by[öo]s\b|\bpce\b|unedasiss|homologac|recogni[sz]|"
-    r"preparatory|foundation year|studienkolleg|minimum (?:score|grade)|direct entry|قبول|ثانويه|الازهر|الدبلوم الفني|مجموع|اقدم (?:علي|بكالوريوس|في)|التقديم (?:علي|ل|في)|معادله|تحضيري|م[ؤو]هل|\bيوس|\bسات\b|تدخلني"
+    r"admission|\badmit|high[- ]?school|secondary|thanaweya|\bapply (?:to|for|at|in)\b|\bget into\b|\benter\b.{0,20}universit|entry (?:requirement|criteria)|qualif|\bsat\b|\by[öo]s\b|\bpce\b|unedasiss|homologac|recogni[szt]|"
+    r"preparatory|foundation year|studienkolleg|minimum (?:[a-z-]+ ){0,3}(?:score|grade)|\d ?(?:%|percent)|direct entry|قبول|ثانويه|الازهر|الدبلوم الفني|مجموع|اقدم (?:علي|بكالوريوس|في)|التقديم (?:علي|ل|في)|معادله|تحضيري|م[ؤو]هل|دبلوم|\bdiploma|central(?:i[sz]ed)? application|application system|تقديم مركزي|certificates?\b.{0,40}\baccept|\baccept(?:ed|s)?\b.{0,40}(?:universit|certificate)|universit\w*.{0,40}\baccept|\bيوس|\bسات\b|تدخلني"
 )
 _GENERIC_REQUIREMENTS = re.compile(
     r"what (?:do i need|is required|are the requirements).{0,25}\bstudy|requirements? (?:for|to) study|study requirements|"
@@ -983,9 +1004,18 @@ def _question_text(query: str) -> tuple[str, str]:
     return re.sub(r"\s+", " ", question).strip(), "\n".join(normalized[1:])
 
 
+# Looked up in the full question: "Spanish" is otherwise removed with "Spain".
+_NATIONAL_LANGUAGE = re.compile(
+    r"\b(?:spanish|italian|german|turkish|polish|hungarian|georgian) (?:is |be |language )?(?:requir|need|necessary|mandatory|enough)|"
+    r"(?:الاسبانيه|الايطاليه|الالمانيه|التركيه|البولنديه|المجريه|الجورجيه) (?:مطلوب|لازم|شرط|ضروري)"
+)
+
+
 def detect_topics(query: str) -> list[str]:
     """List every essential topic the question asks about, most specific first."""
     question, appended = _question_text(query)
+    if question.startswith("طب"):
+        question = _question_text(without_leading_so(query.splitlines()[0]))[0]
 
     marker = re.search(r"(?:requested cost categories|في?[اي]?ي?ات التكاليف المطلوبه):(.*)", appended)
     if marker:
@@ -1008,7 +1038,20 @@ def detect_topics(query: str) -> list[str]:
         inherited = re.search(r"(?:topic|موضوع (?:المقارنه|المتابعه)): (.*)", appended)
         if inherited and not _specific_topics(question):
             question = f"{question} {inherited.group(1)}"
-    return _specific_topics(question)
+    topics = _specific_topics(question)
+    if not topics and _NATIONAL_LANGUAGE.search(normalize_query_text(query.splitlines()[0])):
+        return ["language"]
+    return topics
+
+
+def _after_graduation(question: str) -> bool:
+    """True for a normalized question about life after university."""
+    if _FROM_SCHOOL.search(question):
+        return False
+    return bool(_AFTER_GRADUATION.search(question)) or bool(
+        _AFTER_GRADUATION_WORDS.search(question)
+        and _JOB_OR_STAY.search(question) and not _MASTERS.search(question)
+    )
 
 
 def _specific_topics(question: str) -> list[str]:
@@ -1016,7 +1059,7 @@ def _specific_topics(question: str) -> list[str]:
     question = re.sub(
         r"(how (?:do|does)\b(?! i\b| we\b| students?\b).{0,70}?)\bwork\b", r"\1", question
     )
-    after = bool(_AFTER_GRADUATION.search(question))
+    after = _after_graduation(question)
     topics = [name for name, cue in _TOPIC_CUES if cue.search(question)]
     subject = any(_FOCUS_CUES[tag].search(question) for tag in _SUBJECTS)
     cost = bool(_COST.search(question))
@@ -1065,6 +1108,74 @@ def _specific_topics(question: str) -> list[str]:
     return list(dict.fromkeys(topics))
 
 
+# Cities, regions, universities and official systems the guide names. Each belongs
+# to one country only; names that are also ordinary words ("IE", "سيجد") are left
+# out. "بولونيا" alone is not listed: it is Bologna, but also a common Egyptian
+# name for Poland.
+_PLACES = {
+    "ألمانيا": r"munich|münchen|berlin|bavaria|baden[- ]w[uü]rttemberg|\btum\b|studienkolleg|uni-?assist|\baps\b|ميونخ|ميونيخ|برلين|بافاريا|بادن",
+    "إسبانيا": r"madrid|barcelona|valencia|catalonia|carlos iii|complutense|uned(?:asiss)?\b|\bpce\b|universidad europea|مدريد|برشلون[هة]|فالنسيا|كتالونيا|كارلوس الثالث|كومبلوتنسي",
+    "إيطاليا": r"sapienza|\brome\b|\bmilano?\b|turin|torino|bologna|padua|padova|politecnico|bocconi|universitaly|\bcimea\b|سابينزا|\bروما\b|ميلانو|تورينو|(?:جامعه|مدينه) بولونيا|بادوفا|بوليتكنيكو|بوكوني",
+    "المجر": r"budapest|debrecen|szeged|\bp[eé]cs\b|corvinus|semmelweis|\belte\b|\bbme\b|بودابست|ديبريسن|بيتش|كورفينوس|سيملفايس",
+    "بولندا": r"warsaw|krak[oó]w|cracow|wroc[lł]aw|gda[nń]sk|jagiellonian|kozminski|vistula|civitas|\bnawa\b|وارسو|كراكوف|فروتسواف|جدانسك|ياجيلونيان|كوزمينسكي",
+    "تركيا": r"istanbul|ankara|izmir|\bmetu\b|bilkent|sabanc[iı]|\bko[cç] univ|medipol|\by[oö]s\b|ikamet|bah[cç]e[sş]ehir|[ااإ]سطنبول|انقره|ازمير|بيلكنت|سابانجي|جامعه كوتش|ميديبول|بهتشه",
+    "جورجيا": r"tbilisi|batumi|kutaisi|ilia state|تبليسي|باتومي|كوتايسي|جامعه ايليا",
+}
+_PLACES = {country: re.compile(names) for country, names in _PLACES.items()}
+
+# Questions about every country, or about the Egyptian side of the journey.
+_NOT_ONE_COUNTRY = re.compile(
+    r"\bcountr(?:y|ies)\b|\beverywhere\b|\beach\b|\ball (?:the )?(?:seven|destinations)|"
+    r"\b(?:ال)?(?:دول|دوله|بلد|بلاد)\b|(?:ال)?سبعه|"
+    r"\bhow many universit|كام جامعه|كم جامعه|difference between|\bالفرق بين\b|"
+    r"معادل|تجنيد|تحويل فلوس|احول|المجلس الاعلي|supreme council|military|transfer money|equivalen"
+)
+_NO_SUBJECT = re.compile(
+    r"^(?:(?:and|so|ok) )?(?:how much(?: (?:is|are|does|do|will|would))?(?: (?:it|that|this|they))?(?: (?:cost|be))?|"
+    r"what(?:'s| is) the (?:price|cost)|"
+    r"(?:(?:ال)?(?:تكلفه|سعر|رسوم|مصاريف) )?(?:بكام|كام|بكم|كم)(?: (?:ال)?(?:تكلفه|سعر|رسوم|مصاريف))?)\W*$|"
+    r"^(?:hi |hello )?i(?:'d| would)? (?:want|like|plan|need|hope|wish) to (?:go )?study(?:ing)?(?: (?!abroad|overseas|outside|online)[a-z]+){0,3}(?: abroad| overseas| outside(?: of)? egypt)?\W*$|"
+    r"^(?:انا )?(?:اريد|اود|ارغب في|عايز|عاوز|عايزه|عاوزه|نفسي|ناوي)(?: ان)?(?: اسافر)? "
+    r"(?:ادرس|الدراسه|دراسه)(?: في)?(?: (?:ال)?خارج| بره| برا)?\W*$"
+)
+
+
+def place_countries(query: str) -> list[str]:
+    """Countries identified by a city, region or university in the question."""
+    lines = (query or "").splitlines()
+    question = normalize_query_text(lines[0]) if lines else ""
+    return [country for country, names in _PLACES.items() if names.search(question)]
+
+
+_OFFICIAL_SYSTEM = re.compile(
+    r"studienkolleg|uni-?assist|aps|uned(?:asiss)?|pce|universitaly|cimea|nawa|y[oö]s|ikamet"
+)
+
+
+def without_places(text: str) -> str:
+    """Remove city, region and university names, but not systems such as APS."""
+    for names in _PLACES.values():
+        text = names.sub(
+            lambda match: match[0] if _OFFICIAL_SYSTEM.fullmatch(match[0]) else " ", text
+        )
+    return text
+
+
+def names_subject_or_level(query: str) -> bool:
+    """ "medicine", "engineering", "a master's"..."""
+    return bool(_focus(query) & (_SUBJECTS | _LEVELS))
+
+
+def concerns_one_country(query: str) -> bool:
+    """False for "in which country..." and for matters settled in Egypt."""
+    return not _NOT_ONE_COUNTRY.search(normalize_query_text((query or "").splitlines()[0]))
+
+
+def lacks_a_subject(query: str) -> bool:
+    """"How much is it?" or "I want to study abroad": nothing to look up yet."""
+    return bool(_NO_SUBJECT.search(normalize_query_text((query or "").splitlines()[0])))
+
+
 def is_specific_question(query: str) -> bool:
     """Tell a question with a clear topic from an open-ended cost question."""
     if _EXCHANGE_RATE.search(_question_text(query)[0]):
@@ -1073,8 +1184,29 @@ def is_specific_question(query: str) -> bool:
     return bool(topics) and topics != list(_ALL_COSTS)
 
 
+# "طب" also opens a sentence: "so, what if...". These words can only follow that
+# sense; "طب في جورجيا" and "طب وهندسة" may really be about medicine.
+_SO = re.compile(
+    r"^طب[،,]? +(?=(?:و?(?:لو|هل|ايه|ازاي|امتي|فين|ليه|ماذا|بالنسبه)|وفي|وعن|ينفع|ممكن|عايز\w*|عاوز\w*|انا|احنا|ابني|بنتي)\b)"
+)
+
+
+def without_leading_so(query: str) -> str:
+    """Drop an opening "طب" that means "so", not "medicine"."""
+    question = normalize_query_text(query)
+    match = re.match(r"^طب[،,]? +و(?:(?:ال)?(?:جامعه|مدينه) )?(.*)", question)
+    if match and (
+        _COUNTRY_WORDS.match(match[1])
+        or any(names.match(match[1]) for names in _PLACES.values())
+    ):
+        return match[1]
+    return _SO.sub("", question)
+
+
 def _focus(query: str) -> set[str]:
     question, appended = _question_text(query)
+    if question.startswith("طب"):
+        question = _question_text(without_leading_so(query.splitlines()[0]))[0]
     focus = {tag for tag, cue in _FOCUS_CUES.items() if cue.search(question)}
     level = re.search(r"(?:study level|المرحله الدراسيه)[^:]*:(.*)", appended)
     if level and not focus & _LEVELS:
@@ -1085,16 +1217,22 @@ def _focus(query: str) -> set[str]:
         focus -= _SECTORS
     if "dent" in focus and re.search(r"طب (?:ال)?اسنان", question):
         focus.discard("med")
-    if _AFTER_GRADUATION.search(question):
+    if _after_graduation(question):
         focus.add("after")
         if re.search(r"\bwhile\b|\bduring\b|اثناء|بدرس", question):
             focus.add("during")
     elif _DURING_STUDY.search(question):
         focus.add("during")
+    elif re.search(r"topic: work after graduation|(?:المتابعه|المقارنه): العمل بعد التخرج", appended):
+        # "And in Spain?" after a question about graduates.
+        focus.add("after")
     if re.search(r"how long|processing|duration|\btakes?\b|قد ايه|كم (?:تستغرق|تاخذ|مده)|مده|بتاخد|تستغرق", question):
         focus.add("time")
     if _COST.search(question) and not re.search(r"قد ايه", question):
         focus.add("fee")
+    if re.search(r"appeal|refus|reject|اترفض|رفض|مرفوض|اعترض|تظلم", question):
+        # Appeals are neither the usual duration nor the fee.
+        focus -= {"time", "fee"}
     return focus
 
 
@@ -1106,6 +1244,107 @@ def subject_names(query: str) -> list[tuple[str, str]]:
 def asks_after_graduation(query: str) -> bool:
     focus = _focus(query)
     return "after" in focus and "during" not in focus
+
+
+def asks_which_country_after_graduation(query: str) -> bool:
+    """"Which country gives graduates longest?", with no country named."""
+    question = normalize_query_text((query or "").splitlines()[0])
+    return (
+        asks_after_graduation(query) and detect_topics(query) == ["work"]
+        and bool(re.search(r"\bcountr(?:y|ies)\b|\b(?:ال)?(?:دول|دوله|بلد|بلاد)\b", question))
+        and not re.search(r"egypt|\bgulf\b|equivalen|recogni|military|مصر|خليج|معادل|معترف|تجنيد|جيش", question)
+    )
+
+
+def asks_during_and_after(query: str) -> bool:
+    return {"during", "after"} <= _focus(query)
+
+
+def _job_search_stay(answer: str) -> dict | None:
+    """Read one country's verified after-graduation fact."""
+    line = next((
+        item for item in answer.splitlines()
+        if re.search(r"after graduation:|بعد التخرج:", item, re.IGNORECASE)
+    ), "")
+    text = normalize_query_text(line)
+    stay = {
+        "months": 0, "up_to": bool(re.search(r"up to|حتي|كحد اقصي", text)), "apply": None,
+        "blocked": bool(re.search(r"working is not allowed|بدون عمل", text)),
+        "allowed": bool(re.search(r"with the right to work|مع حق العمل", text)),
+    }
+    if re.search(r"no dedicated graduate residence|لا يوجد تصريح اقامه مخصص", text):
+        return stay
+    # "Apply within 6 months" is a deadline, not the length of the stay.
+    deadline = re.search(r"apply within (\d+) months|التقديم خلال (\d+) (?:اشهر|شهرا|شهور)", text)
+    if deadline:
+        if not re.search(r"residence of up to one year|اقامه لمده سنه", text):
+            return None
+        return {**stay, "months": 12, "up_to": True, "apply": int(deadline[1] or deadline[2])}
+    length = re.search(r"(\d+)[- ]months?\b|(\d+) (?:شهرا|اشهر|شهور|شهر)\b", text)
+    return {**stay, "months": int(length[1] or length[2])} if length else None
+
+
+def longer_stay_lead(query: str, sections: list[tuple[str, str]], language: str) -> str | None:
+    """Say which country gives graduates longer, from the facts listed below it.
+
+    None unless the fact of every country can be read.
+    """
+    if "after" not in _focus(query):
+        return None
+    stays = [(label, _job_search_stay(answer)) for label, answer in sections]
+    if len(stays) < 2 or any(stay is None for _, stay in stays):
+        return None
+    english = language == "en"
+
+    def joined(items):
+        if english:
+            return ", ".join(items[:-1]) + " and " + items[-1] if len(items) > 1 else items[0]
+        return " و".join(items)
+
+    def span(stay, up_to=None):
+        months, up_to = stay["months"], stay["up_to"] if up_to is None else up_to
+        if english:
+            return ("up to " if up_to else "") + f"{months} months"
+        return ("حتى " if up_to else "") + (f"{months} أشهر" if months <= 10 else f"{months} شهرًا")
+
+    given = sorted((item for item in stays if item[1]["months"]), key=lambda item: -item[1]["months"])
+    none = [label for label, stay in stays if not stay["months"]]
+    if not given:
+        return None
+    best = [item for item in given if item[1]["months"] == given[0][1]["months"]]
+    rest = given[len(best):]
+    names = joined([label for label, _ in best])
+    length = span(best[0][1], all(stay["up_to"] for _, stay in best))
+    if len(best) > 1 and not rest and not none:
+        lead = (f"The stay to look for work after graduation is equally long in {names}: {length}." if english
+                else f"مدة الإقامة للبحث عن عمل بعد التخرج متساوية في {names}: {length}.")
+    else:
+        if english:
+            longer = "longest" if len(stays) > 2 else "longer"
+            lead = f"{names} {'give' if len(best) > 1 else 'gives'} the {longer} stay to look for work after graduation: {length}"
+        else:
+            lead = f"المدة الأطول للإقامة والبحث عن عمل بعد التخرج في {names}: {length}"
+        if rest:
+            others = [f"{span(stay)} {'in' if english else 'في'} {label}" for label, stay in rest]
+            lead += (", compared with " if english else "، مقابل ") + joined(others)
+        lead += "."
+    if none:
+        lead += (f" {joined(none)} has no job-search residence for graduates." if english
+                 else f" ولا يوجد في {joined(none)} تصريح إقامة مخصص للخريجين.")
+    blocked = [label for label, stay in given if stay["blocked"]]
+    allowed = [label for label, stay in given if stay["allowed"]]
+    if blocked:
+        lead += (f" However, working is not allowed during that stay in {joined(blocked)}" if english
+                 else f" لكن العمل غير مسموح خلال هذه المدة في {joined(blocked)}")
+        if allowed:
+            lead += (f", while {joined(allowed)} allows it" if english else f"، بينما هو مسموح في {joined(allowed)}")
+        lead += "."
+    for label, stay in given:
+        if stay["apply"]:
+            lead += (f" In {label}, the graduate must apply within {stay['apply']} months; that is the deadline, not the length of the stay."
+                     if english else
+                     f" وفي {label} يجب التقديم خلال {stay['apply']} أشهر، وهذا موعد التقديم وليس مدة الإقامة.")
+    return lead
 
 
 def names_tuition_only(query: str) -> bool:
@@ -1208,6 +1447,91 @@ def _render(rule: dict, index: int) -> str:
     return template.format(*rule["values"])
 
 
+# Repair P1: a question about one named university, or about one step, is
+# answered with that fact. Each pattern must match; everything else is untouched.
+# The key is the name as it appears in the English facts.
+_ONE_UNIVERSITY = {
+    "إيطاليا": {
+        "Sapienza": r"sapienza|سابينزا", "University of Turin": r"university of turin|جامعه تورينو",
+        "University of Bologna": r"universit\w* (?:of|in) bologna|bologna universit|جامعه بولونيا", "University of Padua": r"padua|padova|بادوفا",
+        "Politecnico di Milano": r"politecnico di milano|polimi|بوليتكنيكو ميلانو",
+        "Politecnico di Torino": r"politecnico di torino|polito\b|بوليتكنيكو تورينو", "Bocconi": r"bocconi|بوكوني",
+    },
+    "المجر": {
+        "Debrecen": r"debrecen|ديبريسن|ديبرسن", "Szeged": r"szeged|سيجد", "Pécs": r"\bp[eé]cs\b|بيتش", "BME": r"\bbme\b",
+        "ELTE": r"\belte\b", "Corvinus": r"corvinus|كورفينوس", "Semmelweis": r"semmelweis|سيملفايس|سيميلفايس", "IBS": r"\bibs\b",
+    },
+    "تركيا": {
+        "METU": r"\bmetu\b|middle east technical|الشرق الاوسط التقنيه", "Medipol": r"medipol|ميديبول",
+        "BAU": r"\bbau\b|bah[cç]e[sş]ehir|بهتشه", "Koç": r"\bko[cç]\b|كوتش", "Bilkent": r"bilkent|بيلكنت", "Sabancı": r"sabanc[iı]|سابانجي",
+    },
+}
+# One university's part of the shared Hungarian IELTS fact, same numbers.
+_ONE_UNIVERSITY_ENGLISH = {
+    "BME": ("BME accepts IELTS {0} or TOEFL {1}.", "تقبل جامعة BME ‏IELTS {0} أو TOEFL {1}."),
+    "ELTE": ("ELTE asks for IELTS {2}.", "تطلب جامعة ELTE ‏IELTS {2}."),
+    "Corvinus": ("Corvinus asks for IELTS {2}.", "تطلب جامعة كورفينوس IELTS {2}."),
+    "IBS": ("IBS asks for IELTS {3} for a bachelor's and {4} for a master's.", "تطلب IBS ‏IELTS {3} للبكالوريوس و{4} للماجستير."),
+}
+_GENERAL_ENGLISH = ("The general requirement is English at B2 level.", "المستوى العام المطلوب هو B2 في الإنجليزية.")
+_KOC_MEDICINE = (
+    "Private, Koç (2025/2026): US${1} for medicine; the general fee is US${0}.",
+    "خاص، كوتش (2025/2026): {1} دولار للطب، والرسوم العامة {0} دولار.",
+)
+_MORE_THAN_ONE = re.compile(
+    r"\bother\b|\bothers\b|\bcompar|\bthan\b|\bcheap|\bbest\b|\ball\b|\bvs\b|\bversus\b|\balternativ|\blist\b|\bwhich\b|\buniversities\b|"
+    r"قارن|مقارن|غيرها|باقي|ارخص|اغلي|افضل|احسن|انهي|\bالجامعات\b|\bجامعات\b|بديل"
+)
+_SPAIN_EQUIVALENCY = re.compile(
+    r"homologa|(?:equivalen|equate|recogni[sz])\w*.{0,60}(?:secondary|high school|school certificate|thanaweya)|"
+    r"(?:secondary|high school|school certificate|thanaweya).{0,60}(?:equivalen|equate|recogni[sz])|"
+    r"(?:عادل|معادل).{0,30}ثانوي|ثانوي.{0,30}(?:عادل|معادل)"
+)
+_PCE_SCORE = re.compile(
+    r"how many (?:pce )?(?:subjects|exams)|number of subjects|\bscore|\bgrade|\bmarks?\b|(?:كم|كام) ماده|عدد المواد|درجه|درجات|درجتي|مجموع"
+)
+_ASKS_ANOTHER_THING = re.compile(
+    r"\bwhen\b|\bdates?\b|\bdeadline|\bhow long\b|\bfees?\b|\bcosts?\b|\bhow much\b|\bsessions?\b|\badmission|\bdocuments?\b|"
+    r"امتي|\bمتي\b|موعد|مواعيد|مده|قد ايه|رسوم|تكلف|بكام|دوره|دورات|القبول|شروط|الاوراق|المستندات"
+)
+
+
+def _requested_facts(query: str, country: str, topic: str, chosen: list[dict]) -> list[dict] | None:
+    """The facts of the one university or step asked about, most direct first.
+
+    None unless the question matches exactly and its fact was found.
+    """
+    question = normalize_query_text((query or "").splitlines()[0])
+    if _asks_yes_no(query) or _MORE_THAN_ONE.search(question):
+        return None
+
+    def named(text):
+        return [rule for rule in chosen if text in rule["text"][0]]
+
+    if country == "إسبانيا" and topic == "admission" and not _ASKS_ANOTHER_THING.search(question):
+        equivalency, pce = bool(_SPAIN_EQUIVALENCY.search(question)), bool(re.search(r"\bpce\b", question))
+        if equivalency == pce or re.search(r"uned", question) or (pce and not _PCE_SCORE.search(question)):
+            return None
+        first = named("Step 1, equivalency") if equivalency else named("Step 3, PCE exams")
+        # The assessment is the next step, and the score the exams add to.
+        return first + named("Step 2, assessment") if first else None
+    if topic not in {"tuition", "language"}:
+        return None
+    names = [name for name, cue in _ONE_UNIVERSITY.get(country, {}).items() if re.search(cue, question)]
+    if len(names) != 1:
+        return None
+    if topic == "tuition":
+        facts = named(names[0])
+        if names[0] == "Koç" and "med" in _focus(query):
+            # The same two figures, with the one asked about first.
+            facts = [{**rule, "text": _KOC_MEDICINE} for rule in facts]
+        return facts or None
+    shared = [rule for rule in named("ELTE and Corvinus ask for IELTS") if rule["values"]]
+    if names[0] not in _ONE_UNIVERSITY_ENGLISH or not shared or not re.search(r"ielts|toefl|ايلتس|ايلتز|توفل|english|انجليزي", question):
+        return None
+    return [{**shared[0], "text": _ONE_UNIVERSITY_ENGLISH[names[0]]}, {**shared[0], "text": _GENERAL_ENGLISH}]
+
+
 def answer_from_guide(
     query: str,
     country: str,
@@ -1236,6 +1560,7 @@ def answer_from_guide(
             return None
     index = 0 if language == "en" else 1
     sections, used, shown = [], [], set()
+    direct = None
     for name in topics:
         topic = "visa" if name == "visa_fee" else name
         rules = _matched_rules(country, topic, chunks)
@@ -1256,6 +1581,9 @@ def answer_from_guide(
             chosen = [r for r in rules if "fee" in r["tags"]] or rules
         else:
             chosen = [rule for rule in rules if _allowed(topic, rule["tags"], focus)]
+            if len(topics) == 1:
+                direct = _requested_facts(query, country, topic, chosen)
+                chosen = direct or chosen
 
         lines = []
         subjects = focus & _SUBJECTS
@@ -1276,7 +1604,8 @@ def answer_from_guide(
             shown.add(text)
             page = None
             if rule["chunk"] is not None:
-                page = (rule["chunk"].get("metadata") or {}).get("page")
+                if "nopage" not in rule["tags"]:
+                    page = (rule["chunk"].get("metadata") or {}).get("page")
                 if not any(rule["chunk"] is chunk for chunk in used):
                     used.append(rule["chunk"])
             suffix = "" if page is None else f" (ص. {page})" if index else f" (p. {page})"
@@ -1290,4 +1619,421 @@ def answer_from_guide(
         answer = "\n".join(sections[0][1])
     else:
         answer = "\n\n".join(f"{label}:\n" + "\n".join(lines) for label, lines in sections)
-    return {"answer": answer, "chunks": used}
+    # Such an answer already starts with the fact asked for.
+    return {"answer": answer, "chunks": used, **({"direct": True} if direct else {})}
+
+
+# --------------------------------------------------------------------------
+# Opening sentence
+# --------------------------------------------------------------------------
+# The model may only *introduce* the facts above. Its text is checked here and
+# dropped when in doubt; the facts themselves are never passed through it.
+
+_EGYPTIAN = re.compile(
+    r"\b(?:ينفع|عايز|عايزه|عاوز|عاوزه|محتاج|محتاجه|ايه|ازاي|بكام|كام|فين|امتي|ليه|مش|مفيش|دلوقتي|لسه|"
+    r"اشتغل|هشتغل|شغل|فلوس|الورق|ورق|اوصل|بتاع\w*|بتاخد|بيتكلف|بتتكلف|هصرف|هيكلف|هتكلف|معايا|عندي|انهي|طب|طيب|"
+    r"اقدم|ادخل|عشان|ممكن اعمل|لازم اعمل)\b|^فيه? (?:حد|امتحان|منح|تامين|رسوم|فرصه|سن)\b"
+)
+_YES_NO = re.compile(
+    r"^(?:so |and |but )?(?:can|could|is|are|am|do|does|will|would|may|should|must|has|have)\b|"
+    r"^(?:و|طب |طيب )?(?:هل|ينفع|ممكن|اقدر|لازم|محتاج|محتاجه|في|فيه)\b(?! (?:ايه|كام))|\b(?:ينفع|هل)\b"
+)
+_YES = re.compile(r"^(?:yes|نعم|ايوه|اه)\b")
+_NO = re.compile(r"^(?:no|لا|لاء)\b")
+_NEGATION = re.compile(
+    r"\b(?:no|not|never|without|cannot|isn't|doesn't|don't|لا|لم|ليس|ليست|غير|بدون|دون|مش|مفيش|ولا|فلا|محدود|وغير|وبدون|ودون|وليس)\b|n't\b"
+)
+_NUMBER_WORDS = {
+    "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+    "eleven": 11, "twelve": 12, "fifteen": 15, "twenty": 20, "thirty": 30, "hundred": 100, "thousand": 1000,
+    "سنتين": 2, "سنتان": 2, "شهرين": 2, "شهران": 2, "ثلاث": 3, "ثلاثه": 3, "تلات": 3, "اربع": 4, "اربعه": 4,
+    "خمس": 5, "خمسه": 5, "ست": 6, "سته": 6, "سبع": 7, "سبعه": 7, "ثمانيه": 8, "ثماني": 8, "تمانيه": 8, "تسع": 9,
+    "تسعه": 9, "عشر": 10, "عشره": 10, "اثني": 12, "اثنا": 12, "عشرين": 20, "عشرون": 20, "ثلاثين": 30, "ثلاثون": 30,
+}
+# A figure that belongs to one university or city must not be given as a
+# country-wide rule.
+_NAMED_PLACE = re.compile(
+    r"warsaw|kozminski|jagiellonian|vistula|wsb|civitas|krak[oó]w|wroc[lł]aw|gda[nń]sk|bme|elte|corvinus|\bibs\b|semmelweis|debrecen|"
+    r"szeged|p[eé]cs|budapest|sapienza|turin|torino|bologna|padua|milan|politecnico|bocconi|madrid|barcelona|catalonia|valencia|"
+    r"carlos iii|europea|\bie\b|metu|medipol|\bbau\b|bilkent|sabanci|sabancı|\bkoc\b|\bkoç\b|istanbul|ilia|batumi|tbilisi|kutaisi|caucasus|"
+    r"وارسو|كوزمينسكي|ياجيلونيان|كراكوف|فروتسواف|جدانسك|كورفينوس|سيملفايس|ديبريسن|سيجد|بيتش|بودابست|سابينزا|تورينو|بولونيا|بادوفا|"
+    r"ميلانو|بوليتكنيكو|بوكوني|مدريد|برشلونه|كتالونيا|فالنسيا|كارلوس|ميديبول|بهتشه|بيلكنت|سابانجي|كوتش|اسطنبول|ايليا|باتومي|تبليسي|كوتايسي|القوقاز"
+)
+# Different spellings of one unit; a number must keep the unit it has in the facts.
+_UNITS = tuple(
+    re.compile(pattern) for pattern in (
+        r"eur\b|euros?\b|يورو", r"usd\b|(?:us )?dollars?\b|دولار", r"pln\b|zloty|زلوتي", r"gel\b|lari\b|لاري",
+        r"lira|ليره", r"egp\b|جنيه", r"%|percent|في الميه|بالميه", r"hours?\b|ساع", r"(?:working |full |half )?days?\b|يوم|ايام",
+        r"weeks?\b|اسبوع|اسابيع", r"months?\b|شهر|شهور|اشهر", r"years?\b|سنه|سنوات|سنين|عام",
+    )
+)
+_FILLER = set(
+    "yes no not the and for you your are can with that this from but have has must need needs will would may also "
+    "only into per any all there their they its it's than then when which what who how about more most other others some "
+    "these those such both each does did done depending depends generally usually however although because while between "
+    "son daughter child kid he she him her his while certificate degree use used using get have take takes give gives allowed able there's you're "
+    "egyptian egyptians country student students study studying university "
+    "universities public private apply applying application required requires require requirement requirements accepted "
+    "accept accepts official approximately around least cost costs include includes including".split()
+) | {normalize_query_text(word) for word in (
+    "نعم لا أيوه لأ يمكن يمكنك ممكن ينفع تقدر تستطيع يجب لازم محتاج تحتاج يحتاج الى إلى على من في عن مع هذا هذه ذلك التي الذي اللي "
+    "أن إن كان يكون هو هي أو ثم لكن بس كل أي هناك فيه عشان لأن حسب استخدام تستخدم تمنح تعطي معايا عندي اقدم اقدر يمكنني يمكننا أثناء وأنا وهو وهي وهما بدرس بيدرس بتدرس يدرس تدرس ابني بنتي ابن بنت ولدي ادخل يدخل تدخل اجيب اجيبه يجيب معين معينة عايز عاوز هناك الطالب الطلاب طالب للطالب للطلاب مصري مصرية المصرية المصريين "
+    "الدراسة للدراسة دراسة جامعة الجامعة الجامعات جامعات حكومية الحكومية خاصة مطلوب المطلوب مقبولة مقبول تقبل بيقبل التقديم تقديم "
+    "تقدم شرط شروط أيضا أيضًا كمان حوالي تقريبا نحو بين حتى لحد بشكل عام مش مفيش ده دي دول انت أنت لك ليك عندك معاك"
+).split()}
+
+
+_QUESTION_WORDS = set("can could does are the for any there has have will would may should must".split()) | {"هل", "ينفع", "ممكن"}
+
+
+def is_egyptian(query: str) -> bool:
+    return bool(_EGYPTIAN.search(_question_text(query)[0]))
+
+
+def _plain(text: str) -> str:
+    text = normalize_query_text(text.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩٪", "0123456789%")))
+    return re.sub(r"(?<=\d)[,٬](?=\d{3})", "", text).replace("’", "'")
+
+
+def _facts_only(answer: str) -> str:
+    """The displayed facts without bullets and page references."""
+    text = re.sub(r"\s*\((?:p|ص)\. \d+\)", "", answer)
+    return re.sub(r"[\u200e\u200f]", "", text)
+
+
+# "Until when must I apply" or "how much must I show" is not a yes/no question,
+# even when it also contains a word such as "must".
+_ASKS_VALUE = re.compile(
+    r"\bhow (?:much|many|long|far|soon)\b|\bwhen\b|\bwhat\b|\bwhich\b|\bwhere\b|\bprice\b|"
+    r"\bقد ايه\b|\bامتي\b|\bمتي\b|\bكام\b|\bبكام\b|\bكم\b|\bايه\b|\bفين\b|\bاين\b"
+)
+_ASKS_PRICE = re.compile(r"\bhow much\b|\bprices?\b|\bcosts?\b|\bfees?\b|\bبكام\b|\bسعر|\bتكلفه\b|\bرسوم")
+_ASKS_TIME = re.compile(r"\bhow (?:long|soon)\b|\bwhen\b|\bdeadline\b|\bامتي\b|\bمتي\b|\bقد ايه\b(?!.*(?:فلوس|مبلغ))|\bمده\b|\bموعد")
+_TIME_VALUE = re.compile(
+    r"\d+ ?(?:-|to )?.{0,12}(?:day|week|month|year|hour|يوم|ايام|اسبوع|اسابيع|شهر|اشهر|شهور|سنه|سنوات|ساعه)|"
+    r"\b(?:one|two|three|a) (?:day|week|month|year)|(?:خلال|مده) شهر|شهرين|سنتين|"
+    r"january|february|march|april|\bmay\b|june|july|august|september|october|november|december|"
+    r"يناير|فبراير|مارس|ابريل|مايو|يونيو|يوليو|اغسطس|سبتمبر|اكتوبر|نوفمبر|ديسمبر"
+)
+# Words that turn a permission into a conditional one. Leaving one out changes
+# the answer: "can apply after completing the first year" is not "can apply".
+_CONDITION = re.compile(r"\b(after|only|unless|except)\b|\b(بعد|فقط|الا|بشرط)\b")
+_YES_CONDITION = re.compile(r"\b(within|if)\b|\b(خلال|اذا|لو)\b")
+
+
+def _asks_yes_no(query: str) -> bool:
+    question = _question_text(query)[0]
+    return bool(_YES_NO.search(question)) and not _ASKS_VALUE.search(question)
+
+
+def _asks_several_things(query: str) -> bool:
+    question = _question_text(query)[0]
+    return len(re.findall(r"[?؟]", question)) > 1 or bool(re.search(
+        r"\bor\b|\band (?:can|could|is|are|do|does|what|how|which|when)\b|\b(?:ولا|ام|او)\b|"
+        r"(?<=\S )و(?:هل|ايه|ازاي|كام|بكام|لازم|ينفع|ما|كيف|كم)\b", question
+    ))
+
+
+# Lead-ins for questions that ask for a whole list. The model tends to name one
+# item as if it were all of them, so these are fixed.
+_LEAD_INS = {
+    "admission": ("These are the university admission conditions the guide gives for {}:", "هذه شروط القبول الجامعي في {} كما وردت في الدليل:", "دي شروط القبول في جامعات {} زي ما الدليل ذكرها:"),
+    "language": ("These are the language requirements the guide gives for {}:", "هذه متطلبات اللغة للدراسة في {} كما وردت في الدليل:", "دي متطلبات اللغة للدراسة في {} زي ما الدليل ذكرها:"),
+    "documents": ("These are the documents the guide lists for studying in {}:", "هذه المستندات المطلوبة للدراسة في {} كما وردت في الدليل:", "ده الورق المطلوب للدراسة في {} زي ما الدليل ذكره:"),
+    "tuition": ("These are the tuition fees the guide gives for {}:", "هذه الرسوم الدراسية في {} كما وردت في الدليل:", "دي مصاريف الدراسة في {} زي ما الدليل ذكرها:"),
+    "living": ("These are the monthly living costs the guide gives for {}:", "هذه تكاليف المعيشة الشهرية في {} كما وردت في الدليل:", "دي مصاريف المعيشة في الشهر في {} زي ما الدليل ذكرها:"),
+    "housing": ("This is what the guide says about student accommodation in {}:", "هذا ما يذكره الدليل عن سكن الطلاب في {}:", "ده اللي الدليل ذكره عن سكن الطلاب في {}:"),
+    "visa": ("This is what the guide says about the student visa for {}:", "هذا ما يذكره الدليل عن تأشيرة الدراسة في {}:", "ده اللي الدليل ذكره عن فيزا الدراسة في {}:"),
+    "funds": ("This is the proof of funds the guide describes for {}:", "هذا ما يذكره الدليل عن إثبات القدرة المالية للدراسة في {}:", "ده اللي الدليل ذكره عن الإثبات المالي للدراسة في {}:"),
+    "insurance": ("This is what the guide says about health insurance in {}:", "هذا ما يذكره الدليل عن التأمين الصحي في {}:", "ده اللي الدليل ذكره عن التأمين الصحي في {}:"),
+    "work": ("This is what the guide says about working in {}:", "هذا ما يذكره الدليل عن العمل في {}:", "ده اللي الدليل ذكره عن الشغل في {}:"),
+    "residence": ("This is what the guide says about the residence permit in {}:", "هذا ما يذكره الدليل عن تصريح الإقامة في {}:", "ده اللي الدليل ذكره عن تصريح الإقامة في {}:"),
+    "dates": ("These are the application dates the guide gives for {}:", "هذه مواعيد التقديم في {} كما وردت في الدليل:", "دي مواعيد التقديم في {} زي ما الدليل ذكرها:"),
+    "scholarship": ("These are the fee reductions the guide mentions for {}:", "هذه تخفيضات الرسوم التي يذكرها الدليل في {}:", "دي تخفيضات المصاريف اللي الدليل ذكرها في {}:"),
+    "several": ("This is what the guide says about your question on {}:", "هذا ما يذكره الدليل عن سؤالك حول {}:", "ده اللي الدليل ذكره عن سؤالك عن {}:"),
+}
+
+
+def lead_in(query: str, answer: str, country: str, language: str) -> str | None:
+    """Introduce a list, or return None when one direct sentence is wanted."""
+    several = _asks_several_things(query)
+    facts = len(re.findall(r"(?m)^- ", answer))
+    if not several and (_asks_yes_no(query) or facts <= 2):
+        return None
+    topics = detect_topics(query)
+    key = topics[0] if len(topics) == 1 and not several and topics[0] in _LEAD_INS else "several"
+    style = 0 if language == "en" else 2 if is_egyptian(query) else 1
+    return _LEAD_INS[key][style].format(country)
+
+
+def opening_prompt(query: str, answer: str, language: str) -> str:
+    facts, question = _facts_only(answer), query.splitlines()[0].strip()
+    if language == "en":
+        lead = 'Start with "Yes," or "No,". ' if _asks_yes_no(query) else ""
+        return f"""Facts:
+{facts}
+
+Student's question: {question}
+
+Answer the student's question in one short English sentence. {lead}Reuse the words of the one fact that answers it, with the same numbers and units. Do not add anything that is not in the facts, do not list the other facts, and do not mention the facts or a study.
+
+Answer:"""
+    # Egyptian questions are drafted in standard Arabic too: the local model's
+    # Egyptian is unreliable. to_egyptian() adapts the checked sentence.
+    form = (
+        "Examples of the form only:\n"
+        "سؤال: هل يمكن التقديم بدون كشف حساب؟ الإجابة: لا، كشف الحساب مطلوب مع التقديم.\n"
+        "سؤال: محتاج صورة شخصية؟ الإجابة: نعم، الصورة الشخصية مطلوبة.\n\n"
+        if _asks_yes_no(query) else ""
+    )
+    lead = "Begin with «نعم،» or «لا،» and then state the fact. " if _asks_yes_no(query) else ""
+    return f"""Facts:
+{facts}
+
+{form}Student's question: {question}
+
+Answer the student's question in one complete, short sentence in Modern Standard Arabic (العربية الفصحى) only. {lead}Reuse the words of the one fact that answers it, with the same numbers and units. Do not add anything that is not in the facts, do not list the other facts, and do not mention the facts or a study.
+
+الإجابة:"""
+
+
+def polish_opening(opening: str) -> str:
+    """Tidy the draft without changing what it says."""
+    text = re.sub(r"\s+", " ", opening).strip().strip('"“”«»').strip()
+    text = re.split(r"(?:الإجابة|Answer)\s*:\s*", text)[-1]
+    if text and text[-1] not in ".!؟?":
+        text += "."
+    return text
+
+
+def without_verdict(opening: str) -> str:
+    """Drop a leading yes or no and keep the sentence that follows it."""
+    text = re.sub(r"^(?:yes|no|نعم|لا)\s*[,،]\s*", "", opening, flags=re.IGNORECASE)
+    return text[:1].upper() + text[1:]
+
+
+# Whole phrases with one fixed Egyptian equivalent, longest first.
+_TO_EGYPTIAN = (
+    ("لا يوجد", "مفيش"), ("لا توجد", "مفيش"), ("لا يكفي", "مش كفاية"), ("لا تكفي", "مش كفاية"),
+    ("لا يحتاج", "مش محتاج"), ("لا تسمح", "مش بتسمح"), ("لا يسمح", "مش بيسمح"),
+    ("لا يمكنك", "مش هتقدر"), ("غير مقبولة", "مش مقبولة"), ("غير مقبول", "مش مقبول"), ("ليست", "مش"), ("ليس", "مش"),
+    ("يمكن للطالب", "الطالب يقدر"), ("يمكن", "ممكن"), ("يمكنك", "تقدر"), ("يمكنه", "يقدر"), ("يلزم", "لازم"), ("يجب", "لازم"),
+    ("التي", "اللي"), ("الذي", "اللي"), ("نحو", "حوالي"), ("تأشيرة", "فيزا"), ("أثناء الدراسة", "وانت بتدرس"),
+)
+
+
+def to_egyptian(opening: str) -> str:
+    text = re.sub(r"^نعم(?=\s*[،,])", "أيوه", opening)
+    text = re.sub(r"^لا(?=\s*[،,])", "لأ", text)
+    for standard, egyptian in _TO_EGYPTIAN:
+        text = re.sub(rf"(?<!\w){standard}(?!\w)", egyptian, text)
+    return text
+
+
+def _words(text: str) -> list[str]:
+    return re.findall(r"[^\W\d_]+(?:['-][^\W\d_]+)*", text)
+
+
+def _stem(word: str) -> str:
+    if re.match(r"[\u0600-\u06ff]", word):
+        word = re.sub(r"^(?:(?:وال|بال)(?=\w{4})|(?:لل|ال|و|ب|ل)(?=\w{3}))", "", word)
+        # A stem of one or two letters would match almost anything.
+        word = re.sub(r"(?<=\w{3})(?:ات|ين|ون|ها|هم|يه|ه|ا)$", "", word)
+        return word[:4]
+    return word[:5]
+
+
+def _numbers(text: str) -> set[float]:
+    found = {float(number) for number in re.findall(r"\d+(?:\.\d+)?", text)}
+    return found | {
+        float(_NUMBER_WORDS[word]) for word in re.split(r"[\s-]+", " ".join(_words(text)))
+        if word in _NUMBER_WORDS
+    }
+
+
+def _units_after(text: str) -> set[tuple[float, int]]:
+    pairs = set()
+    for match in re.finditer(r"\d+(?:\.\d+)?", text):
+        near = text[match.end():match.end() + 26]
+        # A range or list shares the unit that follows its last number.
+        near = re.sub(r"^(?:\s*(?:-|–|to|and|or|الي|ل|و|او)\s*\d+(?:\.\d+)?)+", "", near)
+        hits = [(hit.start(), index) for index, unit in enumerate(_UNITS) if (hit := unit.search(near))]
+        if hits and min(hits)[0] <= 12:
+            pairs.add((float(match.group()), min(hits)[1]))
+    return pairs
+
+
+def _ranges(text: str) -> set[tuple[float, float]]:
+    return {
+        (float(low), float(high)) for low, high in re.findall(
+            r"(\d+(?:\.\d+)?)\s*(?:%|[^\W\d_]{2,6})?\s*(?:-|–|to|and|الي|لـ?|حتي)\s*(\d+(?:\.\d+)?)", text
+        )
+    }
+
+
+def check_opening(query: str, answer: str, opening: str, language: str) -> str | None:
+    """Return why an opening is unsafe to show, or None when it is acceptable."""
+    text = opening.strip()
+    if not text:
+        return "empty"
+    if len(text) > 420 or len(text.split()) > 65 or len(re.findall(r"[.!؟?](?:\s|$)", text)) > 3:
+        return "too_long"
+    if "\n" in text or re.match(r"[-*•#\d]", text) or re.search(r"[*#`|<>{}\[\]]|https?:", text):
+        return "not_plain_prose"
+    if text.endswith(("?", "؟")) or not re.search(r"[.!。]$", text):
+        return "not_a_statement"
+
+    facts, question = _plain(_facts_only(answer)), _plain(query.splitlines()[0])
+    plain = _plain(text)
+    known_words = set(_words(f"{facts} {question}".replace("-", " "))) | set(_words(facts))
+
+    # Language: one script, plus names that the guide or the student used.
+    for word in _words(plain):
+        arabic = bool(re.search(r"[\u0600-\u06ff]", word))
+        if arabic != (language == "ar") and word not in known_words:
+            return "foreign_word"
+        if not arabic and not word.replace("'", "").replace("-", "").isascii() and word not in known_words:
+            return "foreign_word"
+    if language == "en" and re.search(r"[\u0600-\u06ff]", text):
+        return "wrong_language"
+    if language == "ar" and len(re.findall(r"[\u0600-\u06ff]", text)) < 0.5 * len(re.findall(r"[^\W\d_]", text)):
+        return "wrong_language"
+    if language == "ar" and re.search(
+        r"\b(?:مش|مفيش|ايوه|عشان|ازاي|ده|دي|اللي|بيكون|لازم تعمل)\b", plain
+    ):
+        return "wrong_dialect"
+
+    # Numbers: present in the facts, with the same unit and the same range.
+    if not _numbers(plain) <= _numbers(facts):
+        return "unsupported_number"
+    if not _units_after(plain) <= _units_after(facts):
+        return "number_with_wrong_unit"
+    if not _ranges(plain) <= _ranges(facts):
+        return "unsupported_range"
+
+    clauses = [
+        clause for line in re.sub(r"\([^)]*\)", " ", facts).splitlines()
+        for clause in re.split(r"[;؛]|(?<=[a-z\u0600-\u06ff])\.\s|، و(?=تطلب|لدي)", line)
+    ]
+    for number in _numbers(plain):
+        owners = [clause for clause in clauses if number in _numbers(clause)]
+        if owners and all(_NAMED_PLACE.search(clause) for clause in owners) and not any(
+            set(_NAMED_PLACE.findall(clause)) & set(_NAMED_PLACE.findall(plain)) for clause in owners
+        ):
+            return "figure_without_its_university"
+
+    # Claims: the wording must come from the facts.
+    # A word that only the student used is not evidence: "yes, medicine is
+    # taught in English" must not pass because the question said so.
+    support = {_stem(word) for word in _words(facts.replace("-", " "))}
+    content = [
+        w for w in _words(_COUNTRY_WORDS.sub(" ", plain).replace("-", " "))
+        if len(w) > 2 and w not in _FILLER and w not in _NUMBER_WORDS
+    ]
+    if re.search(r"(?:not|n't) (?:state|mention|say|specify)|(?:لا|لم|مش|ما) ?(?:يذكر|بيذكر|ذكر|يحدد|بيقول)", plain) and not re.search(
+        r"not (?:state|describe)|no (?:official|announced)|لا يذكر|ولا يحدد|لا يحدد|لا يوجد مبلغ رسمي", facts
+    ):
+        return "false_claim_of_absence"
+    if any(_stem(w) not in support for w in content):
+        return "unsupported_claim"
+    if language == "en":
+        if any(code.casefold() not in facts for code in re.findall(r"\b[A-Za-z]+-?\d[\w-]*", text)):
+            return "unsupported_name"
+        names = re.findall(r"(?<![.!?]\s)(?<!^)\b[A-Z][\w'-]+", text)
+        if any(not set(_words(_plain(name).replace("-", " "))) <= known_words and _plain(name) not in _FILLER for name in names):
+            return "unsupported_name"
+
+    # Yes and no are where a fluent sentence does most harm, so the answer must
+    # agree with the closest fact.
+    asked = re.sub(r"\b(?:ا|ي|ت|ن)?شتغل\b|\b(?:ال)?شغل\b", "العمل", _question_text(query)[0])
+    asked = re.sub(r"\b(?:ال)?فيزا\b", "تاشيره", asked)
+    says_yes, says_no = bool(_YES.search(plain)), bool(_NO.search(plain))
+    yes_no = _asks_yes_no(query)
+    if not yes_no and re.match(r"(?:yes|no|نعم|لا|ايوه)\s*[,،]", plain):
+        return "yes_or_no_to_another_question"
+    absent = re.search(r"not (?:state|mention|give)|no (?:official|fixed|unified)|لا يذكر|لا يحدد|مش مذكور|لا يوجد (?:تقدير|مبلغ|سعر)", plain)
+    if not yes_no and not absent:
+        if _ASKS_PRICE.search(asked) and not any(unit < 6 for _, unit in _units_after(plain)):
+            return "does_not_answer"
+        if _ASKS_TIME.search(asked) and not _TIME_VALUE.search(plain):
+            return "does_not_answer"
+    if len(_words(plain)) < 4:
+        return "does_not_answer"
+    if says_yes and _NEGATION.search(" ".join(_words(plain)[1:4])):
+        return "contradicts_itself"
+    # "Does a student need a permit?" - "Yes, the student does not need a permit."
+    asked_words = {_stem(w) for w in _words(asked) if len(w) > 2 and w not in _QUESTION_WORDS}
+    negated = re.findall(
+        r"\b(?:no|not|never|cannot|n't|لا|لم|ليس|ليست|غير|مش|بدون|دون)\s+([^\W\d_]+)", re.sub(r"\bwork (?=permits?\b)", "", plain).replace("n't", " n't")
+    )
+    if says_yes and yes_no and any(_stem(word) in asked_words for word in negated):
+        return "contradicts_itself"
+    fact_sentences = [
+        sentence for line in facts.replace("-", " ").splitlines()
+        for sentence in re.split(r"(?<=[.؛;])\s+|[،,]\s+(?=ولا |ولكن |لكن |and there |but )", line)
+        if len(_words(sentence)) > 2
+    ]
+    stems = {_stem(w) for w in content}
+
+    def content_stems(sentence):
+        return {_stem(w) for w in _words(sentence) if len(w) > 2 and w not in _FILLER}
+
+    spread = [stem for sentence in fact_sentences for stem in content_stems(sentence)]
+
+    def overlap(sentence):
+        # A word found in one fact identifies it; "visa" in ten facts does not.
+        other = content_stems(sentence)
+        return sum(1 / max(1, spread.count(s)) for s in stems & other) / (len(other) + 4) ** 0.5
+
+    # Prefer a fact about what was asked over one the draft merely adds.
+    asked_stems = {_stem(w) for w in _words(asked) if len(w) > 2 and w not in _FILLER}
+    relevant = [
+        sentence for sentence in fact_sentences
+        if overlap(sentence) and asked_stems & {_stem(w) for w in _words(sentence)}
+    ]
+    closest = max((relevant if yes_no else None) or fact_sentences, key=overlap, default="")
+    if not closest or overlap(closest) == 0:
+        return "does_not_answer"
+    known = {_stem(w) for w in _words(closest)} | stems
+    # "Is IELTS 5 enough?" is not answered by a sentence without any figure.
+    if yes_no and not _numbers(asked) <= _numbers(facts) and not _numbers(plain):
+        return "does_not_answer"
+    if yes_no and asked_stems and (
+        not relevant or len(asked_stems & known) < 0.5 * len(asked_stems)
+    ):
+        return "does_not_answer"
+    # Judge by the part of the fact that the opening restates: a document list
+    # may mention "copies are not accepted" beside an unrelated item.
+    parts = re.split(r"[;؛,،]\s", closest)
+    clause = max(parts, key=overlap)
+    if says_yes and _NEGATION.search(clause) and not _NEGATION.search(plain):
+        return "contradicts_facts"
+    # An opening can join two parts, so a condition in either one counts.
+    restated = " ; ".join(part for part in parts if overlap(part) >= 0.5 * overlap(clause))
+    conditions = _CONDITION.findall(restated) + (
+        _YES_CONDITION.findall(restated) if says_yes else []
+    )
+    conditions = {word for match in conditions for word in match if word}
+    if any(word not in _words(plain) and word not in _words(asked) for word in conditions):
+        return "drops_a_condition"
+    # The first fact carries the general rule ("Not with student residence
+    # alone..."); an exception further down does not turn that into a yes.
+    # "Without an extra procedure" is not a denial.
+    if says_yes and re.search(
+        r"\b(?:no|not|never|cannot|لا|ليس|ليست|غير|مش|مفيش)\b", " ".join(_words(facts)[:6])
+    ):
+        return "contradicts_facts"
+    if not (says_yes or says_no):
+        # A plain statement must restate one fact, not join pieces of several.
+        fact_stems = {_stem(w) for w in _words(closest)}
+        numbers_match = _numbers(plain) <= _numbers(closest)
+        added = stems - asked_stems
+        if len(added & fact_stems) < 0.8 * len(added) or not numbers_match:
+            return "mixes_facts"
+        if bool(_NEGATION.search(plain)) != bool(_NEGATION.search(closest)):
+            return "contradicts_facts"
+    if says_no and not _NEGATION.search(closest):
+        return "contradicts_facts"
+    if not says_no and _NEGATION.search(plain) and not _NEGATION.search(facts):
+        return "contradicts_facts"
+    return None

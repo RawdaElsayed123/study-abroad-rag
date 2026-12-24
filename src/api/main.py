@@ -21,7 +21,12 @@ from starlette.concurrency import run_in_threadpool
 
 from src.application import RAGApplication
 from src.config import OFFICIAL_GUIDE_SOURCE
-from src.generation.guide_facts import is_specific_question
+from src.generation.guide_facts import (
+    asks_after_graduation,
+    is_specific_question,
+    names_subject_or_level,
+    without_places,
+)
 from src.generation.ollama_llm import OllamaGenerationTimeout
 from src.student_profile import (
     normalize_student_profile,
@@ -144,6 +149,45 @@ def _is_follow_up_question(question: str, generator) -> bool:
         "قارن ذلك",
     )
     return any(marker in normalized for marker in markers)
+
+
+# Words of a follow-up that only changes a detail: "And in Munich?", "how much is
+# it if I want it in 10 days?".
+_DETAIL_WORDS = re.compile(
+    r"\b(?:and|then|also|so|what|about|how|much|long|is|it|that|does|do|will|would|take|cost|costs|price|if|i|we|want|need|get|"
+    r"in|for|at|the|a|to|of|city|university|days?|weeks?|months?|\d+|"
+    r"و?(?:ماذا|عن|في|لو|بكام|كام|كم|قد|ايه|هو|هي|ده|دي)|طب|طيب|فين|مدينه|المدينه|و?جامعه|بتاخد|ياخد|سعره|سعرها|تكلفته|تكلفتها|"
+    r"عايز\w*|عاوز\w*|خلال|يوم|ايام|اسبوع|اسابيع|شهر|شهور)\b"
+)
+_SUBJECT_WORDS = re.compile(
+    r"\b(?:medicine|dentistry|pharmacy|engineering|business|computer science|architecture|law|bachelor'?s?|master'?s?|degree|"
+    r"و?(?:لل|ال)?(?:طب|اسنان|صيدله|هندسه|بيزنس|عماره|حقوق|بكالوريوس|ماجستير))(?!\w)"
+)
+_ASKS_PRICE = re.compile(r"\bhow much\b|\bcosts?\b|\bprice\b|بكام|\bكام\b|سعر|تكلفت")
+_ASKS_DURATION = re.compile(r"\bhow long\b|قد ايه|بتاخد|ياخد")
+_PRICED_TOPICS = {
+    "health_insurance", "housing", "monthly_living", "private_tuition",
+    "public_tuition", "residence_permit", "study_cost", "visa",
+}
+_TIMED_TOPICS = {"residence_permit", "visa"}
+_TUITION_TOPICS = {"private_tuition", "public_tuition", "study_cost"}
+
+
+def _only_changes_a_detail(question: str, topic: str, generator) -> bool:
+    """True when a follow-up keeps the earlier topic and names no other subject."""
+    normalized = generator._normalize_arabic_query(question).casefold()
+    words = re.sub(r"[^\w\s']", " ", normalized)
+    rest = without_places(words)
+    detail = rest != words
+    if topic in _TUITION_TOPICS and names_subject_or_level(question):
+        rest = _SUBJECT_WORDS.sub(" ", rest)
+        detail = True
+    detail = (
+        detail
+        or topic in _PRICED_TOPICS and bool(_ASKS_PRICE.search(normalized))
+        or topic in _TIMED_TOPICS and bool(_ASKS_DURATION.search(normalized))
+    )
+    return detail and not _DETAIL_WORDS.sub(" ", rest).split()
 
 
 def _is_comparison_question(question: str, generator) -> bool:
@@ -282,6 +326,10 @@ def _contextualize_question(
     current_countries = generator._detect_countries(question)
     current_topic = _contextual_topic(question, generator)
     comparison = _is_comparison_question(question, generator)
+    if history and re.fullmatch(r"\s*طب[،,]?\s+(?:بكام|كام)\s*[؟?]*\s*", question):
+        # "So how much?" after an earlier question, not "medicine, how much?".
+        question = question.replace("طب", "طيب", 1)
+        current_topic = _contextual_topic(question, generator)
     if current_topic == "general" and comparison and _is_comparison_cost_question(
         question, generator
     ):
@@ -362,6 +410,16 @@ def _contextualize_question(
             else "تقصد أي دولة في سؤالك؟"
         )
 
+    if (
+        current_topic == "general"
+        and inherited_topic is None
+        and follow_up
+        and not comparison
+    ):
+        earlier_topic = _latest_context_topic(history, generator)
+        if earlier_topic and _only_changes_a_detail(question, earlier_topic, generator):
+            inherited_topic = earlier_topic
+
     if current_topic == "general":
         if inherited_topic is None and (not comparison or not comparison_reference):
             language = generator._query_language(question)
@@ -425,6 +483,15 @@ def _contextualize_question(
         topic_label = CONVERSATION_TOPIC_LABELS[inherited_topic][
             0 if language == "en" else 1
         ]
+        if inherited_topic == "work":
+            source_message = next((
+                message for message in reversed(history)
+                if _contextual_topic(message, generator) == "work"
+            ), "")
+            if asks_after_graduation(source_message):
+                topic_label = (
+                    "work after graduation" if language == "en" else "العمل بعد التخرج"
+                )
         context_lines.append(
             f"{'Comparison' if comparison else 'Follow-up'} topic: {topic_label}."
             if language == "en"

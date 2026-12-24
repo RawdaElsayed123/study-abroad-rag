@@ -5,13 +5,32 @@ import time
 import unicodedata
 from collections.abc import Callable
 
+from src.generation import general_answers
+from src.generation.comparison_answers import comparison_conclusion, comparison_kind
+from src.generation.direct_answers import verified_opening
+from src.generation.general_facts import answer_general
+from src.generation.germany_answers import germany_answer
+from src.generation.overview_answers import overview_answer
 from src.generation.guide_facts import (
     answer_from_guide,
     asks_after_graduation,
+    asks_during_and_after,
+    asks_which_country_after_graduation,
+    check_opening,
+    concerns_one_country,
     detect_topics,
+    is_egyptian,
+    lacks_a_subject,
+    lead_in,
+    longer_stay_lead,
     names_tuition_only,
+    opening_prompt,
+    place_countries,
+    polish_opening,
     study_level,
     subject_names,
+    to_egyptian,
+    without_verdict,
 )
 from src.query_normalization import (
     COUNTRY_ALIASES,
@@ -1014,10 +1033,16 @@ Answer in {language_name} only:
             query, self.PRIVATE_TUITION_TERMS
         )
 
+    # "Do public universities accept..." names a kind of university, not a price.
+    _PRICE_RE = re.compile(
+        r"tuition|\bfees?\b|\bcosts?\b|\bprices?\b|how much|expensive|cheap|afford|\bpay\b|\bfree\b|budget|"
+        r"رسوم|مصاريف|مصروف|تكلف|تكاليف|بكام|بكم|\bكام\b|\bكم\b|سعر|اسعار|ارخص|اغلي|مجاني|فلوس|ميزاني"
+    )
+
     def _is_public_tuition_query(self, query):
         return self._contains_term(
             query, self.PUBLIC_TUITION_TERMS
-        )
+        ) and bool(self._PRICE_RE.search(self._normalize_arabic_query(query).casefold()))
 
     def _is_housing_cost_query(self, query):
         return self._contains_term(
@@ -7626,7 +7651,8 @@ Answer in {language_name} only:
         return "\n".join(lines)
 
     def _multi_intent_parts(self, query):
-        question = query.splitlines()[0]
+        # Commas separate clauses, but not inside a number such as 20,000.
+        question = re.sub(r"(?<=\d)[,،](?=\d{3}(?!\d))", "", query.splitlines()[0])
         normalized = self._normalize_arabic_query(question).casefold()
         aliases = sorted(
             {
@@ -7731,8 +7757,15 @@ Answer in {language_name} only:
                 for topic, clause in detected
                 if topic != "monthly_living"
             ]
+        # A leftover ("and how much is it") continues the recognised question.
+        # On its own it carries no topic, so it is never answered separately.
+        with_topic = [clause for clause in unknown if detect_topics(clause)]
+        countries = self._detect_countries(query)
+        if unknown and not with_topic and len(detected) == 1 and countries:
+            # Germany keeps answering the recognised part exactly as before.
+            return detected if countries == ["ألمانيا"] else []
         if unknown:
-            detected.append(("general", "، ".join(unknown)))
+            detected.append(("general", "، ".join(with_topic or unknown)))
         return detected
 
     @staticmethod
@@ -7753,6 +7786,11 @@ Answer in {language_name} only:
             return "application deadlines" if english else "مواعيد التقديم"
         if topic == "work" and asks_after_graduation(query):
             return "work after graduation" if english else "العمل بعد التخرج"
+        if topic == "work" and asks_during_and_after(query):
+            return (
+                "work during study and after graduation" if english
+                else "العمل أثناء الدراسة وبعد التخرج"
+            )
         return label
 
     def _focused_intent_query(self, query, topic, clause, all_topics):
@@ -7891,7 +7929,17 @@ Answer in {language_name} only:
         chunks = []
         seen_sources = set()
         seen_chunks = set()
+        only_guide_facts = True
         for topic, clause in intents:
+            if topic == "general" and not detect_topics(clause):
+                # Without a topic only free, unchecked text could come back.
+                sections.append(
+                    "One part of your question was not answered here. "
+                    "Please ask it as a separate question."
+                    if language == "en"
+                    else "لم تتم الإجابة هنا عن جزء من سؤالك. يُرجى طرحه في سؤال منفصل."
+                )
+                continue
             focused_query = self._focused_intent_query(
                 query,
                 topic,
@@ -7904,7 +7952,9 @@ Answer in {language_name} only:
                 retrieval_limit=retrieval_limit,
                 source=source,
                 progress_callback=progress_callback,
+                with_opening=False,
             )
+            only_guide_facts = result.pop("guide_facts", False) and only_guide_facts
             results.append((topic, result))
             heading = labels.get(topic, (topic, topic))[0 if language == "en" else 1]
             sections.append(f"{heading}:\n{result['answer']}")
@@ -7933,8 +7983,11 @@ Answer in {language_name} only:
             }
         ]
         cost_result = cost_results[0] if len(cost_results) == 1 else {}
+        answer = "\n\n".join(sections)
+        if only_guide_facts:
+            answer = self._with_opening(query, answer, language, progress_callback)
         return {
-            "answer": "\n\n".join(sections),
+            "answer": answer,
             "sources": sources,
             "retrieved_chunks": chunks,
             "budget_estimates": cost_result.get("budget_estimates"),
@@ -7943,7 +7996,7 @@ Answer in {language_name} only:
 
     def _generate_country_comparison(
         self, query, countries, topic, limit, retrieval_limit, source,
-        progress_callback,
+        progress_callback, conclude=True,
     ):
         """Answer a single-topic country comparison with isolated evidence per country."""
         language = self._query_language(query)
@@ -7962,6 +8015,11 @@ Answer in {language_name} only:
             "work": ("student work rules", "قواعد عمل الطلاب"),
         }
         guide_topics = detect_topics(query)
+        asked_topic = topic
+        kind = comparison_kind(query, countries) if conclude else None
+        if kind == "funds":
+            # The visa is only the setting here; its other rules were not asked for.
+            guide_topics, topic = ["funds"], "financial_proof"
         if guide_topics == ["masters"]:
             topic = "masters"
             labels["masters"] = (
@@ -8007,7 +8065,9 @@ Answer in {language_name} only:
                 retrieval_limit=retrieval_limit,
                 source=source,
                 progress_callback=progress_callback,
+                with_opening=False,
             )
+            result.pop("guide_facts", None)
             sections.append(f"- {country_label}:\n{result['answer']}")
             for item in result.get("sources", []):
                 key = (item.get("source"), item.get("page"))
@@ -8022,6 +8082,36 @@ Answer in {language_name} only:
                 if key not in seen_chunks:
                     seen_chunks.add(key)
                     chunks.append(chunk)
+        if guide_topics == ["work"]:
+            lead = longer_stay_lead(
+                query, [section[2:].split(":\n", 1) for section in sections], language
+            )
+            if lead:
+                sections.insert(0, lead)
+        if kind:
+            options = {"limit": limit, "retrieval_limit": retrieval_limit}
+            if source is not None:
+                options["source"] = source
+            conclusion = comparison_conclusion(
+                kind, query,
+                dict(zip(countries, (section.split(":\n", 1)[1] for section in sections))),
+                language, lambda text: self.retriever.search(query=text, **options),
+            )
+            if not conclusion and kind == "funds":
+                # Without the evidence the answer stays as it was.
+                return self._generate_country_comparison(
+                    query, countries, asked_topic, limit, retrieval_limit, source,
+                    progress_callback, conclude=False,
+                )
+            if conclusion:
+                sections.insert(0, conclusion[0])
+                for chunk in conclusion[1]:
+                    metadata = chunk.get("metadata") or {}
+                    key = (metadata.get("source"), metadata.get("page"))
+                    if key not in seen_sources:
+                        seen_sources.add(key)
+                        sources.append({"source": key[0], "page": key[1]})
+                    chunks.append(chunk)
         return {
             "answer": "\n\n".join(sections),
             "sources": sources,
@@ -8029,6 +8119,56 @@ Answer in {language_name} only:
             "budget_estimates": None,
             "tuition_estimate": None,
         }
+
+    def _with_opening(self, query, answer, language, progress_callback=None):
+        """Put a direct answer to the exact question above the verified facts.
+
+        The facts are never sent back from the model: whatever happens here,
+        they are returned exactly as they came in.
+        """
+        countries = self._detect_countries(query)
+        verified = verified_opening(query, answer, countries, language)
+        if verified:
+            return f"{verified}\n\n{answer}"
+        if len(countries) != 1 or countries[0] == "ألمانيا":
+            return answer
+        if not re.search(r"(?m)^- ", answer):
+            return answer
+        question = self._without_student_profile_context(query)
+        country = (
+            self.COUNTRY_NAMES_EN.get(countries[0], countries[0])
+            if language == "en" else countries[0]
+        )
+        introduction = lead_in(question, answer, country, language)
+        if introduction:
+            return f"{introduction}\n\n{answer}"
+        started = time.perf_counter()
+        try:
+            if progress_callback is not None:
+                progress_callback("generation")
+            draft = self.llm.generate(opening_prompt(question, answer, language))
+            opening = polish_opening(draft)
+            problem = check_opening(question, answer, opening, language)
+            if problem in {"contradicts_facts", "contradicts_itself"}:
+                # The model often picks the right fact but the wrong yes or no.
+                statement = without_verdict(opening)
+                if statement != opening and not check_opening(
+                    question, answer, statement, language
+                ):
+                    opening, problem = statement, None
+            if problem is None and not set(self._detect_countries(opening)) <= set(countries):
+                problem = "other_country"
+            if problem is None and language == "ar" and is_egyptian(question):
+                opening = to_egyptian(opening)
+        except Exception as error:
+            # Timeouts included: the verified facts are a complete answer.
+            opening, problem = "", type(error).__name__
+        logger.info(
+            "answer_stage=opening elapsed_seconds=%.3f result=%s",
+            time.perf_counter() - started,
+            problem or "accepted",
+        )
+        return answer if problem else f"{opening}\n\n{answer}"
 
     def _guide_answer_result(self, query, guide_answer, retrieved_chunks):
         """Shape a direct guide answer like every other generated answer."""
@@ -8061,6 +8201,124 @@ Answer in {language_name} only:
     # Main generation
     # ==========================================
 
+    # The answer differs in every country, so without one it can only be a
+    # mixture of several.
+    COUNTRY_TOPICS = {
+        "admission", "budget", "health_insurance", "housing", "language",
+        "monthly_living", "preparatory", "private_tuition", "public_tuition",
+        "residence_permit", "study_cost", "study_requirements", "work",
+    }
+
+    def _general_prompt(self, query, chunks):
+        """A prompt that fits the context window with its instructions intact."""
+        prompt = self._build_safe_prompt(query=query, selected_chunks=chunks)
+        if general_answers.fits(prompt):
+            return prompt
+        prompt = general_answers.without_cost_rules(prompt)
+        while not general_answers.fits(prompt) and len(chunks) > 1:
+            chunks = chunks[:-1]
+            prompt = general_answers.without_cost_rules(
+                self._build_safe_prompt(query=query, selected_chunks=chunks)
+            )
+        return prompt
+
+    def _answer_general_question(self, query, prompt_chunks, retrieved_chunks, language, counter):
+        """Answer from the guide, or say plainly that the guide does not cover it.
+
+        Returns the answer and whether it is final; a normal answer still goes
+        through the usual language and style step.
+        """
+        question = self._without_student_profile_context(query).splitlines()[0]
+        evidence = "\n".join(str(chunk.get("text", "")) for chunk in retrieved_chunks)
+        pages = general_answers.guide_pages(self.retriever, retrieved_chunks)
+        guide = "\n".join([evidence, *(str(chunk.get("text", "")) for chunk in pages)])
+
+        counter["count"] += 1
+        answer = self.llm.generate(self._general_prompt(query, prompt_chunks))
+        if not general_answers.unsupported(question, answer, evidence, guide, language):
+            return answer, False
+
+        # Before saying the guide lacks it, look for the same question among the
+        # guide's own: its page may not have been retrieved, and the model
+        # overlooks short passages in a long context.
+        embedding = getattr(getattr(self.retriever, "dense_retriever", None), "embedding_service", None)
+        matches = []
+        if embedding is not None:
+            try:
+                matches = general_answers.matching_sections(
+                    question, pages, embedding.generate_embeddings
+                )
+            except Exception:
+                logger.exception("general_section_match_failed")
+        provider = general_answers.asks_for_a_provider(question)
+        # A section about several countries is not summarised for one of them:
+        # the model then reports about it what the guide says of the others.
+        mixed = len(self._detect_countries(question)) == 1 and general_answers.covers_several_countries(matches)
+        page = matches[0]["metadata"].get("page") if matches else None
+        if matches and not mixed:
+            counter["count"] += 1
+            prompt = general_answers.passage_prompt(question, matches, language)
+            while not general_answers.fits(prompt) and len(matches) > 1:
+                matches = matches[:-1]
+                prompt = general_answers.passage_prompt(question, matches, language)
+            second = self.llm.generate(prompt)
+            if (
+                self._answer_script(second) == language
+                and general_answers.passage_supports(
+                    question, second, "\n".join(section["text"] for section in matches), language
+                )
+            ):
+                cited = sorted({
+                    section["metadata"].get("page") for section in matches
+                    if section["metadata"].get("page") is not None
+                })
+                logger.info("answer_stage=general_second_look result=answered")
+                numbers = ", ".join(str(page) for page in cited)
+                return f"{second.strip()} ({'p.' if language == 'en' else 'ص.'} {numbers})", True
+        if page is not None and not provider:
+            logger.info("answer_stage=general_second_look result=page_only")
+            return general_answers.on_page(page, language), True
+        logger.info("answer_stage=general_not_in_guide sections_checked=%d", len(matches))
+        return general_answers.NOT_IN_GUIDE[language], True
+
+    def _ask_for_country(self, query, language):
+        if language == "en":
+            message = "Which country do you mean? Costs, financial, document, and visa requirements vary by country."
+        elif self._query_arabic_variant(query) == "egyptian":
+            message = "تقصد أي دولة؟ التكاليف والمتطلبات المالية والأوراق والتأشيرة بتختلف من دولة للتانية."
+        else:
+            message = "تقصد أي دولة؟ تختلف التكاليف ومتطلبات المال والأوراق والتأشيرة من دولة لأخرى."
+        return {
+            "answer": message,
+            "sources": [],
+            "retrieved_chunks": [],
+            "budget_estimates": None,
+            "tuition_estimate": None,
+        }
+
+    def _with_country_of_place(self, query, language):
+        """Name the country when the question only names a city or university."""
+        lines = query.splitlines()
+        places = place_countries(query)
+        named = self._detect_countries(lines[0])
+        comparing = re.search(
+            r"\b(?:or|than|vs|versus|between|compare)\b|ولا|قارن|مقارن|ارخص|اغلي|بين",
+            self._normalize_arabic_query(lines[0]).casefold(),
+        )
+        if not places or (named and not comparing) or set(places) <= set(named):
+            return query
+        if not named:
+            # The place in the question outranks a country from earlier turns.
+            lines = lines[:1] + [
+                line for line in lines[1:]
+                if set(self._detect_countries(line)) <= set(places)
+            ]
+        added = [country for country in places if country not in named]
+        if language == "en":
+            names = ", ".join(self.COUNTRY_NAMES_EN.get(country, country) for country in added)
+            return "\n".join(lines + [f"Study country context: {names}."])
+        return "\n".join(lines + [f"سياق الدولة المقصودة: {'، '.join(added)}."])
+
     def generate(
         self,
         query,
@@ -8068,6 +8326,7 @@ Answer in {language_name} only:
         retrieval_limit=20,
         source=None,
         progress_callback: Callable[[str], None] | None = None,
+        with_opening: bool = True,
     ):
         if not query or not query.strip():
             raise ValueError("Query cannot be empty")
@@ -8075,7 +8334,28 @@ Answer in {language_name} only:
         request_started = time.perf_counter()
         model_call_counter = {"count": 0}
         language = self._query_language(query)
+        asked = query.strip().splitlines()[0]
+        if asked != query.strip() and general_answers.asks_for_a_provider(asked):
+            # "And which bank in Poland?" is a new question; the topic of the
+            # previous one (housing, for example) must not answer it.
+            named = self._detect_countries(asked)
+            if len(named) == 1 and named != ["ألمانيا"]:
+                query = asked
+        query = self._with_country_of_place(query, language)
         countries = self._detect_countries(query)
+        if with_opening and countries == ["ألمانيا"]:
+            # Before the question is split: its parts would repeat the facts.
+            options = {"limit": limit, "retrieval_limit": retrieval_limit}
+            if source is not None:
+                options["source"] = source
+            if progress_callback is not None:
+                options["progress_callback"] = progress_callback
+            verified = germany_answer(
+                asked, language, lambda text: self.retriever.search(query=text, **options)
+            )
+            if verified is not None:
+                logger.info("answer_stage=germany_facts model_calls=0")
+                return self._guide_answer_result(query, verified, verified["chunks"])
         multi_intents = self._multi_intent_parts(query)
         if multi_intents:
             return self._generate_multi_intent(
@@ -8088,6 +8368,11 @@ Answer in {language_name} only:
             )
 
         question_topic = self._classify_question(query)
+        if asks_after_graduation(query) and detect_topics(query) == ["work"]:
+            question_topic = "work"
+            if not countries and asks_which_country_after_graduation(query):
+                # "Which country gives graduates longest?" compares all of them.
+                countries = list(self.COUNTRY_NAMES_EN)
         # Each named country is answered from its own evidence, whether or not
         # the question uses the word "compare".
         if len(countries) > 1 and question_topic != "general":
@@ -8099,6 +8384,8 @@ Answer in {language_name} only:
                 retrieval_limit,
                 source,
                 progress_callback,
+                # Not inside one part of a larger question.
+                conclude=with_opening,
             )
         multi_intents = self._multi_intent_parts(query)
         if multi_intents:
@@ -8134,24 +8421,19 @@ Answer in {language_name} only:
                 )
             )
         )
+        needs_country = not countries and not country_specific_hint and (
+            question_topic in self.COUNTRY_TOPICS and concerns_one_country(query)
+            or lacks_a_subject(query)
+        )
+        # "there" and health insurance may still be settled by the retrieved
+        # pages; they are checked below.
+        evidence_decides = has_context_pronoun or question_topic == "health_insurance"
         if not countries and not country_specific_hint and (
             question_topic in {"financial_proof", "documents", "visa"}
             or is_broad_unscoped_financial
+            or (needs_country and not evidence_decides)
         ):
-            variant = self._query_arabic_variant(query) if language == "ar" else None
-            if language == "en":
-                clarification_msg = "Which country do you mean? Costs, financial, document, and visa requirements vary by country."
-            elif variant == "egyptian":
-                clarification_msg = "تقصد أي دولة؟ التكاليف والمتطلبات المالية والأوراق والتأشيرة بتختلف من دولة للتانية."
-            else:
-                clarification_msg = "تقصد أي دولة؟ تختلف التكاليف ومتطلبات المال والأوراق والتأشيرة من دولة لأخرى."
-            return {
-                "answer": clarification_msg,
-                "sources": [],
-                "retrieved_chunks": [],
-                "budget_estimates": None,
-                "tuition_estimate": None,
-            }
+            return self._ask_for_country(query, language)
         retrieval_options = {
             "query": query,
             "limit": limit,
@@ -8161,6 +8443,22 @@ Answer in {language_name} only:
             retrieval_options["source"] = source
         if progress_callback is not None:
             retrieval_options["progress_callback"] = progress_callback
+
+        if not needs_country:
+            general_answer = answer_general(
+                self._without_student_profile_context(query),
+                countries,
+                language,
+                lambda text: self.retriever.search(**{**retrieval_options, "query": text}),
+            )
+            if general_answer is not None:
+                logger.info(
+                    "answer_stage=general_facts elapsed_seconds=%.3f "
+                    "selected_chunks=%d model_calls=0",
+                    time.perf_counter() - request_started,
+                    len(general_answer["chunks"]),
+                )
+                return self._guide_answer_result(query, general_answer, general_answer["chunks"])
 
         retrieval_started = time.perf_counter()
         try:
@@ -8188,6 +8486,13 @@ Answer in {language_name} only:
                 "tuition_estimate": None,
             }
 
+        if needs_country and len(
+            self._detect_countries(
+                " ".join(str(chunk.get("text", "")) for chunk in retrieved_chunks)
+            )
+        ) > 1:
+            return self._ask_for_country(query, language)
+
         guide_answer = None
         if len(countries) == 1:
             guide_answer = answer_from_guide(
@@ -8204,7 +8509,20 @@ Answer in {language_name} only:
                 countries[0],
                 len(guide_answer["chunks"]),
             )
-            return self._guide_answer_result(query, guide_answer, retrieved_chunks)
+            result = self._guide_answer_result(query, guide_answer, retrieved_chunks)
+            if with_opening and not guide_answer.get("direct"):
+                result["answer"] = self._with_opening(
+                    query, result["answer"], language, progress_callback
+                )
+            elif not with_opening:
+                # One part of a larger question, which gets a single opening.
+                result["guide_facts"] = True
+            return result
+
+        overview = overview_answer(query, countries, retrieved_chunks, language) if with_opening else None
+        if overview is not None:
+            logger.info("answer_stage=overview_facts model_calls=0")
+            return self._guide_answer_result(query, overview, overview["chunks"])
 
         if progress_callback is not None:
             progress_callback("context_construction")
@@ -8429,14 +8747,23 @@ Answer in {language_name} only:
                         self.max_context_chunks,
                         len(self._detect_countries(query)),
                     )
-                    prompt = self._build_safe_prompt(
-                        query=query,
-                        selected_chunks=prompt_chunks
-                    )
-                    if progress_callback is not None:
-                        progress_callback("generation")
-                    model_call_counter["count"] += 1
-                    answer = self.llm.generate(prompt)
+                    if question_type == "general" and countries != ["ألمانيا"]:
+                        if progress_callback is not None:
+                            progress_callback("generation")
+                        answer, verified = self._answer_general_question(
+                            query, prompt_chunks, retrieved_chunks, language, model_call_counter
+                        )
+                        # Restyling would send the answer through the model again.
+                        deterministic_formatted = verified
+                    else:
+                        prompt = self._build_safe_prompt(
+                            query=query,
+                            selected_chunks=prompt_chunks
+                        )
+                        if progress_callback is not None:
+                            progress_callback("generation")
+                        model_call_counter["count"] += 1
+                        answer = self.llm.generate(prompt)
 
                 if (
                     question_type == "study_cost"
@@ -8593,6 +8920,7 @@ Answer in {language_name} only:
 
         if not deterministic_formatted:
             rewrite_chunks = self._build_prompt_chunks(query, answer_chunks)
+            draft = answer
             answer = self._rewrite_answer_in_requested_language(
                 query,
                 answer,
@@ -8600,6 +8928,15 @@ Answer in {language_name} only:
                 model_call_counter=model_call_counter,
                 force=source_scoped_rewrite if "source_scoped_rewrite" in locals() else False,
             )
+            if (
+                question_type == "general" and countries != ["ألمانيا"]
+                and answer != draft and self._answer_script(draft) == language
+            ):
+                pages = general_answers.guide_pages(self.retriever, retrieved_chunks)
+                guide = "\n".join(str(chunk.get("text", "")) for chunk in [*retrieved_chunks, *pages])
+                if general_answers.unsupported(query.splitlines()[0], answer, guide, guide, language):
+                    # The new wording brought in something the guide does not say.
+                    answer = draft
 
         # OCR/LLM formatting can insert spaces inside decimal thresholds
         # (for example, IELTS 5. 5 - 6. 5). Keep numeric values intact.
