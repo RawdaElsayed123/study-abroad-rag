@@ -131,7 +131,7 @@ def test_home_has_company_placeholder_destinations_and_only_two_pages(monkeypatc
     for country in ("Germany", "Spain", "Italy", "Hungary", "Poland", "Turkey", "Georgia"):
         assert country in visible
     assert list(app.radio[0].options) == ["Home", "Ask Study Abroad"]
-    assert "Rawda_Resume_.pdf" not in visible
+    assert "unrelated_document.pdf" not in visible
 
 
 def test_home_cta_opens_ask_page(monkeypatch):

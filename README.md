@@ -1,6 +1,8 @@
-# Bilingual RAG System — Arabic & English PDF Question Answering
+# Study Abroad RAG — Arabic & English Question Answering
 
-A Retrieval-Augmented Generation (RAG) system that enables users to ask questions about PDF documents in Arabic and English and receive context-aware answers supported by document sources.
+A Retrieval-Augmented Generation (RAG) system that answers questions in Arabic and English about one document: the study-abroad guide in `knowledge/documents/guide.pdf`, which covers seven countries.
+
+> **Read [HANDOVER.md](HANDOVER.md) before using this system.** It covers accuracy, licences, security, backup and maintenance. In short: answers need human review, the system must not be exposed to the internet, and commercial use is blocked until the Qwen and PyMuPDF licences are settled.
 
 The system combines dense and sparse retrieval, vector search, and locally hosted language models to provide relevant answers while preserving document references.
 
@@ -15,6 +17,7 @@ The system combines dense and sparse retrieval, vector search, and locally hoste
 - **Local AI Models:** Uses Ollama to run embedding and language models locally.
 - **Budget Estimation:** Includes budget extraction and calculation components.
 - **REST API:** Provides question-answering functionality through FastAPI.
+- **Web Interface:** A Streamlit page in Arabic and English.
 
 ## Architecture
 
@@ -56,7 +59,8 @@ flowchart TD
 | Dense Retrieval | Vector Similarity Search |
 | Result Fusion | Reciprocal Rank Fusion |
 | API Framework | FastAPI |
-| PDF Processing | PyMuPDF, pypdf |
+| Web Interface | Streamlit |
+| PDF Processing | PyMuPDF |
 | Testing | Pytest |
 
 ## Project Structure
@@ -101,90 +105,93 @@ rag-system/
 │   └── text_cleaner.py
 │
 ├── tests/
+│   └── guide_index_snapshot.json   # approved copy of the guide's text
+├── ui.py                            # web interface
+├── load_guide_index.py              # loads the approved copy into Qdrant
+├── compose.yaml                     # Qdrant
 ├── requirements.txt
+├── HANDOVER.md
 └── README.md
 ```
 
 ## Getting Started
 
-### 1. Clone the Repository
+Tested on Windows 11 with Python 3.12.10, Qdrant 1.20.0 and Ollama 0.40.23. Other systems have not been tested. Run every command from the project folder.
 
-```bash
-git clone https://github.com/RawdaElsayed123/study-abroad-rag.git
-cd study-abroad-rag
-```
+### 1. Get the Project
+
+Unpack the delivered files, or clone the repository and check out the delivered version.
 
 ### 2. Create a Virtual Environment
 
-**Windows:**
+Python 3.12 or later is required.
 
-```bash
+```powershell
 python -m venv .venv
 .venv\Scripts\activate
 ```
 
 ### 3. Install Dependencies
 
-```bash
+```powershell
 pip install -r requirements.txt
 ```
 
 ### 4. Set Up Ollama Models
 
-Install [Ollama](https://ollama.com/) and download the required models:
+Install [Ollama](https://ollama.com/), make sure it is running, and download the two models (about 3 GB):
 
-```bash
+```powershell
 ollama pull bge-m3
 ollama pull qwen2.5:3b-instruct
 ```
 
-Make sure the Ollama service is running.
-
 ### 5. Start Qdrant
 
-Qdrant is expected to be available locally at `http://127.0.0.1:6333`.
+With Docker running:
 
-Using Docker:
-
-```bash
-docker run -p 127.0.0.1:6333:6333 -p 127.0.0.1:6334:6334 -v qdrant_storage:/qdrant/storage qdrant/qdrant
+```powershell
+docker compose up -d
 ```
 
-### 6. Ingest a PDF Document
+Qdrant must run on the same computer as the API, at `http://127.0.0.1:6333`.
 
-The ingestion pipeline can be called programmatically:
+### 6. Load the Guide (once)
 
-```python
-from src.application import RAGApplication
-
-app = RAGApplication()
-app.initialize()
-
-result = app.ingest_pdf("knowledge/documents/guide.pdf")
-
-print(result)
+```powershell
+python load_guide_index.py
 ```
 
-Over HTTP, `POST /ingest` is for administrators only. Set `STUDY_ABROAD_ADMIN_PASSWORD` on the API and send it as `Authorization: Bearer <password>`; until it is set, the endpoint refuses every upload.
+This loads the approved copy of the guide into an empty Qdrant and checks it. If Qdrant already holds data, it changes nothing.
 
-The pipeline extracts the PDF content, creates chunks, generates embeddings, and stores them in Qdrant.
+**Do not process `guide.pdf` again, in code or through `POST /ingest`.** The current code splits the PDF differently from the approved copy, and 18 of the 257 facts used in answers would no longer be found.
 
-### 7. Run the API
+### 7. Run the System
 
-```bash
-uvicorn src.api.main:app --reload
+In one terminal, start the API:
+
+```powershell
+python -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000
 ```
 
-The API will be available at:
+In a second terminal, start the web interface:
 
-```text
-http://127.0.0.1:8000
+```powershell
+python -m streamlit run ui.py --server.address 127.0.0.1
 ```
 
-Interactive API documentation:
+| Address | What it is |
+|---|---|
+| `http://127.0.0.1:8501` | Web interface |
+| `http://127.0.0.1:8000/health` | Status; `documents_count` should be 66 |
+| `http://127.0.0.1:8000/docs` | API documentation |
 
-```text
-http://127.0.0.1:8000/docs
+### 8. Stop the System
+
+Press `Ctrl+C` in both terminals, then stop Qdrant. The loaded guide is kept:
+
+```powershell
+docker compose stop
 ```
 
 ## API Usage
@@ -222,15 +229,15 @@ Example response:
 }
 ```
 
-The returned sources and budget fields depend on the retrieved document content and generated result.
+`sources` is always empty for public requests; page numbers, when available, are part of the answer text. The budget fields depend on the question.
 
 ## Testing
 
-Run the project tests using:
-
-```bash
-pytest
+```powershell
+python -m pytest
 ```
+
+These tests check the code. They do not measure how accurate the answers are; see [HANDOVER.md](HANDOVER.md).
 
 ## Author
 

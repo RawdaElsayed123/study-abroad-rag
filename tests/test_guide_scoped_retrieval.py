@@ -12,7 +12,7 @@ def test_bm25_source_scope_excludes_other_indexed_documents():
         {
             "chunk_id": "resume-1",
             "text": "Tuition experience is not part of this resume.",
-            "metadata": {"source": "Rawda_Resume_.pdf", "page": 1},
+            "metadata": {"source": "unrelated_document.pdf", "page": 1},
         },
         {
             "chunk_id": "other-1",

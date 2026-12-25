@@ -1140,11 +1140,24 @@ _NO_SUBJECT = re.compile(
 )
 
 
+_IE_UNIVERSITY = re.compile(r"\bie university\b|جامعه ie\b")
+
+
 def place_countries(query: str) -> list[str]:
     """Countries identified by a city, region or university in the question."""
     lines = (query or "").splitlines()
     question = normalize_query_text(lines[0]) if lines else ""
-    return [country for country, names in _PLACES.items() if names.search(question)]
+    countries = [country for country, names in _PLACES.items() if names.search(question)]
+    # IE's full name means Spain only in a question about its fees; "IE" alone never does.
+    if (
+        not countries and _IE_UNIVERSITY.search(question)
+        and (_PRICE.search(question) or "tuition" in question)
+        and not _NOT_ONLY_THIS_PRICE.search(question) and not _NOT_TUITION.search(question)
+        and not _COUNTRY_WORDS.search(question)
+        and not _NAMED_PLACE.search(_IE_UNIVERSITY.sub(" ", question))
+    ):
+        return ["إسبانيا"]
+    return countries
 
 
 _OFFICIAL_SYSTEM = re.compile(
@@ -1628,6 +1641,140 @@ def _residence_facts_in_order(query: str, chosen: list[dict]) -> list[dict]:
     return sorted(chosen, key=lambda rule: not gives.search(rule["text"][0]))
 
 
+# "Which is cheaper, X or Y?" and "is X expensive?" name no topic, so the model used
+# to judge from raw text and mixed currencies and periods. The stored fees are shown
+# instead, without a verdict or a conversion.
+_PRICE = re.compile(
+    r"\bcheap\w*|\bexpensive\b|\bhow much\b|\bcosts?\b|\bfees?\b|\bارخص\b|\bاغلي\b|\bاوفر\b|\bغالي(?:ه|ين)?\b|\bرخيص(?:ه|ين)?\b|\bبكام\b|\bمصاريف|\bرسوم"
+)
+_IS_EXPENSIVE = re.compile(r"\bcheap\b|\bexpensive\b|\bغالي(?:ه)?\b|\bرخيص(?:ه)?\b")
+_NOT_ONLY_THIS_PRICE = re.compile(
+    r"\bbest\b|\bbetter\b|\brank|\bielts\b|\btoefl\b|\benglish\b|\bscores?\b|\bgrades?\b|\bexams?\b|\btests?\b|\bquestions\b|\brounds?\b|\bintakes?\b|"
+    r"\binstal|\bdorm|\bhousing|\baccommodation|\brent\b|\brooms?\b|\bliving\b|\bfood\b|\btransport|\bvisa|\bresidence|\binsurance|\bscholar|\bdiscount|"
+    r"\bapply|\bapplication|\bdeadline|احسن|افضل|ترتيب|ايلتس|ايلتز|توفل|انجليزي|لغه|درجه|درجات|مجموع|معدل|امتحان|اختبار|سؤال|دفعه|دفعات|قسط|تقسيط|"
+    r"سكن|ايجار|غرفه|شقه|معيش|اكل|مواصلات|تاشير|فيزا|اقام|تامين|منح|خصم|تخفيض|اعفاء|تقديم|موعد"
+)
+
+
+# Also left to the usual answer when the question was already read as one about tuition.
+_NOT_TUITION = re.compile(r"\bdeposit|\breserv|\blanguage\b|عربون|حجز")
+# A subject like any other. _focus misses "law tuition": there "law" may be legislation.
+_LAW = re.compile(r"\blaw\b|حقوق")
+_JOINS = re.compile(r"\b(?:or|and|with|vs|versus|than|against|ولا|ام|او|مع)\b")
+
+
+def _may_name_a_third(question: str, first: tuple, second: tuple, tuition: bool) -> bool:
+    """True when anything besides the two universities may be compared."""
+    before, between, after = question[:first[0]], question[first[1]:second[0]], question[second[1]:]
+    # the Arabic "and" is written onto the next word: "وجامعة لودز"
+    if re.search(r"\bو(?:جامعه )?$", before) or re.search(r"\bو(?:ال)?جامعه \w", f"{between}|{after}"):
+        return True
+    opening = re.split(r"[,،]", before)
+    return tuition and bool(
+        len(_JOINS.findall(question)) > 1
+        or _NAMED_PLACE.search(f"{before} {between} {after}")
+        # "Lodz, X and Y"; but "in Poland, X or Y" only names the country.
+        or len(opening) > 1 and not re.search(rf"(?:{_COUNTRY_WORDS.pattern})\W*$", opening[-2])
+        or len(re.findall(r"\bو", between)) > 1 or re.search(r"\bو\w", after)
+    )
+
+
+def _named_fees(
+    query: str, country: str, chunks: list[dict], language: str, tuition: bool = False
+) -> dict | None:
+    """The stored fees of two named universities, or of one asked "is it expensive?".
+
+    "tuition": the question was already read as one about tuition only. None then
+    leaves it to the usual answer, so anything unclear must return None.
+    """
+    lines = [
+        normalize_query_text(line) for line in (query or "").splitlines()
+        if line.strip() and not _ADDED_LINE.match(normalize_query_text(line))
+    ]
+    if len(lines) != 1 or not (tuition or _PRICE.search(lines[0])) or _NOT_ONLY_THIS_PRICE.search(lines[0]):
+        return None
+    question = lines[0]
+    if tuition and _NOT_TUITION.search(question):
+        return None
+    found = sorted(
+        (match.start(), match.end(), name)
+        for name, cue in _ONE_UNIVERSITY.get(country, {}).items()
+        if (match := re.search(cue, question))
+    )
+    if len(found) == 1:
+        # "The most expensive" and "cheaper than ..." ask about others too.
+        if not _IS_EXPENSIVE.search(question) or re.search(
+            r"\bmost\b|\bmore\b|\bless\b|\bthan\b|\bcompar|\bor\b(?! (?:not|cheap|expensive)\b)|\bولا\b(?! (?:لا|رخيصه?|غاليه?)\b)|\bعن\b|\bمن\b", question
+        ):
+            return None
+    elif len(found) != 2 or re.search(r"[,،]", question[found[0][1]:found[1][0]]) or len(
+        re.findall(r"\bor\b|\bولا\b|\bام\b|\bاو\b", question)
+    ) > 1:
+        # A third university may be meant that the guide does not have.
+        return None
+    elif _may_name_a_third(question, *found, tuition):
+        return None
+
+    rules = _matched_rules(country, "tuition", chunks)
+    law = bool(_LAW.search(question))
+    if tuition or law:
+        focus = _focus(query) | ({"law"} if law else set())
+        if tuition and len(focus & _SUBJECTS) > 1:
+            return None
+        fitting = [rule for rule in rules if _allowed("tuition", rule["tags"], focus)]
+        # Without a recognised topic the model would answer instead, so a university
+        # with no law fee keeps its stored fees.
+        if tuition or all(any(name in rule["text"][0] for rule in fitting) for *_, name in found):
+            rules = fitting
+    chosen, periods = [], []
+    for _, _, name in found:
+        own = [rule for rule in rules if name in rule["text"][0]]
+        if not own:
+            return None
+        chosen += [rule for rule in own if not any(rule is other for other in chosen)]
+        text = " ".join(rule["text"][0] for rule in own)
+        periods.append({word for word in ("per semester", "per year", "for the first year") if word in text})
+    english = language == "en"
+    answer, used = [], []
+    for rule in chosen:
+        page = None
+        if rule["chunk"] is not None:
+            if "nopage" not in rule["tags"]:
+                page = (rule["chunk"].get("metadata") or {}).get("page")
+            if not any(rule["chunk"] is chunk for chunk in used):
+                used.append(rule["chunk"])
+        suffix = "" if page is None else f" (p. {page})" if english else f" (ص. {page})"
+        answer.append(f"- {_render(rule, 0 if english else 1)}{suffix}")
+    if not used:
+        return None
+    parts = ["These are the fees the guide gives:" if english else "هذه الرسوم التي يذكرها الدليل:", "\n".join(answer)]
+    texts = " ".join(rule["text"][0] for rule in chosen)
+    by_semester = ["per semester" in period for period in periods]
+    not_tuition = [rule for rule in chosen if "Universidad Europea" in rule["text"][0]]
+    if len(found) == 2 and not_tuition:
+        test, reservation = not_tuition[0]["values"]
+        parts.append(
+            f"The guide gives no tuition figure for Universidad Europea: the {test} EUR and {reservation} EUR are admission-test and reservation fees, not tuition."
+            if english else
+            f"لا يذكر الدليل رسومًا دراسية للجامعة الأوروبية: {test} يورو لاختبار القبول و{reservation} يورو رسوم حجز، وليست رسومًا دراسية."
+        )
+    elif len(found) == 2 and (
+        sum(sign in texts for sign in ("€", "US$", "PLN")) > 1
+        or any(by_semester) and not all(period == {"per semester"} for period in periods)
+    ):
+        parts.append(
+            "The currency or the period (semester or year) is not the same, so these figures cannot be compared directly."
+            if english else "العملة أو المدة (فصل أو سنة) ليست واحدة، فلا يمكن مقارنة هذه الأرقام مباشرة."
+        )
+    elif len(found) == 2:
+        parts.append(
+            "The guide does not establish that these fees are for equivalent programmes or study levels, so this is not a like-for-like comparison."
+            if english else "لا يوضح الدليل أن هذه الرسوم لبرامج أو مراحل دراسية متكافئة، لذلك لا تُعد هذه مقارنة بين حالتين متماثلتين."
+        )
+    # "direct": the model adds no opening sentence, and so no verdict.
+    return {"answer": "\n\n".join(parts), "chunks": used, "direct": True}
+
+
 def answer_from_guide(
     query: str,
     country: str,
@@ -1640,7 +1787,12 @@ def answer_from_guide(
         return None
     if _EXCHANGE_RATE.search(_question_text(query)[0]):
         return {"answer": _NOT_STATED["exchange"][language != "en"], "chunks": []}
-    topics = topics if topics is not None else detect_topics(query)
+    if topics is None:
+        topics = detect_topics(query)
+        if not topics:
+            return _named_fees(query, country, chunks, language)
+        if topics == ["tuition"] and (fees := _named_fees(query, country, chunks, language, True)):
+            return fees
     if not topics:
         return None
     if topics == ["scholarship"] and not any(
