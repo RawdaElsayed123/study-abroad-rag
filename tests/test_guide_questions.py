@@ -338,7 +338,7 @@ def test_a_short_follow_up_finds_its_topic_even_when_no_fact_is_close(monkeypatc
             "conversation_context": ["هل يمكن العمل أثناء الدراسة في بولندا؟"]}
     result = TestClient(api.app).post("/guide-questions/match", json=body).json()
     assert result["countries"] == ["بولندا"] and len(result["facts"]) == 3
-    assert not any(fact["close"] for fact in result["facts"])
+    assert all(fact["close"] for fact in result["facts"])
 
 
 def test_the_chosen_answer_keeps_the_country_of_the_conversation():

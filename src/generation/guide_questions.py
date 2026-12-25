@@ -179,7 +179,8 @@ def nearest_facts(
                 "label": facts[n]["label"][index],
                 "text": facts[n]["text"][index],
                 "page": facts[n]["page"],
-                "close": bool(similar[n] >= CLOSE_FACT_SIMILARITY),
+                # A fact on the topic that was named is not a distant guess.
+                "close": bool(topics or similar[n] >= CLOSE_FACT_SIMILARITY),
             }
             for n in ranked[:shown] if topics or similar[n] >= MINIMUM_FACT_SIMILARITY
         ]
