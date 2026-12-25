@@ -13,6 +13,7 @@ are the finished sentences of ``guide_facts``, again without a language model.
 import hashlib
 import json
 import logging
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -40,6 +41,35 @@ _ENGLISH_NAMES = {
     "ألمانيا": "Germany", "إيطاليا": "Italy", "إسبانيا": "Spain", "المجر": "Hungary",
     "بولندا": "Poland", "تركيا": "Turkey", "جورجيا": "Georgia",
 }
+
+
+# Topics people ask about that the guide does not contain. The list is short on
+# purpose: each entry was checked against the guide and every stored question, so
+# that a question the guide does answer is never turned away.
+_NOT_COVERED = (
+    # label (Arabic, English), words that name the topic
+    (("الدكتوراه", "PhD programmes"), r"\bph\.?d\b|\bdoctora(?:te|l)\b|دكتوراه"),
+    (("الطقس", "the weather"), r"\bweather\b|\btemperatures?\b|\bclimate\b|\bالطقس\b|\bطقس\b|درجات? (?:ال)?حراره|\bالجو (?:في|هناك|عامل)"),
+    (("مرتبات الخريجين", "graduate salaries"), r"\bsalar(?:y|ies)\b|\bراتب\b|\bرواتب\b|\bالرواتب\b|\bمرتبات\b"),
+    (("رخصة القيادة", "driving licences"), r"\bdriv(?:ing|er'?s?) licen[cs]e\b|رخصه (?:ال)?(?:قياده|سواقه)"),
+    (("الحصول على الجنسية", "getting citizenship"), r"\bcitizenship\b|\bnaturali[sz]ation\b|(?:اخد|ياخد|الحصول علي|احصل علي|يحصل علي) (?:ال)?جنسيه"),
+    (("الأندية والأنشطة الرياضية", "sports clubs"), r"\bfootball\b|\bgyms?\b|\bsports? clubs?\b|كره (?:ال)?قدم|\bجيم\b|نادي رياضي|انديه رياضيه"),
+    (("اصطحاب الحيوانات", "bringing pets"), r"\bpets?\b|\bmy (?:cat|dog)\b|\bكلبي\b|\bقطتي\b|حيوان(?:ات)? اليف"),
+    (("خدمات الطلاب ذوي الإعاقة", "services for students with disabilities"), r"\bdisabilit(?:y|ies)\b|\bdisabled\b|\bالاعاقه\b|\bاعاقه\b|ذوي الهمم|\bمعاق"),
+    (("نسب النجاح والتخرج", "graduation and pass rates"), r"\b(?:graduation|pass|success|dropout) rates?\b|\bpercentage of\b.*\b(?:graduate|pass)|نسبه (?:النجاح|التخرج|الناجحين|الخريجين)"),
+    (("شركات الموبايل والإنترنت", "mobile and internet companies"), r"\bmobile (?:compan|operator|network|plan)|\bphone compan|\bsim cards?\b|شركه (?:ال)?(?:موبايل|محمول|اتصالات)|\bخط موبايل\b"),
+    (("عمولة البنوك", "bank transfer commission"), r"\b(?:bank|transfer) (?:commission|charges?)\b|\bعموله\b"),
+    (("منحة Stipendium Hungaricum", "the Stipendium Hungaricum scholarship"), r"stipendium"),
+)
+_OTHER_COUNTRY = re.compile(
+    r"\b(?:france|canada|usa|united states|america|united kingdom|britain|england|australia|malaysia|russia|china|japan|netherlands|sweden|austria|cyprus|ukraine|romania|bulgaria|czech republic|switzerland|belgium|ireland|"
+    r"[وفبل]?(?:فرنسا|كندا|امريكا|بريطانيا|انجلترا|استراليا|ماليزيا|روسيا|الصين|اليابان|هولندا|السويد|النمسا|قبرص|اوكرانيا|رومانيا|بلغاريا|التشيك|سويسرا|بلجيكا|ايرلندا))\b"
+)
+# A parent's salary certificate is in the guide; so are work permits.
+_OTHER_SALARY = re.compile(
+    r"certificate|proof|sponsor|father|parent|blue card|permit|minimum|"
+    r"شهاده|اثبات|كفال|ولي الامر|والد|بطاقه|تصريح|حد ادني"
+)
 
 
 @lru_cache(maxsize=1)
@@ -91,6 +121,30 @@ def listing(language: str) -> list[dict]:
     for item in _stored()["questions"]:
         sections.setdefault(item["section"][_index(language)], []).append(_public(item, language))
     return [{"section": name, "questions": items} for name, items in sections.items()]
+
+
+def not_covered(question: str, language: str, countries: list[str]) -> str | None:
+    """A plain statement when the question is about a topic the guide lacks."""
+    text = normalize_query_text(question or "").lower()
+    label = next((
+        label for label, pattern in _NOT_COVERED
+        if re.search(pattern, text)
+        and not (label[1] == "graduate salaries" and _OTHER_SALARY.search(text))
+    ), None)
+    if label is None and not countries and _OTHER_COUNTRY.search(text):
+        return (
+            "الدليل يغطي سبع دول فقط: ألمانيا وإيطاليا وإسبانيا والمجر وبولندا وتركيا وجورجيا. "
+            "لا يذكر معلومات عن الدولة التي سألت عنها." if language == "ar"
+            else "The guide covers only seven countries: Germany, Italy, Spain, Hungary, Poland, "
+            "Turkey and Georgia. It has no information about the country you asked about."
+        )
+    if label is None:
+        return None
+    return (
+        f"لا يذكر الدليل معلومات عن {label[0]}. يُرجى الرجوع إلى الجامعة أو جهة رسمية."
+        if language == "ar" else
+        f"The guide has no information about {label[1]}. Please ask the university or an official source."
+    )
 
 
 def nearest(question: str, language: str, embed) -> list[dict]:

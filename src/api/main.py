@@ -671,7 +671,9 @@ def match_guide_questions(request: GuideMatchRequest):
         return {"matches": [], "facts": [], "answer": None, "countries": []}
     if not countries and guide_questions.asks_generally(matches):
         history = []
-    stored = _stored_fact_answer(request.question, history)
+    stored = guide_questions.not_covered(
+        request.question, request.language, countries
+    ) or _stored_fact_answer(request.question, history)
     if stored:
         facts = []
     if stored or facts:

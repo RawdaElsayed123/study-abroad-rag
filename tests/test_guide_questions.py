@@ -409,3 +409,45 @@ def test_page_sends_the_country_of_the_conversation_with_the_choice(page):
     app.button(key="guide_match_29").click().run()
     assert not app.exception
     assert "**Hungary:**" in _shown(app) and "**Germany:**" not in _shown(app)
+
+
+@pytest.mark.parametrize("question, language, countries, expected", [
+    ("How much is a PhD in Germany per year?", "en", ["ألمانيا"], "no information about PhD programmes"),
+    ("كم راتب المهندس حديث التخرج في تركيا؟", "ar", ["تركيا"], "لا يذكر الدليل معلومات عن مرتبات الخريجين"),
+    ("الجو في بولندا في الشتا عامل إيه؟", "ar", ["بولندا"], "لا يذكر الدليل معلومات عن الطقس"),
+    ("مصاريف الدراسة في فرنسا كام؟", "ar", [], "سبع دول فقط"),
+    ("عايز أدرس بفرنسا", "ar", [], "سبع دول فقط"),
+    ("How do I study in Canada?", "en", [], "only seven countries"),
+    # The guide does answer these.
+    ("Is Poland cheaper than France?", "en", ["بولندا"], None),
+    ("What salary does the Blue Card need?", "en", ["ألمانيا"], None),
+    ("محتاج شهادة راتب من والده لتأشيرة جورجيا؟", "ar", ["جورجيا"], None),
+    ("كم تكلفة السكن في المجر؟", "ar", ["المجر"], None),
+])
+def test_topics_the_guide_lacks_are_named(question, language, countries, expected):
+    answer = gq.not_covered(question, language, countries)
+    assert expected in answer if expected else answer is None
+
+
+def test_no_question_the_guide_answers_is_turned_away():
+    for item in QUESTIONS:
+        for text in [*item["phrasings"], *item["title"]]:
+            assert gq.not_covered(text, "ar", []) is None, text
+
+
+def test_the_topics_listed_as_missing_are_not_in_the_guide():
+    guide = pymupdf.open(ROOT / "knowledge" / "documents" / "guide.pdf")
+    texts = [page.get_text() for page in guide] + [text for fact in FACTS for text in fact["text"]]
+    texts = [gq.normalize_query_text(text).lower() for text in texts]
+    for label, pattern in gq._NOT_COVERED:
+        if label[1] != "graduate salaries":
+            assert not any(re.search(pattern, text) for text in texts), label
+
+
+def test_api_says_a_topic_is_missing_instead_of_showing_other_facts(monkeypatch):
+    monkeypatch.setattr(api.rag_app.embedding_service, "generate_embedding",
+                        lambda text: FACT_VECTORS[HUNGARY][0])
+    result = TestClient(api.app).post("/guide-questions/match", json={
+        "question": "What is the weather in Hungary?", "language": "en"}).json()
+    assert result["answer"].startswith("The guide has no information about the weather")
+    assert result["facts"] == []
