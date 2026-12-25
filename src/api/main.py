@@ -1,4 +1,5 @@
 import asyncio
+import copy
 import hashlib
 import hmac
 import json
@@ -9,6 +10,7 @@ import threading
 import time
 from collections import deque
 from datetime import datetime, timezone
+from functools import lru_cache
 from pathlib import Path
 from uuid import uuid4
 from contextlib import asynccontextmanager
@@ -23,10 +25,13 @@ from src.application import RAGApplication
 from src.config import OFFICIAL_GUIDE_SOURCE
 from src.generation.guide_facts import (
     asks_after_graduation,
+    detect_topics,
     is_specific_question,
     names_subject_or_level,
+    place_countries,
     without_places,
 )
+from src.generation import guide_questions
 from src.generation.ollama_llm import OllamaGenerationTimeout
 from src.student_profile import (
     normalize_student_profile,
@@ -67,6 +72,19 @@ class QuestionRequest(BaseModel):
     source: str | None = None
     conversation_context: list[str] | None = None
     student_profile: dict[str, str] | None = None
+
+
+class GuideMatchRequest(BaseModel):
+    question: str
+    language: str = "ar"
+    conversation_context: list[str] | None = None
+
+
+class GuideAnswerRequest(BaseModel):
+    id: int
+    language: str = "ar"
+    # The visitor's own words, used only to see which countries they named.
+    question: str = ""
 
 
 class ClarificationRequest(BaseModel):
@@ -556,7 +574,137 @@ def health():
         "initialized": rag_app.initialized,
         "documents_count": rag_app.documents_count,
         "source_filtering": True,
+        "guide_questions": guide_questions.available(),
     }
+
+
+@app.get("/guide-questions")
+def list_guide_questions(language: str = "ar"):
+    return {"sections": guide_questions.listing(language)}
+
+
+class _ModelNeeded(BaseException):
+    """Not an Exception, so the generator's own fallbacks cannot catch it."""
+
+
+class _NoModel:
+    """Stands in for the language model where only stored facts may answer."""
+
+    opening = False
+
+    def generate(self, prompt: str) -> str:
+        if self.opening:
+            # The generator then returns its facts without an extra sentence.
+            raise RuntimeError("no opening sentence")
+        raise _ModelNeeded
+
+
+MAX_STORED_ANSWER_ITEMS = 4
+_NOT_IN_GUIDE = re.compile(
+    r"\s*(?:the guide (?:does not|gives no|states no)|لا يذكر الدليل|لا يوجد تقدير رسمي)",
+    re.IGNORECASE,
+)
+
+
+def _stored_fact_answer(question: str, history: list[str]) -> str | None:
+    """The usual answer when it is short, needs no model, and either cites its
+    page or says plainly that the guide does not cover the question."""
+    model = _NoModel()
+    generator = copy.copy(rag_app.answer_generator)
+    generator.llm = model
+    add_opening = generator._with_opening
+
+    def with_opening(*args, **kwargs):
+        model.opening = True
+        try:
+            return add_opening(*args, **kwargs)
+        finally:
+            model.opening = False
+
+    generator._with_opening = with_opening
+    try:
+        contextual, clarification = _contextualize_question(question, history, generator)
+        if clarification is not None:
+            return None
+        answer = generator.generate(
+            query=contextual, source=OFFICIAL_GUIDE_SOURCE
+        )["answer"].strip()
+    except _ModelNeeded:
+        return None
+    except Exception:
+        logger.exception("Could not look for a stored answer")
+        return None
+    cites_page = re.search(r"\((?:pp?\.|pages?|ص\.|ص|صفحة|صفحات)\s*\d", answer)
+    items = len(re.findall(r"(?m)^\s*[-•] ", answer))
+    supported = cites_page or _NOT_IN_GUIDE.match(answer)
+    return answer if supported and items <= MAX_STORED_ANSWER_ITEMS else None
+
+
+@app.post("/guide-questions/match")
+def match_guide_questions(request: GuideMatchRequest):
+    generator = rag_app.answer_generator
+    # Both comparisons usually read the same text, so it is embedded once.
+    embed = lru_cache(maxsize=2)(rag_app.embedding_service.generate_embedding)
+    question = request.question
+    countries = generator._detect_countries(question) or place_countries(question)
+    history = _conversation_context_messages(request.conversation_context)
+    if history and _is_follow_up_question(question, generator):
+        # "And the master's there?" means little without the question before it.
+        earlier = _latest_context_country_turn(history, generator)
+        if not countries:
+            countries = earlier[1] if earlier else place_countries(history[-1])
+        topics = set(detect_topics(question))
+        if not topics or topics & set(detect_topics(history[-1])):
+            question = f"{history[-1]} {question}"
+    try:
+        matches = guide_questions.nearest(question, request.language, embed)
+        facts = guide_questions.nearest_facts(
+            question, countries, request.language, embed
+        )
+    except Exception:
+        # The visitor still gets the usual answer.
+        logger.exception("Could not compare the question with the guide's questions")
+        return {"matches": [], "facts": [], "answer": None}
+    stored = _stored_fact_answer(request.question, history)
+    if stored:
+        facts = []
+    if stored or facts:
+        with DIAGNOSTICS_LOCK:
+            DIAGNOSTIC_RECORDS.append({
+                "timestamp": datetime.now(timezone.utc).isoformat(),
+                "question": request.question,
+                "answer": stored or "\n".join(fact["text"] for fact in facts),
+                "sources": [
+                    {"source": OFFICIAL_GUIDE_SOURCE, "page": page}
+                    for page in sorted({fact["page"] for fact in facts})
+                ],
+                "retrieved_chunks": [],
+            })
+    return {"matches": matches, "facts": facts, "answer": stored}
+
+
+@app.post("/guide-questions/answer")
+def answer_guide_question(request: GuideAnswerRequest):
+    countries = rag_app.answer_generator._detect_countries(request.question)
+    result = guide_questions.answer(
+        request.id,
+        request.language,
+        countries or place_countries(request.question),
+    )
+    if result is None:
+        raise HTTPException(status_code=404, detail="Unknown guide question.")
+    with DIAGNOSTICS_LOCK:
+        DIAGNOSTIC_RECORDS.append({
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "question": request.question or result["title"],
+            "answer": result["answer"],
+            "sources": [
+                {"source": OFFICIAL_GUIDE_SOURCE, "page": page}
+                for page in result["pages"]
+            ],
+            "retrieved_chunks": [],
+        })
+    return result
 
 
 @app.get("/documents")

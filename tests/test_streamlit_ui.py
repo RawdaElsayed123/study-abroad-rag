@@ -117,7 +117,32 @@ def test_ask_map_css_keeps_mobile_map_and_respects_reduced_motion(monkeypatch):
     assert ".journey-plane { display: none; }" in css
 
 
-def test_home_has_company_placeholder_destinations_and_only_two_pages(monkeypatch):
+@pytest.mark.parametrize("language, heading, paragraph", [
+    ("en", "### About Study Abroad",
+     "Study Abroad is a guidance platform for students exploring "
+     "international study options."),
+    ("ar", "### عن Study Abroad",
+     "Study Abroad منصة إرشادية للطلاب الذين يستكشفون خيارات الدراسة الدولية."),
+])
+def test_home_about_section_has_no_placeholder_text(
+        monkeypatch, language, heading, paragraph):
+    _configure_api(monkeypatch)
+    app = AppTest.from_file(str(UI_PATH))
+    app.session_state["language"] = language
+    app.run()
+    assert not app.exception
+    shown = [x.value for x in [*app.markdown, *app.text, *app.caption]]
+    assert heading in shown
+    assert paragraph in shown
+    visible = "\n".join(shown)
+    for temporary in ("[Company Name]", "Replace this paragraph",
+                      "Editable placeholder", "before launch",
+                      "[اسم الشركة]", "استبدل هذه الفقرة", "نص مؤقت",
+                      "قبل الإطلاق"):
+        assert temporary not in visible
+
+
+def test_home_has_destinations_and_only_two_pages(monkeypatch):
     _configure_api(monkeypatch)
     app = AppTest.from_file(str(UI_PATH))
     app.session_state["language"] = "en"
@@ -125,9 +150,6 @@ def test_home_has_company_placeholder_destinations_and_only_two_pages(monkeypatc
     visible = "\n".join([x.value for x in app.markdown]
                          + [x.value for x in app.text]
                          + [x.value for x in app.caption])
-    assert "About [Company Name]" in visible
-    assert "Editable placeholder" in visible
-    assert "Study Abroad is a guidance platform" in visible
     for country in ("Germany", "Spain", "Italy", "Hungary", "Poland", "Turkey", "Georgia"):
         assert country in visible
     assert list(app.radio[0].options) == ["Home", "Ask Study Abroad"]

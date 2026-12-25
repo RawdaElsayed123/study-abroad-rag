@@ -120,17 +120,26 @@ TEXT = {
             "Get focused answers about admissions, documents, costs, and "
             "visa requirements."
         ),
-        "home_company_heading": "About [Company Name]",
+        "home_company_heading": "About Study Abroad",
         "home_company_body": (
             "Study Abroad is a guidance platform for students exploring "
-            "international study options. Replace this paragraph with the "
-            "company's verified background, mission, and services."
+            "international study options."
         ),
-        "home_company_note": "Editable placeholder — add approved company information before launch.",
         "countries_heading": "Explore supported destinations",
         "countries_intro": "Study information is available for these destinations:",
-        "home_guide_heading": "About [Company Name]",
+        "home_guide_heading": "About Study Abroad",
         "latest_answer": "Latest answer",
+        "did_you_mean": "Did you mean one of these questions?",
+        "nearest_facts": "This is what the guide says closest to your question:",
+        "no_direct_answer": "I found no direct answer in the guide. The nearest it says is:",
+        "nearest_facts_note": "If your answer is not here, the guide may not mention it.",
+        "not_it": "Not what you meant? Choose one of these:",
+        "page_short": "p.",
+        "answer_as_asked": "None of these. Answer my question as I wrote it",
+        "browse_guide": "Browse the guide's questions",
+        "browse_section": "Topic",
+        "browse_question": "Question",
+        "browse_show": "Show the answer",
         "assistant_heading": "Ask Study Abroad",
         "assistant_caption": (
             "Ask about study destinations, admissions, documents, costs, "
@@ -249,10 +258,20 @@ TEXT = {
         "home_card_bilingual_body": "اسأل بالعربية أو الإنجليزية، وتابع القراءة بتنسيق يناسب لغتك.",
         "home_card_source_title": "إجابات واضحة ومفيدة",
         "home_card_source_body": "احصل على إجابات مركزة عن القبول والمستندات والتكاليف ومتطلبات التأشيرة.",
-        "home_company_heading": "عن [اسم الشركة]",
-        "home_guide_heading": "عن [اسم الشركة]",
-        "home_company_body": "منصة Study Abroad ترشد الطلاب الذين يستكشفون فرص الدراسة الدولية. استبدل هذه الفقرة بالخلفية والرسالة والخدمات المعتمدة للشركة.",
-        "home_company_note": "نص مؤقت قابل للتعديل — أضف معلومات الشركة المعتمدة قبل الإطلاق.",
+        "home_company_heading": "عن Study Abroad",
+        "home_guide_heading": "عن Study Abroad",
+        "did_you_mean": "هل تقصد أحد هذه الأسئلة؟",
+        "nearest_facts": "هذا أقرب ما يذكره الدليل عن سؤالك:",
+        "no_direct_answer": "لم أجد في الدليل إجابة مباشرة عن سؤالك. أقرب ما يذكره:",
+        "nearest_facts_note": "إذا لم تجد إجابتك هنا فقد لا يكون الدليل ذكرها.",
+        "not_it": "ليس هذا ما تقصده؟ اختر أحد هذه الأسئلة:",
+        "page_short": "ص.",
+        "answer_as_asked": "لا، أجب عن سؤالي كما كتبته",
+        "browse_guide": "تصفح أسئلة الدليل",
+        "browse_section": "الموضوع",
+        "browse_question": "السؤال",
+        "browse_show": "اعرض الإجابة",
+        "home_company_body": "Study Abroad منصة إرشادية للطلاب الذين يستكشفون خيارات الدراسة الدولية.",
         "countries_heading": "استكشف الوجهات المتاحة",
         "countries_intro": "تتوفر معلومات الدراسة لهذه الوجهات:",
         "clarify_country": "ما الدولة التي تخطط للدراسة فيها؟",
@@ -339,6 +358,7 @@ def _get_health(api_url: str) -> dict:
         "ready": payload.get("initialized") is True,
         "source_filtering": payload.get("source_filtering") is True,
         "chunks_loaded": payload.get("documents_count"),
+        "guide_questions": payload.get("guide_questions") is True,
     }
 
 
@@ -1006,7 +1026,6 @@ def _render_home(
     with st.container(border=True):
         st.markdown(f"### {text['home_company_heading']}")
         st.write(text["home_company_body"])
-        st.caption(text["home_company_note"])
 
 
 def _submit_question(
@@ -1116,6 +1135,119 @@ def _submit_question(
     st.session_state.messages.append({"role": "assistant", "content": answer})
 
 
+@st.cache_data(ttl=300, show_spinner=False)
+def _guide_sections(api_url: str, language: str) -> list[dict]:
+    try:
+        response = requests.get(
+            f"{api_url}/guide-questions", params={"language": language}, timeout=(2, 10)
+        )
+        response.raise_for_status()
+        return response.json()["sections"]
+    except (requests.RequestException, ValueError, KeyError, TypeError):
+        return []
+
+
+def _match_guide_questions(
+    question: str, language: str, context: list[str]
+) -> tuple[list[dict], str | None]:
+    """The nearest guide questions, and an answer when stored facts give one."""
+    try:
+        response = requests.post(
+            f"{API_URL}/guide-questions/match",
+            json={
+                "question": question,
+                "language": language,
+                "conversation_context": context,
+            },
+            timeout=(2, 30),
+        )
+        response.raise_for_status()
+        payload = response.json()
+        answer = payload.get("answer")
+        if not answer and payload.get("facts"):
+            answer = _facts_message(payload["facts"], TEXT[language])
+        return list(payload["matches"]), answer
+    except (requests.RequestException, ValueError, KeyError, TypeError):
+        return [], None
+
+
+def _facts_message(facts: list[dict], text: dict) -> str:
+    several = len({fact["country"] for fact in facts}) > 1
+    close = any(fact.get("close") for fact in facts)
+    lines = [text["nearest_facts" if close else "no_direct_answer"], ""]
+    for fact in facts:
+        label = f"{fact['country']}، {fact['label']}" if several and text["page_short"] == "ص." else (
+            f"{fact['country']}, {fact['label']}" if several else fact["label"]
+        )
+        lines.append(f"- **{label}:** {fact['text']} ({text['page_short']} {fact['page']})")
+    return "\n".join([*lines, "", f"*{text['nearest_facts_note']}*"])
+
+
+def _show_guide_answer(
+    number: int, asked: str, language: str, text: dict, shown_as: str | None = None
+) -> bool:
+    """Add a stored answer to the conversation."""
+    try:
+        response = requests.post(
+            f"{API_URL}/guide-questions/answer",
+            json={"id": number, "language": language, "question": asked},
+            timeout=(2, 10),
+        )
+        response.raise_for_status()
+        result = response.json()
+        content = f"**{result['title']}**\n\n{result['answer']}"
+    except (requests.RequestException, ValueError, KeyError, TypeError):
+        st.error(text["service_unavailable"])
+        return False
+    st.session_state.messages.append({"role": "user", "content": shown_as or asked})
+    st.session_state.messages.append({"role": "assistant", "content": content})
+    return True
+
+
+def _render_guide_browser(text: dict, language: str) -> None:
+    sections = _guide_sections(API_URL, language)
+    if not sections:
+        return
+    with st.expander(text["browse_guide"]):
+        section = st.selectbox(
+            text["browse_section"], sections,
+            format_func=lambda item: item["section"], key=f"browse_section_{language}",
+        )
+        chosen = st.selectbox(
+            text["browse_question"], section["questions"],
+            format_func=lambda item: item["title"], key=f"browse_question_{language}",
+        )
+        if st.button(text["browse_show"], key="browse_show"):
+            st.session_state.pop("guide_matches", None)
+            if _show_guide_answer(chosen["id"], chosen["title"], language, text):
+                st.rerun()
+
+
+def _render_guide_matches(offer: dict) -> None:
+    """Ask which of the nearest questions was meant."""
+    form_text = TEXT[offer["language"]]
+    if not offer["answered"]:
+        with st.chat_message("user"):
+            st.markdown(offer["question"])
+    with st.chat_message("assistant"):
+        if offer["matches"]:
+            st.markdown(form_text["not_it" if offer["answered"] else "did_you_mean"])
+        for match in offer["matches"]:
+            if st.button(
+                match["title"], key=f"guide_match_{match['id']}", use_container_width=True
+            ) and _show_guide_answer(
+                match["id"], offer["question"], offer["language"], form_text,
+                match["title"] if offer["answered"] else None,
+            ):
+                st.session_state.pop("guide_matches", None)
+                st.rerun()
+        if st.button(form_text["answer_as_asked"], key="guide_match_none"):
+            st.session_state.pop("guide_matches", None)
+            st.session_state["answer_as_asked"] = offer["question"]
+            st.session_state["pending_study_question"] = offer["question"]
+            st.rerun()
+
+
 def _render_assistant(
     text: dict,
     language: str,
@@ -1193,10 +1325,43 @@ def _render_assistant(
     if not guide_ready:
         return
 
+    offers_questions = health.get("guide_questions", False)
+    if offers_questions:
+        _render_guide_browser(text, language)
+        # Cleared as soon as another question is typed.
+        offer = st.empty()
+        if st.session_state.get("guide_matches"):
+            with offer.container():
+                _render_guide_matches(st.session_state["guide_matches"])
+
     pending = st.session_state.get("pending_clarification")
     question = st.session_state.pop("pending_study_question", None)
     if pending is None and question is None:
         question = st.chat_input(text["chat_placeholder"], key="guide_chat_input")
+    if pending is None and question and offers_questions:
+        as_asked = st.session_state.pop("answer_as_asked", None) == question
+        st.session_state.pop("guide_matches", None)
+        offer.empty()
+        # The guide's answers exist in both languages, whatever the page shows.
+        question_language = _question_language(
+            question, "en" if re.search(r"[A-Za-z]{2}", question) else language
+        )
+        matches, answer = ([], None) if as_asked else _match_guide_questions(
+            question,
+            question_language,
+            _conversation_context_messages(st.session_state.messages, question),
+        )
+        if answer:
+            st.session_state.messages.append({"role": "user", "content": question})
+            st.session_state.messages.append({"role": "assistant", "content": answer})
+        if matches or answer:
+            st.session_state["guide_matches"] = {
+                "question": question,
+                "language": question_language,
+                "matches": matches,
+                "answered": bool(answer),
+            }
+            st.rerun()
     if pending is None and question:
         student_profile = _student_profile_for_question(question)
         conversation_context = _conversation_context_messages(
@@ -1917,6 +2082,8 @@ if st.sidebar.button(text["clear_chat"], use_container_width=True):
     st.session_state.pop("pending_guide_question", None)
     st.session_state.pending_clarification = None
     st.session_state.pop("pending_study_question", None)
+    st.session_state.pop("guide_matches", None)
+    st.session_state.pop("answer_as_asked", None)
     st.rerun()
 
 _render_admin_diagnostics(text)

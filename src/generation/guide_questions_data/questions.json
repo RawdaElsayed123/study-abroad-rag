@@ -1,0 +1,3613 @@
+{
+ "embedding_model": "bge-m3",
+ "phrasings_sha256": "3d0d89d0699138f422d6e846d134005cac65090b9ad1124913f9e83c4dcf5ad0",
+ "questions": [
+  {
+   "id": 1,
+   "section": [
+    "القرار والتجنيد والمعادلة",
+    "The decision, military service and recognition"
+   ],
+   "title": [
+    "هل الدراسة بالخارج أفضل فعلًا لابني؟",
+    "Is studying abroad really better for my child?"
+   ],
+   "phrasings": [
+    "هل السفر للدراسة في الخارج قرار صحيح لابني؟",
+    "ما فوائد الدراسة خارج مصر؟",
+    "هل تستحق الدراسة بالخارج العناء؟",
+    "هو السفر بره للدراسة يستاهل ولا لأ؟",
+    "إيه اللي هيستفيده ابني لو درس بره؟",
+    "أسفّر ابني يدرس بره ولا أخليه في مصر؟",
+    "الدراسة بره تنفع لأي حد؟",
+    "Is it worth sending my son to study abroad?",
+    "What are the benefits of studying abroad?",
+    "Is studying overseas right for every student?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 4,
+     "text": [
+      "ليست مناسبة لكل طالب. تنجح إذا كان الطالب نفسه يريدها، واختير التخصص والدولة جيدًا، وكانت الميزانية تكفي 3 أو 4 سنوات كاملة وليس السنة الأولى فقط.",
+      "Not for every student. It works when the student wants it, the subject and country are well chosen, and the budget covers the full 3 or 4 years, not only the first."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 4,
+     "text": [
+      "ما تضيفه: إتقان لغة ثانية، والاستقلالية، وشهادة من نظام تعليمي مختلف تفتح سوق عمل أوسع.",
+      "What it adds: a second language, independence, and a degree from a different system that opens a wider job market."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 4,
+     "text": [
+      "من يسافر هربًا من المجموع أو الضغط يواجه الضغط نفسه في الغربة، ومن له هدف واضح يكون من أنجح الطلاب.",
+      "A student who leaves to escape grades or pressure meets the same pressure abroad; one with a clear goal is among the most successful."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "section": [
+    "القرار والتجنيد والمعادلة",
+    "The decision, military service and recognition"
+   ],
+   "title": [
+    "متى الوقت المناسب للبدء في التفكير والتحضير؟",
+    "When should we start thinking about it and preparing?"
+   ],
+   "phrasings": [
+    "متى يجب أن نبدأ الاستعداد للسفر للدراسة؟",
+    "في أي سنة دراسية نبدأ التجهيز؟",
+    "هل الصف الثالث الثانوي متأخر للبدء؟",
+    "نبدأ نجهز من سنة كام ثانوي؟",
+    "بنتي في تانية ثانوي، نبدأ دلوقتي؟",
+    "ابني في تالتة ثانوي، لسه فيه وقت؟",
+    "لو خد سنة بعد الثانوية تأثر عليه؟",
+    "When should we begin planning for study abroad?",
+    "Is it too late to start in the final year of school?",
+    "Does a gap year after school hurt the application?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 4,
+     "text": [
+      "ابدأ التفكير في الصف الأول أو الثاني الثانوي، والتنفيذ في أول الصف الثالث الثانوي.",
+      "Start thinking in the first or second year of secondary school, and start acting at the beginning of the third."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 4,
+     "text": [
+      "السبب هو اللغة: الوصول إلى مستوى B2 يحتاج من 8 إلى 12 شهرًا من الدراسة المنتظمة للمبتدئ.",
+      "The reason is language: reaching B2 takes a beginner 8 to 12 months of regular study."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 4,
+     "text": [
+      "طالب الصف الثالث الثانوي هذا العام ما زال وقته مناسبًا لدخول سبتمبر 2027، بشرط أن تكون اللغة جاهزة قبل مارس 2027.",
+      "A student in the third year now is still in time for September 2027, if the language is ready before March 2027."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 4,
+     "text": [
+      "من أنهى الثانوية وانتظر سنة لا يواجه مشكلة في أي من الدول السبع.",
+      "A gap year after secondary school is not a problem in any of the seven countries."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 3,
+     "text": [
+      "التحضير المريح يحتاج من 12 إلى 18 شهرًا قبل السفر، والحد الأدنى من 6 إلى 9 شهور إذا كانت اللغة والأوراق جاهزة.",
+      "Comfortable preparation takes 12 to 18 months before travel; the minimum is 6 to 9 months if language and papers are ready."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 3,
+     "text": [
+      "جدول مقترح لدخول سبتمبر/أكتوبر 2027: نوفمبر وديسمبر 2026 لاختيار التخصص والدولة وبدء اللغة والتوثيق؛ يناير وفبراير لامتحان اللغة وأول التقديمات؛ مارس إلى مايو ذروة التقديم؛ يونيو ويوليو للقبول النهائي والرسوم وحجز السفارة؛ يوليو وأغسطس للتأشيرة والسكن؛ ثم السفر قبل الدراسة بأسبوعين على الأقل.",
+      "Suggested plan for September/October 2027 entry: November and December 2026 to choose subject and country and start language and legalisation; January and February for the language exam and first applications; March to May is peak application time; June and July for final admission, fees and the embassy appointment; July and August for the visa and housing; then travel at least two weeks before classes."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "section": [
+    "القرار والتجنيد والمعادلة",
+    "The decision, military service and recognition"
+   ],
+   "title": [
+    "مجموع ابني ليس مرتفعًا، هل ما زالت لديه فرصة؟",
+    "My child's grades are not high. Is there still a chance?"
+   ],
+   "phrasings": [
+    "درجات الثانوية العامة منخفضة، هل يُقبل في الخارج؟",
+    "ما الحد الأدنى للمجموع للقبول؟",
+    "هل يمكن الدراسة في الخارج بمجموع ضعيف؟",
+    "ابني جاب مجموع قليل ينفع يسافر؟",
+    "أقل مجموع بيتقبل كام؟",
+    "جايب 60% في الثانوية أقدر أدخل فين؟",
+    "المجموع الوحش بيقفل الباب؟",
+    "Can he get in with low grades?",
+    "What is the minimum score to be admitted?",
+    "My daughter got a low Thanaweya Amma score, can she still study abroad?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 4,
+     "text": [
+      "نعم، الفرصة حقيقية في معظم الدول السبع. تنظر الجامعات أيضًا إلى شهادة اللغة، وامتحان القبول أو المقابلة، وأحيانًا خطاب الدوافع.",
+      "Yes, a real one in most of the seven countries. Universities also look at the language certificate, an entrance exam or interview, and sometimes a motivation letter."
+     ]
+    },
+    {
+     "country": "ألمانيا",
+     "lead": false,
+     "page": 4,
+     "text": [
+      "أقل من 60% في الثانوية العامة لا يدخل حتى السنة التحضيرية (Studienkolleg). فوق 60% يدخلها، ونتيجتها تحدد الجامعة.",
+      "Below 60% in the Thanaweya Amma there is no entry even to the preparatory year (Studienkolleg). Above 60% the student enters it, and its result decides the university."
+     ]
+    },
+    {
+     "country": "إسبانيا",
+     "lead": false,
+     "page": 4,
+     "text": [
+      "تُعادَل الثانوية المصرية بدرجة من 5 إلى 6 من 10، وترفعها امتحانات PCE حتى 10 أو 14.",
+      "The Egyptian certificate converts to 5 to 6 out of 10, and the PCE exams can raise it to 10 or 14."
+     ]
+    },
+    {
+     "country": "تركيا",
+     "lead": false,
+     "page": 4,
+     "text": [
+      "تقبل جامعات بمجموع من 60% تقريبًا للتخصصات العادية، والطب والصيدلة أعلى. وتعتمد جامعات على امتحان YÖS أو SAT بدل المجموع.",
+      "Some universities accept about 60% for ordinary subjects, with medicine and pharmacy higher. Others use the YÖS or SAT exam instead of grades."
+     ]
+    },
+    {
+     "country": "المجر",
+     "lead": false,
+     "page": 4,
+     "text": [
+      "لا يوجد حد أدنى موحد، وكل جامعة تحدد شروطها، وتقبل جامعات خاصة من 50%. قبول الطب بامتحان في الأحياء والكيمياء بغض النظر عن المجموع.",
+      "There is no national minimum; each university sets its own terms, and some private ones accept from 50%. Medicine is by an exam in biology and chemistry regardless of grades."
+     ]
+    },
+    {
+     "country": "بولندا",
+     "lead": false,
+     "page": 4,
+     "text": [
+      "لا يوجد حد أدنى موحد، وكل جامعة تحدد شروطها، وتقبل جامعات خاصة من 50%.",
+      "There is no national minimum; each university sets its own terms, and some private ones accept from 50%."
+     ]
+    },
+    {
+     "country": "جورجيا",
+     "lead": false,
+     "page": 4,
+     "text": [
+      "لا يوجد حد أدنى موحد، وكل جامعة تحدد شروطها، وتقبل جامعات خاصة من 50%.",
+      "There is no national minimum; each university sets its own terms, and some private ones accept from 50%."
+     ]
+    },
+    {
+     "country": "إيطاليا",
+     "lead": false,
+     "page": 4,
+     "text": [
+      "لا يوجد حد أدنى وطني للبكالوريوس. تعتمد الجامعات الحكومية على اختبارات قبول للتخصصات المحدودة: الهندسة والعمارة والطب.",
+      "There is no national minimum for a bachelor's. Public universities use admission tests for restricted subjects: engineering, architecture and medicine."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "section": [
+    "القرار والتجنيد والمعادلة",
+    "The decision, military service and recognition"
+   ],
+   "title": [
+    "هل الشهادة معترف بها في مصر؟",
+    "Is the degree recognised in Egypt?"
+   ],
+   "phrasings": [
+    "هل تعترف مصر بالشهادة الأجنبية؟",
+    "كيف أعادل الشهادة من المجلس الأعلى للجامعات؟",
+    "ما شروط معادلة الشهادة في مصر؟",
+    "الشهادة من بره بتتعادل في مصر؟",
+    "أعمل إيه عشان أعادل شهادتي؟",
+    "لو درست أونلاين الشهادة تتعادل؟",
+    "معادلة البكالوريوس بكام؟",
+    "Is a foreign degree recognised in Egypt?",
+    "How do I get my degree equated in Egypt?",
+    "What does the Supreme Council of Universities require for equivalence?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 4,
+     "text": [
+      "نعم، يعادلها المجلس الأعلى للجامعات إذا تحققت شروطه، فتأكد منها قبل التسجيل لا بعد التخرج.",
+      "Yes, the Supreme Council of Universities recognises it if its conditions are met, so check them before enrolling, not after graduating."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 4,
+     "text": [
+      "الجامعة معترف بها من وزارة التعليم العالي في بلدها ومدرجة ضمن الجامعات التي يعادل المجلس شهاداتها.",
+      "The university must be recognised by its country's ministry of higher education and be among those whose degrees the Council equates."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 4,
+     "text": [
+      "الدراسة منتظمة بحضور كامل وإقامة فعلية. الدراسة أونلاين أو عن بعد لا تُعادَل نهائيًا.",
+      "Study must be regular, with full attendance and actual residence. Online or distance study is never recognised."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 4,
+     "text": [
+      "المطلوب: الشهادة وبيان الدرجات موثقين، وخطاب من الجامعة يثبت الانتظام، وجواز السفر بأختامه، فاحتفظ بالجواز القديم.",
+      "Needed: the legalised degree and transcript, a university letter proving attendance, and the passport with its stamps, so keep the old passport."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 4,
+     "text": [
+      "للطب والأسنان والعلاج الطبيعي والتمريض: شهادة الامتياز (سنة التدريب الإجباري) موثقة.",
+      "For medicine, dentistry, physiotherapy and nursing: a legalised certificate of the compulsory training year."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 5,
+     "text": [
+      "الرسوم حسب آخر دليل منشور 1,500 جنيه للبكالوريوس و2,500 للماجستير، فتأكد من الرقم الحالي. التقديم إلكتروني.",
+      "Fees in the last published guide were 1,500 EGP for a bachelor's and 2,500 for a master's; check the current figure. Applications are online."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "section": [
+    "القرار والتجنيد والمعادلة",
+    "The decision, military service and recognition"
+   ],
+   "title": [
+    "ما الفرق بين الجامعة الحكومية والخاصة في الخارج، وأيهما أفضل؟",
+    "What is the difference between public and private universities abroad, and which is better?"
+   ],
+   "phrasings": [
+    "هل أختار جامعة حكومية أم خاصة؟",
+    "ما مزايا الجامعة الخاصة مقارنة بالحكومية؟",
+    "أيهما أسهل في القبول، الحكومية أم الخاصة؟",
+    "أدخله حكومي ولا خاص؟",
+    "الجامعات الخاصة بره أحسن ولا الحكومية؟",
+    "الفرق إيه بين الحكومي والخاص؟",
+    "الخاص هناك أغلى بكتير من الحكومي؟",
+    "Should we choose a public or a private university?",
+    "Are private universities easier to get into than public ones?",
+    "Compare state and private universities abroad"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 5,
+     "text": [
+      "لا توجد إجابة واحدة: الحكومية أرخص بكثير وقبولها أصعب، والخاصة أغلى وقبولها أسهل وأسرع.",
+      "There is no single answer: public universities are much cheaper but harder to enter; private ones cost more but are easier and faster."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 5,
+     "text": [
+      "المصاريف: الحكومية من 300 يورو سنويًا للمصريين في بعض جامعات إيطاليا، والخاصة من 3,500 دولار في جورجيا حتى 59,000 دولار للطب في تركيا.",
+      "Fees: public from 300 EUR a year for Egyptians at some Italian universities; private from 3,500 USD in Georgia up to 59,000 USD for medicine in Turkey."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 5,
+     "text": [
+      "القبول: الحكومية تطلب مجموعًا ولغة أعلى وامتحانات وأماكنها محدودة، والخاصة تكتفي غالبًا بمقابلة أو امتحان داخلي خلال أسابيع.",
+      "Admission: public universities ask for higher grades and language, exams, and have few places; private ones use an interview or internal exam, within weeks."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 5,
+     "text": [
+      "اللغة: الحكومية غالبًا بلغة البلد في بكالوريوس ألمانيا وإيطاليا وإسبانيا، والخاصة بالإنجليزية في معظم التخصصات من أول سنة.",
+      "Language: public bachelor's in Germany, Italy and Spain are mostly in the local language; private ones offer English in most subjects from the first year."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 5,
+     "text": [
+      "الاعتراف في مصر: شبه مضمون في الجامعة الحكومية المعروفة، ويجب التأكد من كل جامعة خاصة على حدة.",
+      "Recognition in Egypt: almost certain for a known public university; each private one must be checked."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 5,
+     "text": [
+      "في ألمانيا وإيطاليا الحكومية هي الاختيار الأول لأن فرق التكلفة ضخم. في تركيا وجورجيا والمجر يكون الاختيار حسب التخصص والسمعة.",
+      "In Germany and Italy public is the first choice because the cost gap is huge. In Turkey, Georgia and Hungary choose by subject and reputation."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "section": [
+    "القرار والتجنيد والمعادلة",
+    "The decision, military service and recognition"
+   ],
+   "title": [
+    "ما الدولة الأنسب للطب أو الهندسة أو البيزنس؟",
+    "Which country suits medicine, engineering or business best?"
+   ],
+   "phrasings": [
+    "ما أفضل دولة لدراسة الطب؟",
+    "أين أدرس الهندسة بأقل تكلفة؟",
+    "ما الدولة المناسبة لدراسة إدارة الأعمال؟",
+    "أحسن بلد للطب إيه؟",
+    "عايز أدرس هندسة، أروح فين؟",
+    "بيزنس بالإنجليزي أرخص فين؟",
+    "حاسبات ومعلومات أنهي دولة أحسن؟",
+    "Which country is best for medicine?",
+    "Where should I study engineering?",
+    "What is the cheapest country for a business degree?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 5,
+     "text": [
+      "يختلف الأنسب حسب التخصص:",
+      "It depends on the subject:"
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 5,
+     "text": [
+      "الطب والأسنان: الأقل تكلفة جورجيا من 5,000 إلى 8,000 دولار سنويًا، ثم بولندا والمجر من 16,000 إلى 21,000 دولار/يورو بامتحانات قبول في الأحياء والكيمياء. تركيا الخاصة من نحو 14,000 إلى 59,000 دولار. والحكومي في ألمانيا وإيطاليا وإسبانيا صعب جدًا.",
+      "Medicine and dentistry: cheapest is Georgia, 5,000 to 8,000 USD a year, then Poland and Hungary, 16,000 to 21,000 USD/EUR with entrance exams in biology and chemistry. Private Turkey is about 14,000 to 59,000 USD. Public places in Germany, Italy and Spain are very hard to get."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 5,
+     "text": [
+      "الهندسة وعلوم الحاسب: ألمانيا الأقوى سمعة والأرخص، لكنها تحتاج الألمانية وسنة تحضيرية. بولندا والمجر بالإنجليزية من 3,000 إلى 7,000 يورو سنويًا، وتركيا الحكومية من 2,400 دولار، وإيطاليا بأسعار حكومية.",
+      "Engineering and computer science: Germany has the strongest reputation and lowest cost but needs German and a preparatory year. Poland and Hungary in English are 3,000 to 7,000 EUR a year, public Turkey from 2,400 USD, and Italy charges public fees."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 5,
+     "text": [
+      "البيزنس والإدارة: متاح بالإنجليزية في الدول السبع. الأرخص المجر وبولندا وجورجيا من 3,500 إلى 7,000 دولار/يورو، وجامعة IE في إسبانيا من 26,500 يورو.",
+      "Business: available in English in all seven. Cheapest are Hungary, Poland and Georgia at 3,500 to 7,000 USD/EUR; IE University in Spain starts at 26,500 EUR."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "section": [
+    "القرار والتجنيد والمعادلة",
+    "The decision, military service and recognition"
+   ],
+   "title": [
+    "ما وضع التجنيد أثناء الدراسة بالخارج؟",
+    "What about military service while studying abroad?"
+   ],
+   "phrasings": [
+    "كيف يؤجل الطالب التجنيد أثناء الدراسة بالخارج؟",
+    "ما إجراءات تأجيل الخدمة العسكرية؟",
+    "حتى أي سن يمكن تأجيل التجنيد؟",
+    "ابني عليه جيش يسافر إزاي؟",
+    "التأجيل من الجيش بيتعمل إزاي؟",
+    "الجيش يتأجل لحد سن كام؟",
+    "بعد التخرج موقفه من التجنيد إيه؟",
+    "How can he postpone military service while studying abroad?",
+    "What about conscription for male students?",
+    "Until what age can military service be deferred?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 5,
+     "text": [
+      "الدراسة بالخارج سبب معتمد لتأجيل التجنيد حتى سن 29 ما دام الطالب مستمرًا في الدراسة. يبدأ الإجراء من مصر قبل السفر، ويتجدد سنويًا بشهادة قيد.",
+      "Studying abroad is an accepted reason to defer military service until age 29 while the student stays enrolled. It starts in Egypt before travel and is renewed yearly with an enrolment certificate."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 5,
+     "text": [
+      "قبل السفر: قدّم طلب التأجيل في منطقة التجنيد بخطاب القبول موثقًا ومترجمًا.",
+      "Before travel: apply for deferment at the recruitment district with the legalised, translated admission letter."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 5,
+     "text": [
+      "سجّل الطالب في الإدارة العامة للبعثات بوزارة التعليم العالي تحت الإشراف العلمي، فهذا يثبت الدراسة ويسهل التجديد.",
+      "Register with the General Administration of Missions at the Ministry of Higher Education under academic supervision; this proves enrolment and eases renewal."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 5,
+     "text": [
+      "بعد التخرج: تُعادَل الشهادة ليُعامل بمؤهله الجديد، وإلا يُعامل بالثانوية.",
+      "After graduation: have the degree equated so he is treated by his new qualification; otherwise he is treated as a secondary-school graduate."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 6,
+     "text": [
+      "السفر إلى تركيا من سن 12 إلى 40 وإلى جورجيا من سن 15 إلى 45 يحتاج أيضًا تصريح سفر من الجوازات، للذكور والإناث، وهو مستقل عن التجنيد.",
+      "Travel to Turkey from age 12 to 40 and to Georgia from 15 to 45 also needs a passport-authority travel permit, for men and women, separate from military service."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 6,
+     "text": [
+      "اتصل بالخط الساخن لإدارة التجنيد 15499 قبل السفر لمعرفة آخر تعليمات.",
+      "Call the recruitment hotline 15499 before travel for the latest rules."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "section": [
+    "التكاليف والعمل والخصومات",
+    "Costs, work and discounts"
+   ],
+   "title": [
+    "كم التكلفة الكاملة لسنة واحدة؟",
+    "What is the full cost of one year?"
+   ],
+   "phrasings": [
+    "كم أحتاج من المال للسنة الأولى كاملة؟",
+    "ما إجمالي تكلفة السنة الدراسية مع المعيشة؟",
+    "ما عناصر ميزانية السنة الدراسية؟",
+    "السنة كلها هتكلفني كام؟",
+    "محتاج أجهز كام لأول سنة؟",
+    "الجامعة والمعيشة مع بعض بكام في السنة؟",
+    "ميزانية السنة الواحدة تبقى كام؟",
+    "How much does one full year cost in total?",
+    "What budget do we need for the first year?",
+    "Total cost of tuition plus living for a year"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 7,
+     "text": [
+      "السنة الأولى الكاملة (جامعة ومعيشة ورسوم) لتخصصات البيزنس والهندسة وعلوم الحاسب تقريبًا من 9,000 إلى 22,000 يورو حسب الدولة. الأرقام للعام 2026/2027 وتتغير سنويًا.",
+      "A full first year (tuition, living and fees) for business, engineering and computer science is roughly 9,000 to 22,000 EUR depending on the country. Figures are for 2026/2027 and change yearly."
+     ]
+    },
+    {
+     "country": "ألمانيا",
+     "lead": false,
+     "page": 7,
+     "text": [
+      "حكومي: من 12,000 إلى 15,000 يورو.",
+      "Public: 12,000 to 15,000 EUR."
+     ]
+    },
+    {
+     "country": "إيطاليا",
+     "lead": false,
+     "page": 7,
+     "text": [
+      "حكومي: من 11,000 إلى 15,000 يورو.",
+      "Public: 11,000 to 15,000 EUR."
+     ]
+    },
+    {
+     "country": "إسبانيا",
+     "lead": false,
+     "page": 7,
+     "text": [
+      "حكومي: من 16,000 إلى 22,000 يورو.",
+      "Public: 16,000 to 22,000 EUR."
+     ]
+    },
+    {
+     "country": "المجر",
+     "lead": false,
+     "page": 7,
+     "text": [
+      "حكومي: من 12,000 إلى 16,000 يورو.",
+      "Public: 12,000 to 16,000 EUR."
+     ]
+    },
+    {
+     "country": "بولندا",
+     "lead": false,
+     "page": 7,
+     "text": [
+      "حكومي: من 9,000 إلى 13,000 يورو.",
+      "Public: 9,000 to 13,000 EUR."
+     ]
+    },
+    {
+     "country": "تركيا",
+     "lead": false,
+     "page": 7,
+     "text": [
+      "لا يذكر الدليل تقديرًا للسنة الكاملة في تركيا.",
+      "The guide gives no full-year estimate for Turkey."
+     ]
+    },
+    {
+     "country": "جورجيا",
+     "lead": false,
+     "page": 7,
+     "text": [
+      "خاص: من 9,000 إلى 13,000 دولار.",
+      "Private: 9,000 to 13,000 USD."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 7,
+     "text": [
+      "يضيف الطب والأسنان من 5,000 إلى 35,000 دولار، وتضيف الجامعات الخاصة في أوروبا من 8,000 إلى 25,000 يورو.",
+      "Medicine and dentistry add 5,000 to 35,000 USD, and private universities in Europe add 8,000 to 25,000 EUR."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 7,
+     "text": [
+      "العناصر الستة: مصاريف الجامعة، والسكن، والتأمين الصحي، والأكل والمواصلات والهاتف، ورسوم المرة الواحدة (من 800 إلى 2,500 يورو في السنة الأولى)، والطيران (من 400 إلى 900 دولار ذهابًا وعودة).",
+      "The six items: tuition, housing, health insurance, food, transport and phone, one-off fees (800 to 2,500 EUR in the first year), and flights (400 to 900 USD return)."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "section": [
+    "التكاليف والعمل والخصومات",
+    "Costs, work and discounts"
+   ],
+   "title": [
+    "هل تزيد المصاريف كل سنة؟ وما الذي يُدفع مرة واحدة وما الذي يتكرر؟",
+    "Do the fees rise every year? What is paid once and what is repeated?"
+   ],
+   "phrasings": [
+    "هل ترتفع الرسوم الدراسية سنويًا؟",
+    "ما الرسوم التي تُدفع مرة واحدة فقط؟",
+    "هل تبقى المصاريف ثابتة طوال سنوات الدراسة؟",
+    "المصاريف بتغلى كل سنة؟",
+    "إيه اللي هدفعه مرة واحدة وإيه كل سنة؟",
+    "المصاريف ثابتة لحد التخرج؟",
+    "الزيادة السنوية بتبقى قد إيه؟",
+    "Does tuition go up every year?",
+    "Which costs are one-time and which are recurring?",
+    "Is the tuition fixed for the whole degree?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 7,
+     "text": [
+      "نعم. الزيادة السنوية المعتادة من 3% إلى 10%. تثبّت بعض الجامعات المصاريف من يوم الدخول، مثل بعض الجامعات التركية والمجرية، فاسأل الجامعة صراحة.",
+      "Yes. The usual yearly rise is 3% to 10%. Some universities, such as some in Turkey and Hungary, fix the fee from the day of entry, so ask directly."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 7,
+     "text": [
+      "يُدفع مرة واحدة: رسوم التقديم والتسجيل الأولي، وتوثيق الأوراق وترجمتها، وامتحانات القبول واللغة، ورسوم التأشيرة ومركز التقديم، وفتح الحساب المغلق أو شهادة البنك، وتأمين السكن، والسنة التحضيرية إذا كانت مطلوبة.",
+      "Paid once: application and first registration fees, legalising and translating papers, admission and language exams, visa and visa-centre fees, opening the blocked account or the bank certificate, the housing deposit, and the preparatory year if required."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 8,
+     "text": [
+      "يتكرر كل سنة: مصاريف الجامعة، والإيجار والمرافق، والتأمين الصحي، وتجديد الإقامة، وتجديد تأجيل التجنيد، وتذاكر الطيران، والمعيشة اليومية.",
+      "Repeated every year: tuition, rent and utilities, health insurance, renewing the residence permit, renewing the military deferment, flights and daily living."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "section": [
+    "التكاليف والعمل والخصومات",
+    "Costs, work and discounts"
+   ],
+   "title": [
+    "ما المصاريف المخفية في السنة الأولى؟",
+    "What are the hidden costs in the first year?"
+   ],
+   "phrasings": [
+    "ما التكاليف غير المتوقعة للدراسة بالخارج؟",
+    "ما الرسوم الإضافية غير مصاريف الجامعة؟",
+    "ما المصاريف التي لا يخبرنا بها أحد؟",
+    "إيه المصاريف اللي بتطلع فجأة؟",
+    "فيه رسوم تانية غير الجامعة؟",
+    "إيه الحاجات اللي محدش بيقول عليها في المصاريف؟",
+    "رسوم التقديم والاعتراف بالشهادة بكام؟",
+    "What unexpected costs should we plan for?",
+    "What extra fees are there besides tuition?",
+    "How much are application and recognition fees?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 8,
+     "text": [
+      "هي ثمانية بنود تفاجئ معظم الأسر: رسوم التقديم، والاعتراف بالشهادة، والتأشيرة، وتصريح الإقامة، والتأمين الصحي، والسنة التحضيرية، وتأمين السكن، والترجمة المعتمدة.",
+      "Eight items surprise most families: application fees, recognition of the certificate, the visa, the residence permit, health insurance, the preparatory year, the housing deposit and certified translation."
+     ]
+    },
+    {
+     "country": "ألمانيا",
+     "lead": false,
+     "page": 8,
+     "text": [
+      "التقديم 75 يورو لأول برنامج و30 لكل برنامج إضافي، والتأشيرة 75 يورو، والتأمين 141 يورو شهريًا حتى سن 30، ورسوم الإقامة حسب المدينة.",
+      "Application 75 EUR for the first programme and 30 for each extra one; visa 75 EUR; insurance 141 EUR a month up to age 30; residence fees depend on the city."
+     ]
+    },
+    {
+     "country": "إيطاليا",
+     "lead": false,
+     "page": 8,
+     "text": [
+      "التأشيرة 50 يورو، والإقامة نحو 116 يورو، والتأمين 700 يورو سنويًا، وشهادة مقارنة CIMEA أو إعلان القيمة.",
+      "Visa 50 EUR, residence permit about 116 EUR, insurance 700 EUR a year, plus a CIMEA comparability certificate or declaration of value."
+     ]
+    },
+    {
+     "country": "إسبانيا",
+     "lead": false,
+     "page": 8,
+     "text": [
+      "تقييم الدرجة 70 يورو، وامتحانات PCE من 35 إلى 140 يورو، والتأشيرة نحو 85 دولارًا، ورسوم معادلة الثانوية، وترجمة محلفة للإسبانية.",
+      "Grade evaluation 70 EUR, PCE exams 35 to 140 EUR, visa about 85 USD, fees for recognising the school certificate, and sworn translation into Spanish."
+     ]
+    },
+    {
+     "country": "المجر",
+     "lead": false,
+     "page": 8,
+     "text": [
+      "التقديم من 100 إلى 400 دولار/يورو حسب الجامعة، والتأشيرة 110 يورو والإقامة مدمجة فيها، والتأمين نحو 325 يورو سنويًا، والسنة التحضيرية من 3,400 إلى 9,300 يورو، وشهران إيجار مقدم.",
+      "Application 100 to 400 USD/EUR by university; visa 110 EUR, which includes residence; insurance about 325 EUR a year; preparatory year 3,400 to 9,300 EUR; two months' rent in advance."
+     ]
+    },
+    {
+     "country": "بولندا",
+     "lead": false,
+     "page": 8,
+     "text": [
+      "التقديم من 85 زلوتي إلى 250 يورو، والتأشيرة 150 دولارًا، والإقامة 340 زلوتي و100 للبطاقة، والتأمين 56 زلوتي شهريًا، والاعتراف بالشهادة من NAWA مجاني.",
+      "Application from 85 PLN to 250 EUR, visa 150 USD, residence 340 PLN plus 100 for the card, insurance 56 PLN a month; NAWA recognition is free."
+     ]
+    },
+    {
+     "country": "تركيا",
+     "lead": false,
+     "page": 8,
+     "text": [
+      "امتحان YÖS-TR بـ 3,700 ليرة، ورسوم التأشيرة و30 دولارًا خدمة مركز، وبطاقة الإقامة 964 ليرة، وسنة اللغة في الجامعات الخاصة بسعر سنة كاملة وتصل إلى 17,000 دولار في بعض جامعات الطب.",
+      "YÖS-TR exam 3,700 TRY, visa fee plus 30 USD centre fee, residence card 964 TRY; the language year at private universities costs a full year's tuition, up to 17,000 USD at some medical universities."
+     ]
+    },
+    {
+     "country": "جورجيا",
+     "lead": false,
+     "page": 8,
+     "text": [
+      "التقديم من 80 يورو إلى 250 دولارًا، والاعتراف بالشهادة من 40 إلى 250 لاري، والتأشيرة نحو 20 دولارًا، والإقامة 300 لاري، والتأمين من 15 إلى 25 دولارًا شهريًا.",
+      "Application from 80 EUR to 250 USD, recognition 40 to 250 GEL, visa about 20 USD, residence 300 GEL, insurance 15 to 25 USD a month."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "section": [
+    "التكاليف والعمل والخصومات",
+    "Costs, work and discounts"
+   ],
+   "title": [
+    "كيف أحوّل المال من مصر بشكل رسمي، وهل يوجد حد أقصى؟",
+    "How do I transfer money from Egypt officially, and is there a limit?"
+   ],
+   "phrasings": [
+    "كيف أرسل المصاريف من بنك مصري إلى الخارج؟",
+    "هل يوجد حد لتحويل العملة الأجنبية للدراسة؟",
+    "ما المستندات التي يطلبها البنك لتحويل مصاريف الدراسة؟",
+    "أبعت لابني فلوس بره إزاي؟",
+    "البنك بيسمح أحول كام في الشهر؟",
+    "إزاي أدبر دولار للمصاريف من البنك؟",
+    "التحويل للجامعة بيترفض ليه؟",
+    "How can I send money to my son abroad from an Egyptian bank?",
+    "Is there a limit on foreign currency transfers for students?",
+    "What papers does the bank need to transfer tuition?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 8,
+     "text": [
+      "من خلال أي بنك يعمل في مصر، من حساب ولي الأمر أو حساب الطالب. لا يذكر الدليل رقمًا للحد الأقصى، لأن الحدود السنوية تتغير بتعليمات البنك المركزي، فاسأل بنكك عن آخر تعليمات.",
+      "Through any bank operating in Egypt, from the parent's or the student's account. The guide gives no maximum figure because yearly limits change with Central Bank instructions; ask your bank for the latest."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 8,
+     "text": [
+      "حسب التعليمات المعلنة، مصاريف الدراسة والمعيشة والعلاج مستثناة من حدود تدبير النقد الأجنبي بشرط تقديم المستندات: خطاب القبول أو شهادة القيد، وفاتورة الجامعة أو عقد السكن، وبيان بالاحتياج الشهري.",
+      "According to the published instructions, study, living and treatment costs are exempt from the foreign-currency limits if you submit the admission letter or enrolment certificate, the university invoice or housing contract, and a statement of monthly needs."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 8,
+     "text": [
+      "افتح حسابًا باسمك قبل السفر بشهور، واربط كل تحويل بورقة تثبته.",
+      "Open an account in your name months before travel, and link every transfer to a document."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 8,
+     "text": [
+      "قد يُرفض التحويل إذا كانت على البنك المستفيد قيود دولية أو كانت الأوراق ناقصة.",
+      "A transfer may be refused if the receiving bank is under international restrictions or papers are missing."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 9,
+     "text": [
+      "اسأل بنكك قبل السفر: هل يمكن التحويل شهريًا إلى حساب ابني الشخصي بشهادة القيد، أم يلزم التحويل للجامعة مباشرة؟",
+      "Before travel ask your bank whether you can transfer monthly to your child's own account with an enrolment certificate, or only to the university."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "section": [
+    "التكاليف والعمل والخصومات",
+    "Costs, work and discounts"
+   ],
+   "title": [
+    "ما الحساب المغلق وإثبات القدرة المالية، ومتى تعود الأموال؟",
+    "What are the blocked account and proof of funds, and when is the money returned?"
+   ],
+   "phrasings": [
+    "ما المقصود بالحساب المغلق؟",
+    "هل يسترد الطالب أموال الحساب المغلق؟",
+    "ما معنى إثبات القدرة المالية للسفارة؟",
+    "يعني إيه حساب مغلق؟",
+    "فلوس البلوكد أكونت بترجع لنا؟",
+    "السبيركونتو ده إيه؟",
+    "هي الفلوس اللي في الحساب للسفارة بتروح؟",
+    "What is a blocked account?",
+    "Do we get the blocked account money back?",
+    "What does proof of funds mean and do we lose the money?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 9,
+     "text": [
+      "هو إثبات للسفارة أن الطالب يستطيع العيش سنة دون عمل غير قانوني. المال لا يضيع: يعود الحساب المغلق الألماني للطالب شهريًا، وفي باقي الدول يبقى المال تحت يدك.",
+      "It shows the embassy that the student can live for a year without illegal work. The money is not lost: Germany's blocked account is paid back to the student monthly, and in the other countries it stays in your hands."
+     ]
+    },
+    {
+     "country": "ألمانيا",
+     "lead": false,
+     "page": 9,
+     "text": [
+      "حساب مغلق (Sperrkonto) بمبلغ 11,904 يورو للسنة، يُفتح من مصر قبل التقديم على التأشيرة، ويسحب الطالب منه 992 يورو شهريًا. البديل: تعهد كفالة من شخص مقيم في ألمانيا.",
+      "A blocked account (Sperrkonto) of 11,904 EUR for the year, opened from Egypt before the visa application; the student withdraws 992 EUR a month. Alternative: a sponsorship undertaking from someone resident in Germany."
+     ]
+    },
+    {
+     "country": "إيطاليا",
+     "lead": false,
+     "page": 9,
+     "text": [
+      "إثبات 10,179.85 يورو للسنة في حساب الطالب أو أحد أقاربه حتى الدرجة الرابعة، مع كشف حساب أصلي لآخر 6 شهور.",
+      "Proof of 10,179.85 EUR for the year in the account of the student or a relative up to the fourth degree, with an original statement for the last 6 months."
+     ]
+    },
+    {
+     "country": "إسبانيا",
+     "lead": false,
+     "page": 9,
+     "text": [
+      "600 يورو شهريًا بحد أقصى 12 شهرًا، أي 7,200 يورو. يقل المبلغ إذا كان السكن مدفوعًا مقدمًا لكل المدة.",
+      "600 EUR a month for up to 12 months, or 7,200 EUR. It is lower if housing is prepaid for the whole period."
+     ]
+    },
+    {
+     "country": "بولندا",
+     "lead": false,
+     "page": 9,
+     "text": [
+      "75 زلوتي لكل يوم إقامة و2,500 زلوتي لتذكرة العودة إذا لم تُحجز. لا تقبل السفارة في القاهرة كشوف بنوك مصرية، وتقبل شهادة بحد ائتماني لبطاقة أو شهادة من حساب في بولندا أو دولة شنجن.",
+      "75 PLN per day of stay, plus 2,500 PLN for the return ticket if not booked. The embassy in Cairo does not accept Egyptian bank statements; it accepts a certificate of a card's credit limit or of an account in Poland or a Schengen country."
+     ]
+    },
+    {
+     "country": "المجر",
+     "lead": false,
+     "page": 9,
+     "text": [
+      "لا يوجد مبلغ رسمي معلن. تُقبل شهادة بنكية باسم الطالب أو كفالة موثقة من ولي الأمر، وتنصح بعض الجامعات بإثبات نحو 8,000 يورو للسنة.",
+      "No official amount is published. A bank certificate in the student's name or a notarised parental sponsorship is accepted; some universities advise showing about 8,000 EUR for the year."
+     ]
+    },
+    {
+     "country": "تركيا",
+     "lead": false,
+     "page": 9,
+     "text": [
+      "كشف حساب لآخر 3 إلى 6 شهور أو خطاب كفالة من ولي الأمر، دون مبلغ محدد رسميًا.",
+      "A bank statement for the last 3 to 6 months or a parent's sponsorship letter, with no official amount."
+     ]
+    },
+    {
+     "country": "جورجيا",
+     "lead": false,
+     "page": 9,
+     "text": [
+      "كشف حساب لآخر 3 إلى 6 شهور أو خطاب كفالة من ولي الأمر، دون مبلغ محدد رسميًا.",
+      "A bank statement for the last 3 to 6 months or a parent's sponsorship letter, with no official amount."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "section": [
+    "التكاليف والعمل والخصومات",
+    "Costs, work and discounts"
+   ],
+   "title": [
+    "هل يمكن لابني العمل أثناء الدراسة، وكم ساعة، وماذا يغطي ذلك؟",
+    "Can my child work while studying, how many hours, and what does it cover?"
+   ],
+   "phrasings": [
+    "كم ساعة يُسمح للطالب بالعمل أسبوعيًا؟",
+    "هل يسمح القانون للطالب الأجنبي بالعمل؟",
+    "هل يكفي العمل الجزئي لتغطية المعيشة؟",
+    "ينفع يشتغل جنب الدراسة؟",
+    "الطالب يشتغل كام ساعة في الأسبوع؟",
+    "الشغل يغطي مصاريفه؟",
+    "محتاج تصريح عشان يشتغل وهو طالب؟",
+    "Can students work part time?",
+    "How many hours a week can an international student work?",
+    "Will a part-time job cover living costs?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 9,
+     "text": [
+      "العمل يساعد في المصروف الشخصي، لكن لا تبنِ عليه ميزانية السنة. ومن يعمل أكثر من المسموح يعرّض إقامته للإلغاء.",
+      "Work helps with pocket money, but do not build the year's budget on it. Working more than allowed puts the residence permit at risk."
+     ]
+    },
+    {
+     "country": "ألمانيا",
+     "lead": false,
+     "page": 9,
+     "text": [
+      "140 يومًا كاملًا أو 280 نصف يوم في السنة دون تصريح. الحد الأدنى للأجر 13.90 يورو للساعة في 2026 و14.60 في 2027. قد يغطي المعيشة إذا كان منتظمًا، لا الجامعة والسكن معًا.",
+      "140 full days or 280 half days a year without a permit. Minimum wage is 13.90 EUR an hour in 2026 and 14.60 in 2027. Regular work may cover living costs, not university and housing together."
+     ]
+    },
+    {
+     "country": "إسبانيا",
+     "lead": false,
+     "page": 9,
+     "text": [
+      "30 ساعة أسبوعيًا تلقائيًا، بشرط عدم التعارض مع الدراسة وفي الإقليم نفسه. يغطي جزءًا كبيرًا من المعيشة.",
+      "30 hours a week automatically, if it does not clash with study and is in the same region. Covers a large part of living costs."
+     ]
+    },
+    {
+     "country": "إيطاليا",
+     "lead": false,
+     "page": 9,
+     "text": [
+      "20 ساعة أسبوعيًا بحد أقصى 1,040 ساعة في السنة. يغطي جزءًا من المعيشة.",
+      "20 hours a week, up to 1,040 hours a year. Covers part of living costs."
+     ]
+    },
+    {
+     "country": "المجر",
+     "lead": false,
+     "page": 9,
+     "text": [
+      "30 ساعة أسبوعيًا أثناء الدراسة، ودوام كامل حتى 90 يومًا في الإجازة. يغطي جزءًا كبيرًا من المعيشة.",
+      "30 hours a week during study, and full time for up to 90 days in the holidays. Covers a large part of living costs."
+     ]
+    },
+    {
+     "country": "بولندا",
+     "lead": false,
+     "page": 9,
+     "text": [
+      "الطالب المنتظم بتأشيرة أو إقامة طالب لا يحتاج تصريح عمل، ولا يوجد حد رسمي للساعات. يغطي المعيشة تقريبًا.",
+      "A regular student on a student visa or permit needs no work permit, and there is no official limit on hours. Covers roughly all living costs."
+     ]
+    },
+    {
+     "country": "تركيا",
+     "lead": false,
+     "page": 9,
+     "text": [
+      "إقامة الطالب وحدها لا تسمح بالعمل. يمكن لطالب البكالوريوس طلب تصريح عمل بعد السنة الأولى، ولطالب الماجستير من أول يوم. المساهمة محدودة.",
+      "A student permit alone does not allow work. Bachelor's students can apply for a work permit after the first year, master's students from day one. The contribution is limited."
+     ]
+    },
+    {
+     "country": "جورجيا",
+     "lead": false,
+     "page": 9,
+     "text": [
+      "لا توجد قاعدة رسمية واضحة تسمح بالعمل بإقامة الدراسة، والعمل دون حق عليه غرامة، فلا تعتمد عليه.",
+      "No clear official rule allows work on a study permit, and working without the right is fined, so do not count on it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "section": [
+    "التكاليف والعمل والخصومات",
+    "Costs, work and discounts"
+   ],
+   "title": [
+    "ما الخيارات إذا تغيرت الظروف المادية في منتصف الدراسة؟",
+    "What are the options if our finances change midway?"
+   ],
+   "phrasings": [
+    "ماذا أفعل إذا لم أعد قادرًا على دفع المصاريف؟",
+    "هل يمكن تقسيط المصاريف الدراسية؟",
+    "هل يمكن الانتقال إلى جامعة أرخص؟",
+    "لو الفلوس قصرت معانا في النص نعمل إيه؟",
+    "ينفع أقسط المصاريف؟",
+    "لو مقدرتش أكمل دفع إيه الحل؟",
+    "ممكن ينقل لجامعة أرخص؟",
+    "What if we can no longer afford the fees?",
+    "Can tuition be paid in instalments?",
+    "What are our options if money runs out midway?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 9,
+     "text": [
+      "توجد خمسة خيارات: التقسيط، والتحويل إلى جامعة أرخص، والعمل الجزئي، وتخفيضات التفوق، والعودة إلى مصر بساعات معتمدة.",
+      "There are five options: instalments, moving to a cheaper university, part-time work, merit discounts, or returning to Egypt with credit hours."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 9,
+     "text": [
+      "التقسيط: تقبل معظم الجامعات الدفع على فصلين أو ثلاث دفعات، وبعضها يعطي خصمًا للدفع المقدم.",
+      "Instalments: most universities accept payment over two terms or three instalments, and some give a discount for paying in advance."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 9,
+     "text": [
+      "التحويل إلى جامعة أرخص في الدولة نفسها: ممكن في معظم الدول بعد اجتياز سنة على الأقل، مع تحديث تصريح الإقامة.",
+      "Moving to a cheaper university in the same country: possible in most countries after passing at least one year, with an updated residence permit."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 10,
+     "text": [
+      "تخفيضات التفوق: خصم في جامعات كثيرة من السنة الثانية لأصحاب المعدل المرتفع، حسب لوائح كل جامعة.",
+      "Merit discounts: many universities reduce fees from the second year for high averages, under their own rules."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 10,
+     "text": [
+      "العودة إلى مصر: قد تُحتسب الساعات المعتمدة في جامعة خاصة أو أهلية حسب قواعدها.",
+      "Returning to Egypt: credit hours may be transferred to a private or national university under its rules."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 10,
+     "text": [
+      "خطط لـ 4 سنوات لا لسنة. إذا كانت الميزانية تكفي سنة واحدة فقط، فالأفضل تأجيل السفر أو اختيار دولة أرخص.",
+      "Plan for 4 years, not one. If the budget covers only one year, postpone or choose a cheaper country."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "section": [
+    "التكاليف والعمل والخصومات",
+    "Costs, work and discounts"
+   ],
+   "title": [
+    "هل توجد خصومات أو تخفيضات من الجامعات نفسها؟",
+    "Do universities themselves offer discounts?"
+   ],
+   "phrasings": [
+    "هل تقدم الجامعات تخفيضات للمتفوقين؟",
+    "هل يوجد خصم للأشقاء؟",
+    "ما التخفيضات المتاحة للطلاب المصريين؟",
+    "فيه خصم للمصريين؟",
+    "لو أخين في نفس الجامعة فيه خصم؟",
+    "الجامعات بتعمل تخفيضات؟",
+    "لو دفعت مقدم فيه خصم؟",
+    "Are there tuition discounts for Egyptians?",
+    "Is there a sibling discount?",
+    "Do universities reduce fees for good grades?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 10,
+     "text": [
+      "نعم، ومعظمها معلن على مواقع الجامعات. اسأل دائمًا: هل الخصم على مصاريف الجامعة أم على رسوم خدمة الشركة؟",
+      "Yes, and most are published on university websites. Always ask whether the discount is on tuition or on the agency's service fee."
+     ]
+    },
+    {
+     "country": "تركيا",
+     "lead": false,
+     "page": 10,
+     "text": [
+      "جامعات خاصة: خصم 15% لجنسيات معينة منها المصرية، ومن 5% إلى 15% على درجات SAT، و10% للأشقاء، و10% للدفع المقدم. الجامعات الحكومية: 25% للأشقاء بشرط إقامة الأسرة.",
+      "Private universities: 15% for certain nationalities including Egyptians, 5% to 15% for SAT scores, 10% for siblings and 10% for paying in advance. Public universities: 25% for siblings if the family is resident."
+     ]
+    },
+    {
+     "country": "إيطاليا",
+     "lead": false,
+     "page": 10,
+     "text": [
+      "تحدد بعض الجامعات الحكومية مبلغًا ثابتًا حسب دولة الإقامة، ويبدأ للمصريين من 300 يورو سنويًا في بعضها.",
+      "Some public universities charge a fixed amount by country of residence, starting for Egyptians at 300 EUR a year at some of them."
+     ]
+    },
+    {
+     "country": "بولندا",
+     "lead": false,
+     "page": 10,
+     "text": [
+      "التخفيضات للتفوق الدراسي من السنة الثانية.",
+      "Discounts are for academic merit from the second year."
+     ]
+    },
+    {
+     "country": "المجر",
+     "lead": false,
+     "page": 10,
+     "text": [
+      "التخفيضات للتفوق الدراسي من السنة الثانية.",
+      "Discounts are for academic merit from the second year."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "section": [
+    "القبول والأوراق واللغة",
+    "Admission, documents and language"
+   ],
+   "title": [
+    "ما الأوراق المطلوبة، وكيف تُوثَّق من مصر؟",
+    "What documents are needed, and how are they legalised in Egypt?"
+   ],
+   "phrasings": [
+    "ما المستندات المطلوبة للتقديم؟",
+    "كيف أصدّق شهادة الثانوية من الخارجية؟",
+    "هل يكفي ختم الأبوستيل للأوراق المصرية؟",
+    "الورق المطلوب إيه؟",
+    "أوثق الشهادة إزاي؟",
+    "أختم الورق من الخارجية ولا السفارة الأول؟",
+    "مصر فيها أبوستيل؟",
+    "What documents do I need to apply?",
+    "How do I legalise my certificates in Egypt?",
+    "Does Egypt issue apostilles?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 11,
+     "text": [
+      "مصر ليست عضوًا في اتفاقية الأبوستيل، لذلك تمر الورقة بخمس خطوات: جهة الإصدار، ثم وزارة التربية والتعليم أو التعليم العالي، ثم مكتب التصديقات بالخارجية المصرية، ثم سفارة الدولة في القاهرة، ثم ترجمة معتمدة أو محلفة.",
+      "Egypt is not in the Apostille convention, so a document goes through five steps: the issuing body, the Ministry of Education or Higher Education, the Foreign Ministry's attestation office, the country's embassy in Cairo, then a certified or sworn translation."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 11,
+     "text": [
+      "الأوراق الأساسية: شهادة الثانوية وبيان الدرجات (أو البكالوريوس وبيان المقررات للماجستير) موثقين، وجواز سارٍ، وشهادة لغة بمستوى B2 غالبًا، وشهادة ميلاد مترجمة، وصور شخصية.",
+      "Core papers: legalised school certificate and transcript (or bachelor's and course list for a master's), valid passport, language certificate usually at B2, translated birth certificate, and photos."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 11,
+     "text": [
+      "الجواز يكون ساريًا 3 شهور على الأقل بعد انتهاء الإقامة المطلوبة (سنة كاملة لإسبانيا، و6 شهور لتركيا) وفيه صفحتان فارغتان.",
+      "The passport must be valid at least 3 months beyond the stay (a full year for Spain, 6 months for Turkey) with two blank pages."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 11,
+     "text": [
+      "حسب الدولة: خطاب دوافع وسيرة ذاتية (ألمانيا والمجر وبعض جامعات بولندا)، وصحيفة حالة جنائية وشهادة طبية (إسبانيا وتركيا). وللقاصر موافقة الوالدين موثقة ومترجمة.",
+      "By country: motivation letter and CV (Germany, Hungary, some Polish universities), criminal record and medical certificate (Spain and Turkey). Minors need notarised, translated parental consent."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 11,
+     "text": [
+      "الأفضل توثيق نسختين أصليتين كاملتين من البداية، لأن تكرار التوثيق بعد السفر أصعب.",
+      "It is best to legalise two full originals from the start, because repeating it after travel is harder."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "section": [
+    "القبول والأوراق واللغة",
+    "Admission, documents and language"
+   ],
+   "title": [
+    "ما اللغة والمستوى المطلوبان للدراسة، ومتى نبدأ؟",
+    "What language and level are required, and when should we start?"
+   ],
+   "phrasings": [
+    "ما درجة الآيلتس المطلوبة؟",
+    "هل يجب تعلم لغة البلد؟",
+    "كم تستغرق دراسة اللغة للوصول إلى المستوى المطلوب؟",
+    "محتاج آيلتس كام؟",
+    "لازم أتعلم ألماني ولا الإنجليزي يكفي؟",
+    "كورس اللغة ياخد قد إيه؟",
+    "ينفع أدرس بالإنجليزي؟",
+    "What IELTS score do I need?",
+    "Do I have to learn the local language?",
+    "How long does it take to reach the required language level?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 11,
+     "text": [
+      "معظم الجامعات تطلب مستوى B2: ‏IELTS من 5.5 إلى 6.5، أو TOEFL iBT من 72 إلى 90. الماجستير وبعض الجامعات المتميزة تطلب C1.",
+      "Most universities ask for B2: IELTS 5.5 to 6.5, or TOEFL iBT 72 to 90. Master's programmes and some top universities ask for C1."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 12,
+     "text": [
+      "ابدأ فورًا إذا كان المستوى أقل من B2. يحتاج خريج المدارس الحكومية أو التجريبية في المتوسط من 6 إلى 12 شهرًا للوصول إلى IELTS 6، وخريج مدارس اللغات أو الدولية نحو شهرين تحضير.",
+      "Start at once if the level is below B2. Graduates of state or experimental schools need 6 to 12 months on average to reach IELTS 6; those from language or international schools about two months of preparation."
+     ]
+    },
+    {
+     "country": "ألمانيا",
+     "lead": false,
+     "page": 11,
+     "text": [
+      "البكالوريوس أغلبه بالألمانية: B2 للتقديم وDSH-2/C1 للتسجيل في برامج كثيرة. الماجستير فيه برامج إنجليزية كثيرة، وعادة IELTS 6.5 أو TOEFL من 85 إلى 87.",
+      "Bachelor's are mostly in German: B2 to apply and DSH-2/C1 to enrol in many programmes. Many master's are in English, typically IELTS 6.5 or TOEFL 85 to 87."
+     ]
+    },
+    {
+     "country": "إيطاليا",
+     "lead": false,
+     "page": 11,
+     "text": [
+      "البكالوريوس أغلبه بالإيطالية بمستوى B2، والبرامج الإنجليزية أوسع في الخاص. الماجستير فيه برامج إنجليزية واسعة، وتطلب السفارة شهادة B2 في المهارات الأربع.",
+      "Bachelor's are mostly in Italian at B2, with more English programmes at private universities. Master's in English are widely available, and the embassy asks for B2 in all four skills."
+     ]
+    },
+    {
+     "country": "إسبانيا",
+     "lead": false,
+     "page": 11,
+     "text": [
+      "البكالوريوس أغلبه بالإسبانية بمستوى B2 بشهادة DELE أو SIELE، وتوجد جامعات بالإنجليزية أو ثنائية اللغة. الماجستير B2 إنجليزي أو إسباني.",
+      "Bachelor's are mostly in Spanish at B2 with a DELE or SIELE certificate; some universities teach in English or bilingually. Master's need B2 English or Spanish."
+     ]
+    },
+    {
+     "country": "المجر",
+     "lead": false,
+     "page": 11,
+     "text": [
+      "الإنجليزية هي الأساس، مع أكثر من 700 برنامج بلغات أجنبية. البكالوريوس IELTS من 5.5 إلى 6.0، والماجستير من 6.0 إلى 7.0. وتقبل جامعات كثيرة امتحانها أو مقابلة بدل الشهادة.",
+      "English is the main language, with over 700 foreign-language programmes. Bachelor's IELTS 5.5 to 6.0, master's 6.0 to 7.0. Many universities accept their own exam or an interview instead."
+     ]
+    },
+    {
+     "country": "بولندا",
+     "lead": false,
+     "page": 12,
+     "text": [
+      "الإنجليزية متاحة على نطاق واسع. البكالوريوس IELTS من 5.5 إلى 6.5، والماجستير من 6.0 إلى 6.5. وتقبل جامعات امتحانًا داخليًا.",
+      "English is widely available. Bachelor's IELTS 5.5 to 6.5, master's 6.0 to 6.5. Some universities accept an internal exam."
+     ]
+    },
+    {
+     "country": "تركيا",
+     "lead": false,
+     "page": 12,
+     "text": [
+      "الدراسة بالتركية أو الإنجليزية، ولكل جامعة امتحان إنجليزي داخلي. من لا ينجح يدخل سنة تحضيرية (Hazırlık) بمصاريف.",
+      "Study is in Turkish or English, and each university has its own English exam. Those who fail enter a paid preparatory year (Hazırlık)."
+     ]
+    },
+    {
+     "country": "جورجيا",
+     "lead": false,
+     "page": 12,
+     "text": [
+      "الإنجليزية هي الأساس للطلاب الدوليين بمستوى من B1 إلى B2، وللماجستير B2. تقبل جامعات كثيرة مقابلة أو امتحانًا داخليًا، ويوجد قانون جديد من 2026 يطلب شهادة لغة معترفًا بها وتطبيقه لم يتحدد بعد.",
+      "English is the main language for international students, at B1 to B2, and B2 for a master's. Many universities accept an interview or internal exam; a new law from 2026 requires a recognised certificate, but how it applies is not yet settled."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "section": [
+    "القبول والأوراق واللغة",
+    "Admission, documents and language"
+   ],
+   "title": [
+    "هل توجد امتحانات قبول؟",
+    "Are there entrance exams?"
+   ],
+   "phrasings": [
+    "ما اختبارات القبول المطلوبة لدخول الجامعة؟",
+    "ما هو امتحان اليوس؟",
+    "هل يوجد امتحان قبول للطب؟",
+    "فيه امتحان عشان أدخل الجامعة؟",
+    "امتحان YÖS ده إيه؟",
+    "امتحان الطب بيبقى في إيه؟",
+    "امتحانات PCE عاملة إزاي؟",
+    "Do I have to sit an admission test?",
+    "What is the YÖS exam?",
+    "What is on the medical entrance exam?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 12,
+     "text": [
+      "يعتمد ذلك على الدولة والتخصص.",
+      "It depends on the country and subject."
+     ]
+    },
+    {
+     "country": "تركيا",
+     "lead": false,
+     "page": 12,
+     "text": [
+      "امتحان YÖS-TR الرسمي: 80 سؤالًا (40 قدرات و40 رياضيات) في 100 دقيقة، ويُعقد في القاهرة مرتين في السنة، ورسومه 3,700 ليرة، ونتيجته صالحة سنتين. تقبل بعض الجامعات SAT أو مجموع الثانوية بدلًا منه.",
+      "The official YÖS-TR exam: 80 questions (40 aptitude, 40 maths) in 100 minutes, held in Cairo twice a year, costing 3,700 TRY and valid for two years. Some universities accept the SAT or secondary grades instead."
+     ]
+    },
+    {
+     "country": "إسبانيا",
+     "lead": false,
+     "page": 12,
+     "text": [
+      "امتحانات PCE ترفع درجة القبول من 5 أو 6 إلى 10، أو 14 بالمواد المرجحة. تُعقد في مايو وسبتمبر، ويمتحن الطالب في 6 مواد كحد أقصى وتُحتسب أعلى 4 (6 في فالنسيا).",
+      "PCE exams raise the admission grade from 5 or 6 to 10, or 14 with weighted subjects. They are held in May and September; students sit up to 6 subjects and the best 4 count (6 in Valencia)."
+     ]
+    },
+    {
+     "country": "إيطاليا",
+     "lead": false,
+     "page": 12,
+     "text": [
+      "الهندسة في البوليتكنيكو بامتحان TOL، والعمارة بامتحان قومي، والطب بنظام جديد لم تتحدد قواعده للطلاب الدوليين بعد.",
+      "Engineering at the Politecnico uses the TOL exam, architecture a national exam, and medicine a new system whose rules for international students are not yet settled."
+     ]
+    },
+    {
+     "country": "ألمانيا",
+     "lead": false,
+     "page": 12,
+     "text": [
+      "امتحان نهاية السنة التحضيرية (Feststellungsprüfung) هو الذي يحدد القبول، وتطلب بعض الجامعات اختبار TestAS.",
+      "The exam at the end of the preparatory year (Feststellungsprüfung) decides admission, and some universities ask for TestAS."
+     ]
+    },
+    {
+     "country": "المجر",
+     "lead": false,
+     "page": 12,
+     "text": [
+      "الطب: امتحان بالإنجليزية في الأحياء والكيمياء (وأحيانًا الفيزياء) مع مقابلة، أونلاين من مارس إلى يوليو. البيزنس والهندسة: غالبًا مقابلة أونلاين أو امتحان داخلي بسيط.",
+      "Medicine: an exam in English in biology and chemistry (sometimes physics) plus an interview, online from March to July. Business and engineering: usually an online interview or a simple internal exam."
+     ]
+    },
+    {
+     "country": "بولندا",
+     "lead": false,
+     "page": 12,
+     "text": [
+      "الطب: امتحان بالإنجليزية في الأحياء والكيمياء (وأحيانًا الفيزياء) مع مقابلة، أونلاين من مارس إلى يوليو. البيزنس والهندسة: غالبًا مقابلة أونلاين أو امتحان داخلي بسيط.",
+      "Medicine: an exam in English in biology and chemistry (sometimes physics) plus an interview, online from March to July. Business and engineering: usually an online interview or a simple internal exam."
+     ]
+    },
+    {
+     "country": "جورجيا",
+     "lead": false,
+     "page": 12,
+     "text": [
+      "الطب: امتحان بالإنجليزية في الأحياء والكيمياء (وأحيانًا الفيزياء) مع مقابلة، أونلاين من مارس إلى يوليو. البيزنس والهندسة: غالبًا مقابلة أونلاين أو امتحان داخلي بسيط.",
+      "Medicine: an exam in English in biology and chemistry (sometimes physics) plus an interview, online from March to July. Business and engineering: usually an online interview or a simple internal exam."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "section": [
+    "القبول والأوراق واللغة",
+    "Admission, documents and language"
+   ],
+   "title": [
+    "ما السنة التحضيرية، ومتى تكون إجبارية؟",
+    "What is the preparatory year, and when is it compulsory?"
+   ],
+   "phrasings": [
+    "هل السنة التأسيسية ضرورية؟",
+    "ما هو الشتودين كوليج؟",
+    "كم مدة السنة التحضيرية وتكلفتها؟",
+    "لازم سنة تحضيرية؟",
+    "إيه هو الستودينكوليج؟",
+    "السنة التحضيرية بكام؟",
+    "ينفع أدخل الجامعة على طول من غير تحضيري؟",
+    "Do I need a foundation year?",
+    "What is a Studienkolleg?",
+    "Can I skip the preparatory year?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 12,
+     "text": [
+      "سنة قبل البكالوريوس تسد الفرق بين الثانوية المصرية ونظام الدولة أو ترفع مستوى اللغة. إجبارية في حالتين: ألمانيا، وتركيا لمن لا ينجح في امتحان اللغة. وهي اختيارية في باقي الدول.",
+      "A year before the bachelor's that bridges the gap between the Egyptian certificate and the country's system, or raises language level. It is compulsory in two cases: Germany, and Turkey for those who fail the language exam. Elsewhere it is optional."
+     ]
+    },
+    {
+     "country": "ألمانيا",
+     "lead": false,
+     "page": 12,
+     "text": [
+      "إجبارية لكل حامل ثانوية عامة مصرية، إلا من درس سنة ناجحة في جامعة مصرية. مدتها فصلان، دون مصاريف دراسة في المعاهد الحكومية، وتنتهي بامتحان. علمي علوم يفتح كل المسارات، وعلمي رياضة المسار التقني، وأدبي المسار الإنساني.",
+      "Compulsory for every holder of the Egyptian Thanaweya Amma except those who completed a successful year at an Egyptian university. It lasts two terms, has no tuition at state colleges, and ends with an exam. The science stream opens all tracks, the maths stream the technical track, and the literary stream the humanities track."
+     ]
+    },
+    {
+     "country": "تركيا",
+     "lead": false,
+     "page": 12,
+     "text": [
+      "سنة اللغة إجبارية لمن لا ينجح في امتحان الإنجليزية أو التركية الداخلي، وتُحتسب بمصاريف سنة كاملة في الجامعات الخاصة.",
+      "The language year is compulsory for those who fail the internal English or Turkish exam, and costs a full year's tuition at private universities."
+     ]
+    },
+    {
+     "country": "المجر",
+     "lead": false,
+     "page": 12,
+     "text": [
+      "اختيارية، من 3,400 إلى 9,300 يورو حسب الجامعة والمدة.",
+      "Optional, 3,400 to 9,300 EUR depending on university and length."
+     ]
+    },
+    {
+     "country": "جورجيا",
+     "lead": false,
+     "page": 12,
+     "text": [
+      "توجد كورسات لغة لمن لا يجتاز اختبار تحديد المستوى، بنحو 500 دولار.",
+      "Language courses are available for those who do not pass the placement test, at about 500 USD."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "section": [
+    "القبول والأوراق واللغة",
+    "Admission, documents and language"
+   ],
+   "title": [
+    "متى أقدّم، ومتى يأتي الرد، وكم تستغرق التأشيرة؟",
+    "When do I apply, when does the reply come, and how long does the visa take?"
+   ],
+   "phrasings": [
+    "ما مواعيد التقديم للجامعات؟",
+    "متى آخر موعد للتقديم؟",
+    "كم يستغرق رد الجامعة؟",
+    "التقديم بيفتح إمتى؟",
+    "آخر ميعاد للتقديم إمتى؟",
+    "الجامعة بترد بعد قد إيه؟",
+    "أقدم إمتى عشان ألحق سبتمبر؟",
+    "What are the application deadlines?",
+    "When do applications open?",
+    "How long do universities take to answer?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 13,
+     "text": [
+      "المواعيد التالية هي نمط 2026، وتعلن كل جامعة مواعيد العام التالي في وقتها.",
+      "These dates follow the 2026 pattern; each university announces the next year's dates in due course."
+     ]
+    },
+    {
+     "country": "ألمانيا",
+     "lead": false,
+     "page": 12,
+     "text": [
+      "التقديم حتى 15 يوليو للشتاء و15 يناير للصيف، والماجستير في بعض الجامعات 31 مايو. تقييم الأوراق من 4 إلى 6 أسابيع ثم قرار الجامعة. التأشيرة من 4 إلى 5 أسابيع من موعد السفارة.",
+      "Apply by 15 July for winter and 15 January for summer; some master's by 31 May. Document evaluation takes 4 to 6 weeks, then the university decides. Visa: 4 to 5 weeks from the embassy appointment."
+     ]
+    },
+    {
+     "country": "إيطاليا",
+     "lead": false,
+     "page": 13,
+     "text": [
+      "التسجيل المبدئي على Universitaly من أكتوبر إلى يونيو حسب الجامعة. آخر موعد لطلب تأشيرة العام 2027/2028 هو 31 أكتوبر 2027. موعد الرد حسب الجامعة، والتأشيرة حتى 90 يومًا رسميًا.",
+      "Pre-enrol on Universitaly from October to June depending on the university. The last date for a 2027/2028 visa application is 31 October 2027. Replies vary by university; the visa takes up to 90 days officially."
+     ]
+    },
+    {
+     "country": "إسبانيا",
+     "lead": false,
+     "page": 13,
+     "text": [
+      "التسجيل في UNEDasiss من 4 فبراير، والتقديم للجامعات الحكومية من أوائل يونيو إلى أوائل يوليو. الرد في منتصف يوليو، والتأشيرة شهر كحد أقصى بعد موافقة مدريد.",
+      "Register with UNEDasiss from 4 February and apply to public universities from early June to early July. Replies come in mid-July; the visa takes up to a month after Madrid's approval."
+     ]
+    },
+    {
+     "country": "المجر",
+     "lead": false,
+     "page": 13,
+     "text": [
+      "لدخول سبتمبر: من 2 مايو إلى 30 يونيو حسب الجامعة، ولدخول فبراير: من أكتوبر إلى نوفمبر. الرد من 2 إلى 3 أسابيع بعد الامتحان أو المقابلة، والتأشيرة من 4 إلى 8 أسابيع (حتى 60 يومًا رسميًا).",
+      "For September: 2 May to 30 June depending on the university; for February: October to November. Replies take 2 to 3 weeks after the exam or interview; the visa 4 to 8 weeks (up to 60 days officially)."
+     ]
+    },
+    {
+     "country": "بولندا",
+     "lead": false,
+     "page": 13,
+     "text": [
+      "الحكومي من يونيو إلى يوليو ونتائجه أواخر يوليو. الخاص من مارس إلى يوليو، ودخول فبراير حتى نهاية يناير. الرد من أسبوعين إلى شهر، والتأشيرة 15 يومًا وحتى 30.",
+      "Public: June to July, results in late July. Private: March to July, and until the end of January for February entry. Replies take two weeks to a month; the visa 15 days, up to 30."
+     ]
+    },
+    {
+     "country": "تركيا",
+     "lead": false,
+     "page": 13,
+     "text": [
+      "الحكومي في يوليو ونتائجه في أغسطس، والخاص على مدار السنة حتى أغسطس. التقديم لامتحان YÖS الربيعي في يناير وفبراير. الرد خلال أسابيع، والتأشيرة نحو شهر.",
+      "Public: July, with results in August. Private: all year until August. Apply for the spring YÖS exam in January and February. Replies take weeks; the visa about a month."
+     ]
+    },
+    {
+     "country": "جورجيا",
+     "lead": false,
+     "page": 13,
+     "text": [
+      "الخريف حتى 30 يوليو والربيع حتى 15 ديسمبر في بعض الجامعات، وأغلبها على مدار السنة. الرد من 5 إلى 10 أيام عمل، ثم من 3 إلى 4 أسابيع لقرار الوزارة. التأشيرة حتى 30 يومًا.",
+      "Autumn until 30 July and spring until 15 December at some universities; most accept all year. Replies take 5 to 10 working days, then 3 to 4 weeks for the ministry's decision. Visa: up to 30 days."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "section": [
+    "القبول والأوراق واللغة",
+    "Admission, documents and language"
+   ],
+   "title": [
+    "ما الفرق بين القبول المبدئي والنهائي، وهل يمكن سحب القبول؟",
+    "What is the difference between conditional and final admission, and can it be withdrawn?"
+   ],
+   "phrasings": [
+    "ما معنى القبول المشروط؟",
+    "هل يمكن أن تلغي الجامعة القبول؟",
+    "ما الفرق بين القبول الأولي وخطاب القبول النهائي؟",
+    "يعني إيه قبول مبدئي؟",
+    "الجامعة ممكن ترجع في القبول؟",
+    "القبول المبدئي ينفع للسفارة؟",
+    "إزاي يبقى القبول نهائي؟",
+    "What is a conditional offer?",
+    "Can a university cancel my admission?",
+    "Difference between pre-acceptance and final acceptance"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 13,
+     "text": [
+      "المبدئي موافقة بشرط استكمال شيء: شهادة اللغة، أو شهادة الثانوية النهائية، أو دفع رسوم التسجيل، أو اجتياز امتحان القبول. والنهائي هو الخطاب المستخدم للتأشيرة بعد تحقق الشروط ودفع الرسوم. نعم، يمكن سحب القبول.",
+      "Conditional admission is approval that depends on something: a language certificate, the final school certificate, paying the registration fee or passing an entrance exam. Final admission is the letter used for the visa once the conditions are met and fees paid. Yes, admission can be withdrawn."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 13,
+     "text": [
+      "يُسحب إذا لم يتحقق الشرط في موعده، أو لم تُدفع الرسوم في المدة المحددة، أو اختلفت الأوراق عن الأصل، أو لم يسجل الطالب في إيطاليا على المنصة الرسمية قبل 31 يناير.",
+      "It is withdrawn if the condition is not met in time, fees are not paid by the deadline, papers differ from the originals, or, in Italy, the student does not register on the official platform before 31 January."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 13,
+     "text": [
+      "تطلب بعض الجامعات، خاصة في المجر وبولندا، دفع سنة أو فصل قبل خطاب القبول النهائي، وبعضها يرد المال إذا رُفضت التأشيرة وبعضها لا. اسأل عن سياسة الاسترداد كتابةً قبل الدفع.",
+      "Some universities, especially in Hungary and Poland, require a year or term to be paid before the final letter; some refund it if the visa is refused and some do not. Ask for the refund policy in writing before paying."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "section": [
+    "القبول والأوراق واللغة",
+    "Admission, documents and language"
+   ],
+   "title": [
+    "هل يمكن التقديم في أكثر من دولة أو جامعة في الوقت نفسه؟",
+    "Can we apply to more than one country or university at once?"
+   ],
+   "phrasings": [
+    "هل يمكن التقديم لعدة جامعات معًا؟",
+    "كم جامعة أقدّم فيها؟",
+    "هل يُسمح بالتقديم في دولتين؟",
+    "أقدم في كام جامعة؟",
+    "ينفع أقدم في بلدين مع بعض؟",
+    "لو قدمت في أكتر من مكان فيه مشكلة؟",
+    "أقدم على تأشيرتين في نفس الوقت؟",
+    "Can I apply to several universities at once?",
+    "How many universities should I apply to?",
+    "Can I apply in two countries together?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 13,
+     "text": [
+      "نعم، وهو الأسلوب الصحيح: من 3 إلى 5 جامعات في دولتين كحد أقصى.",
+      "Yes, and it is the right approach: 3 to 5 universities in at most two countries."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 13,
+     "text": [
+      "الذي يتكرر هو رسوم التقديم، وأحيانًا التوثيق بلغة مختلفة.",
+      "What repeats is the application fee, and sometimes legalisation in another language."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 13,
+     "text": [
+      "التأشيرة تُطلب لدولة واحدة فقط بعد القرار، واحسم اختيارك قبل دفع سنة كاملة في الدول التي تطلب ذلك قبل خطاب القبول.",
+      "The visa is requested for one country only, after you decide. Decide before paying a full year where that is required before the admission letter."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "section": [
+    "التأشيرة والتأمين والإقامة",
+    "Visa, insurance and residence"
+   ],
+   "title": [
+    "ما نوع تأشيرة الطالب في كل دولة، وماذا تطلب السفارة في القاهرة؟",
+    "What student visa does each country need, and what does the embassy in Cairo ask for?"
+   ],
+   "phrasings": [
+    "ما أوراق تأشيرة الدراسة؟",
+    "ماذا تطلب السفارة للحصول على تأشيرة الطالب؟",
+    "أين أقدّم على تأشيرة الدراسة في القاهرة؟",
+    "السفارة بتطلب إيه عشان فيزا الدراسة؟",
+    "أقدم الفيزا فين؟",
+    "ورق الفيزا إيه؟",
+    "فيزا الطالب نوعها إيه؟",
+    "What documents does the student visa require?",
+    "Where do I submit the visa application in Cairo?",
+    "Which type of visa does a student need?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 14,
+     "text": [
+      "كل الدول السبع تطلب تأشيرة طويلة للدراسة بموعد مسبق في القاهرة. المطلوب المشترك: خطاب القبول الأصلي، وإثبات دفع المصاريف أو رسوم التسجيل، وإثبات القدرة المالية، وتأمين صحي، وإثبات سكن، وجواز سارٍ، وشهادات موثقة ومترجمة.",
+      "All seven require a long-stay study visa with a prior appointment in Cairo. Common documents: original admission letter, proof of paying tuition or registration, proof of funds, health insurance, proof of housing, a valid passport, and legalised and translated certificates."
+     ]
+    },
+    {
+     "country": "ألمانيا",
+     "lead": false,
+     "page": 14,
+     "text": [
+      "تأشيرة وطنية للدراسة عبر TLScontact، برسوم 75 يورو تُدفع نقدًا بالجنيه. تطلب: حسابًا مغلقًا 11,904 يورو، وتأمين 30,000 يورو، وشهادة لغة (ألماني B1، أو إنجليزي إذا كان البرنامج بالإنجليزية)، وخطاب دوافع، وسيرة ذاتية، وبصمات لمن فوق 6 سنوات من سبتمبر 2026.",
+      "A national study visa through TLScontact, 75 EUR paid in cash in Egyptian pounds. Needs: a blocked account of 11,904 EUR, 30,000 EUR insurance, a language certificate (German B1, or English if the programme is in English), motivation letter, CV, and fingerprints for applicants over 6 from September 2026."
+     ]
+    },
+    {
+     "country": "إيطاليا",
+     "lead": false,
+     "page": 14,
+     "text": [
+      "تأشيرة دراسة نوع D عبر مراكز التقديم في الدقي والإسكندرية، برسوم 50 يورو. تطلب: إثبات 10,179.85 يورو مع كشف حساب أصلي 6 شهور، وتأمين 30,000 يورو، وتذكرة ذهاب، وسكنًا مؤكدًا، وخطاب Universitaly، وشهادة لغة B2، وشهادة CIMEA أو إعلان القيمة.",
+      "A type D study visa through the centres in Dokki and Alexandria, 50 EUR. Needs: proof of 10,179.85 EUR with an original 6-month statement, 30,000 EUR insurance, a one-way ticket, confirmed housing, the Universitaly letter, a B2 language certificate, and a CIMEA certificate or declaration of value."
+     ]
+    },
+    {
+     "country": "إسبانيا",
+     "lead": false,
+     "page": 14,
+     "text": [
+      "تأشيرة إقامة طويلة للدراسة عبر BLS، وتحتاج موافقة مسبقة من مدريد. تطلب: 600 يورو شهريًا، وكشف حساب 6 شهور، وإثبات دراسة 15 ساعة أسبوعيًا على الأقل، وسكنًا، وصحيفة حالة جنائية وشهادة طبية موثقتين، وإثبات دفع المصاريف قبل التقديم.",
+      "A long-stay study visa through BLS, needing prior approval from Madrid. Needs: 600 EUR a month, a 6-month statement, proof of at least 15 hours of study a week, housing, a legalised criminal record and medical certificate, and proof of paid tuition before applying."
+     ]
+    },
+    {
+     "country": "المجر",
+     "lead": false,
+     "page": 14,
+     "text": [
+      "تأشيرة D لغرض الدراسة (تصريح إقامة) عبر VFS، برسوم 110 يورو. تطلب: خطاب القبول، وإثبات دفع المصاريف، وعنوان سكن حقيقي في المجر، وشهادة لغة، وسيرة ذاتية، وخطاب دوافع، وإثباتًا ماليًا، والأوراق مترجمة إلى الإنجليزية أو المجرية.",
+      "A type D visa for study (residence permit) through VFS, 110 EUR. Needs: admission letter, proof of paid tuition, a real address in Hungary, language certificate, CV, motivation letter, proof of funds, and papers translated into English or Hungarian."
+     ]
+    },
+    {
+     "country": "بولندا",
+     "lead": false,
+     "page": 14,
+     "text": [
+      "تأشيرة وطنية D في السفارة بالزمالك عبر e-Konsulat، برسوم 150 دولارًا نقدًا، وتُفتح المواعيد كل اثنين 9 صباحًا. تطلب: خطاب قبول أصلي، وإثبات الدفع، وتأمين 30,000 يورو من شركة معتمدة لدى الخارجية البولندية، وإثباتًا ماليًا من بنك غير مصري، وشهادة لغة، وشهادة من المجمع لمن يسافر لأول مرة.",
+      "A national D visa at the embassy in Zamalek through e-Konsulat, 150 USD in cash; slots open every Monday at 9 am. Needs: original admission letter, proof of payment, 30,000 EUR insurance from a company on the Polish foreign ministry's list, proof of funds from a non-Egyptian bank, language certificate, and a travel-record certificate from the Mogamma for first-time travellers."
+     ]
+    },
+    {
+     "country": "تركيا",
+     "lead": false,
+     "page": 14,
+     "text": [
+      "تأشيرة طالب عبر مركز التقديم بالدقي أو الإسكندرية بموعد وتقديم مسبق أونلاين، مع 30 دولارًا رسوم خدمة. تطلب: خطاب القبول، وإيصال المصاريف، وكشف حساب 6 شهور أو خطاب كفالة، وتأمينًا صحيًا، وفحصًا طبيًا، وصحيفة جنائية.",
+      "A student visa through the centre in Dokki or Alexandria, by appointment and prior online application, plus a 30 USD service fee. Needs: admission letter, tuition receipt, a 6-month statement or sponsorship letter, health insurance, medical check and criminal record."
+     ]
+    },
+    {
+     "country": "جورجيا",
+     "lead": false,
+     "page": 14,
+     "text": [
+      "تأشيرة هجرة D3 للدراسة برسوم نحو 20 دولارًا، والتأشيرة الإلكترونية للزيارات القصيرة فقط. تطلب: خطاب القبول، وقرار وزارة التعليم الجورجية، وقرار اعتماد الجامعة، وتأمينًا يغطي الحوادث فوق 30,000 لاري، وكشف حساب 3 شهور أو خطاب كفالة، وسكنًا، وحجز طيران.",
+      "A D3 immigration visa for study, about 20 USD; the e-visa is for short visits only. Needs: admission letter, the Georgian education ministry's decision, the university's accreditation decision, insurance covering accidents above 30,000 GEL, a 3-month statement or sponsorship letter, housing and a flight booking."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "section": [
+    "التأشيرة والتأمين والإقامة",
+    "Visa, insurance and residence"
+   ],
+   "title": [
+    "كم المبلغ المطلوب لإثبات القدرة المالية، وبأي شكل؟",
+    "How much proof of funds is needed, and in what form?"
+   ],
+   "phrasings": [
+    "كم يجب أن يكون في الحساب البنكي للتأشيرة؟",
+    "هل يكفي كشف حساب لإثبات القدرة المالية؟",
+    "هل تُقبل كفالة ولي الأمر؟",
+    "أحط كام في البنك عشان الفيزا؟",
+    "كشف الحساب لازم يبقى فيه كام؟",
+    "ينفع أكفله بخطاب ضمان؟",
+    "لو حطيت الفلوس قبل المعاد بيوم ينفع؟",
+    "How much money must be in the bank for the visa?",
+    "Is a bank statement enough as proof of funds?",
+    "Can a parent sponsor the student for the visa?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 14,
+     "text": [
+      "يختلف المبلغ حسب الدولة. والقاعدة العامة: يكون المال في الحساب منذ فترة (يُفضّل 6 شهور)، لا إيداعًا واحدًا قبل الموعد بيوم، لأن السفارات تدقق في حركة الحساب.",
+      "The amount depends on the country. As a rule the money should have been in the account for a while (6 months is best), not one deposit the day before, because embassies check account activity."
+     ]
+    },
+    {
+     "country": "ألمانيا",
+     "lead": false,
+     "page": 14,
+     "text": [
+      "11,904 يورو في حساب مغلق للسنة (992 شهريًا).",
+      "11,904 EUR in a blocked account for the year (992 a month)."
+     ]
+    },
+    {
+     "country": "إيطاليا",
+     "lead": false,
+     "page": 14,
+     "text": [
+      "10,180 يورو في حساب الطالب أو قريب حتى الدرجة الرابعة.",
+      "10,180 EUR in the account of the student or a relative up to the fourth degree."
+     ]
+    },
+    {
+     "country": "إسبانيا",
+     "lead": false,
+     "page": 14,
+     "text": [
+      "7,200 يورو، أي 600 شهريًا بحد أقصى 12 شهرًا.",
+      "7,200 EUR, that is 600 a month for up to 12 months."
+     ]
+    },
+    {
+     "country": "بولندا",
+     "lead": false,
+     "page": 14,
+     "text": [
+      "75 زلوتي لكل يوم، و2,500 زلوتي للعودة.",
+      "75 PLN per day, plus 2,500 PLN for the return."
+     ]
+    },
+    {
+     "country": "المجر",
+     "lead": false,
+     "page": 14,
+     "text": [
+      "لا يوجد مبلغ ثابت معلن. يُقبل كشف حساب أو كفالة موثقة من ولي الأمر.",
+      "No fixed amount is published. A bank statement or a notarised parental sponsorship is accepted."
+     ]
+    },
+    {
+     "country": "تركيا",
+     "lead": false,
+     "page": 14,
+     "text": [
+      "لا يوجد مبلغ ثابت معلن. يُقبل كشف حساب أو كفالة موثقة من ولي الأمر.",
+      "No fixed amount is published. A bank statement or a notarised parental sponsorship is accepted."
+     ]
+    },
+    {
+     "country": "جورجيا",
+     "lead": false,
+     "page": 14,
+     "text": [
+      "لا يوجد مبلغ ثابت معلن. يُقبل كشف حساب أو كفالة موثقة من ولي الأمر.",
+      "No fixed amount is published. A bank statement or a notarised parental sponsorship is accepted."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 14,
+     "text": [
+      "تحتاج كفالة ولي الأمر إلى إثبات صلة القرابة (شهادة ميلاد) وإثبات دخل أو ملكية.",
+      "A parent's sponsorship needs proof of kinship (birth certificate) and proof of income or property."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "section": [
+    "التأشيرة والتأمين والإقامة",
+    "Visa, insurance and residence"
+   ],
+   "title": [
+    "هل التأمين الصحي إجباري، وبكم، ومن مصر أم من هناك؟",
+    "Is health insurance compulsory, how much is it, and is it bought in Egypt or there?"
+   ],
+   "phrasings": [
+    "كم تكلفة التأمين الصحي للطالب؟",
+    "هل يلزم تأمين صحي للدراسة؟",
+    "هل أشتري التأمين من مصر؟",
+    "التأمين الصحي بكام؟",
+    "لازم تأمين؟",
+    "أعمل التأمين من هنا ولا هناك؟",
+    "تأمين الطالب في السنة بكام؟",
+    "How much is student health insurance?",
+    "Is health insurance mandatory?",
+    "Do I buy insurance before leaving Egypt?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 15,
+     "text": [
+      "إجباري في كل الدول، وعادة على مرحلتين: تأمين سفر من مصر للتأشيرة وأول أسابيع (بتغطية 30,000 يورو في دول شنجن)، ثم تأمين محلي بعد التسجيل في الجامعة.",
+      "Compulsory everywhere, usually in two stages: travel insurance from Egypt for the visa and first weeks (30,000 EUR cover in Schengen countries), then local insurance after university enrolment."
+     ]
+    },
+    {
+     "country": "ألمانيا",
+     "lead": false,
+     "page": 15,
+     "text": [
+      "التأمين الحكومي نحو 141 يورو شهريًا حتى سن 23 و146 بعدها، ويستمر حتى سن 30. التأمين الخاص قد يكون أرخص لكن لا يمكن العودة منه إلى الحكومي.",
+      "Public insurance is about 141 EUR a month up to age 23 and 146 after, until age 30. Private may be cheaper, but you cannot return to public afterwards."
+     ]
+    },
+    {
+     "country": "إيطاليا",
+     "lead": false,
+     "page": 15,
+     "text": [
+      "التسجيل الاختياري في النظام الصحي الوطني بـ 700 يورو عن السنة الميلادية كاملة، ويغطي مثل المواطن.",
+      "Voluntary registration in the national health system is 700 EUR for the whole calendar year, with the same cover as a citizen."
+     ]
+    },
+    {
+     "country": "إسبانيا",
+     "lead": false,
+     "page": 15,
+     "text": [
+      "تأمين من شركة معتمدة في إسبانيا بتغطية شبيهة بالنظام العام. ومن يعمل ويسجَّل في التأمينات الاجتماعية يستغني عنه.",
+      "Insurance from a company authorised in Spain with cover similar to the public system. A student who works and is registered in social security does not need it."
+     ]
+    },
+    {
+     "country": "المجر",
+     "lead": false,
+     "page": 15,
+     "text": [
+      "خطة خاصة بنحو 325 يورو سنويًا، وتدمجها بعض الجامعات في المصاريف.",
+      "A private plan of about 325 EUR a year, which some universities include in tuition."
+     ]
+    },
+    {
+     "country": "بولندا",
+     "lead": false,
+     "page": 15,
+     "text": [
+      "التأمين الطوعي في الصندوق القومي نحو 56 زلوتي شهريًا.",
+      "Voluntary insurance with the national fund is about 56 PLN a month."
+     ]
+    },
+    {
+     "country": "تركيا",
+     "lead": false,
+     "page": 15,
+     "text": [
+      "من يقدّم على التأمين الحكومي خلال 3 شهور من بداية العام الدراسي يستفيد منه، وإلا فتأمين خاص.",
+      "Students who apply within 3 months of the start of the academic year get public insurance; otherwise private."
+     ]
+    },
+    {
+     "country": "جورجيا",
+     "lead": false,
+     "page": 15,
+     "text": [
+      "تأمين محلي من 15 إلى 25 دولارًا شهريًا، وتدمجه بعض الجامعات في المصاريف.",
+      "Local insurance is 15 to 25 USD a month, which some universities include in tuition."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "section": [
+    "التأشيرة والتأمين والإقامة",
+    "Visa, insurance and residence"
+   ],
+   "title": [
+    "كم تستغرق التأشيرة، وما أسباب الرفض، وماذا نفعل إذا رُفضت؟",
+    "How long does the visa take, why is it refused, and what can we do if it is?"
+   ],
+   "phrasings": [
+    "ما أسباب رفض تأشيرة الدراسة؟",
+    "كم يومًا تستغرق التأشيرة؟",
+    "كيف أتظلم من رفض التأشيرة؟",
+    "الفيزا بتطلع في قد إيه؟",
+    "الفيزا بتترفض ليه؟",
+    "اترفضت الفيزا أعمل إيه؟",
+    "أقدر أقدم تاني بعد الرفض؟",
+    "Why do student visas get refused?",
+    "How long does visa processing take?",
+    "My visa was rejected, what now?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 15,
+     "text": [
+      "المدة من 15 يومًا إلى 90 يومًا حسب الدولة، وتزيد في الصيف، فاحجز الموعد فور استلام القبول. إذا رُفضت، يذكر خطاب الرفض السبب، ويمكن التظلم في بعض الدول أو إعادة التقديم بأوراق مصححة.",
+      "It takes 15 to 90 days depending on the country, longer in summer, so book as soon as admission arrives. If refused, the letter states the reason, and you can appeal in some countries or reapply with corrected papers."
+     ]
+    },
+    {
+     "country": "ألمانيا",
+     "lead": false,
+     "page": 15,
+     "text": [
+      "من 4 إلى 5 أسابيع.",
+      "4 to 5 weeks."
+     ]
+    },
+    {
+     "country": "إيطاليا",
+     "lead": false,
+     "page": 15,
+     "text": [
+      "حتى 90 يومًا. تقيّم السفارة أيضًا «خطر الهجرة» والوضع الاقتصادي للأسرة.",
+      "Up to 90 days. The embassy also assesses \"migration risk\" and the family's finances."
+     ]
+    },
+    {
+     "country": "إسبانيا",
+     "lead": false,
+     "page": 15,
+     "text": [
+      "شهر بعد موافقة مدريد.",
+      "A month after Madrid's approval."
+     ]
+    },
+    {
+     "country": "المجر",
+     "lead": false,
+     "page": 15,
+     "text": [
+      "من 4 إلى 8 أسابيع، والحد الرسمي 60 يومًا. التظلم خلال 8 أيام.",
+      "4 to 8 weeks, with an official limit of 60 days. Appeal within 8 days."
+     ]
+    },
+    {
+     "country": "بولندا",
+     "lead": false,
+     "page": 15,
+     "text": [
+      "من 15 إلى 30 يومًا. التظلم خلال 14 يومًا.",
+      "15 to 30 days. Appeal within 14 days."
+     ]
+    },
+    {
+     "country": "تركيا",
+     "lead": false,
+     "page": 15,
+     "text": [
+      "نحو شهر.",
+      "About a month."
+     ]
+    },
+    {
+     "country": "جورجيا",
+     "lead": false,
+     "page": 15,
+     "text": [
+      "نحو شهر.",
+      "About a month."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 15,
+     "text": [
+      "أسباب الرفض الشائعة: إثبات مالي ضعيف أو إيداع كبير مفاجئ، وتأمين غير مطابق، وأوراق غير موثقة أو ترجمة غير معتمدة، وخطاب قبول غير أصلي أو لا يحدد لغة الدراسة، وتناقض بين خطاب الدوافع والتخصص، ومخالفة في سفر سابق.",
+      "Common reasons: weak funds or a sudden large deposit, unsuitable insurance, papers not legalised or translation not certified, an admission letter that is not original or omits the study language, a motivation letter that contradicts the subject, or a past travel violation."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 15,
+     "text": [
+      "ترد بعض الجامعات في بولندا وجورجيا المصاريف إذا رُفضت التأشيرة، بشرط أن يكون ذلك مكتوبًا في عقد القبول.",
+      "Some universities in Poland and Georgia refund tuition if the visa is refused, but this must be written in the admission contract."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "section": [
+    "التأشيرة والتأمين والإقامة",
+    "Visa, insurance and residence"
+   ],
+   "title": [
+    "ما الإجراءات المطلوبة أول ما يصل الطالب؟",
+    "What must the student do on arrival?"
+   ],
+   "phrasings": [
+    "ما أول إجراءات بعد الوصول؟",
+    "كيف أستخرج تصريح الإقامة أول مرة؟",
+    "أين يسجل الطالب عنوانه؟",
+    "أول ما أوصل أعمل إيه؟",
+    "أطلع الإقامة إزاي أول مرة؟",
+    "أسجل عنواني فين؟",
+    "الرقم الضريبي بيطلع إزاي؟",
+    "What do I do in the first weeks after arriving?",
+    "How do I get my first residence permit?",
+    "Where do I register my address?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 15,
+     "text": [
+      "تصريح الإقامة، والرقم الشخصي أو الضريبي، والحساب البنكي، وتسجيل العنوان. أول أسبوعين مهمان، والتأخير يسبب مشاكل في الإقامة.",
+      "Residence permit, personal or tax number, bank account and address registration. The first two weeks matter, and delay causes residence problems."
+     ]
+    },
+    {
+     "country": "ألمانيا",
+     "lead": false,
+     "page": 15,
+     "text": [
+      "سجّل العنوان في البلدية ثم في مكتب الأجانب (Ausländerbehörde). يصل الرقم الضريبي بالبريد، ويبدأ التأمين الحكومي مع التسجيل في الجامعة.",
+      "Register the address at the town hall, then at the foreigners' office (Ausländerbehörde). The tax number arrives by post, and public insurance starts with university enrolment."
+     ]
+    },
+    {
+     "country": "إيطاليا",
+     "lead": false,
+     "page": 15,
+     "text": [
+      "قدّم طلب Permesso di Soggiorno خلال 8 أيام عمل من مكتب البريد، برسوم نحو 116 يورو، وتصل البطاقة بعد 3 إلى 4 شهور. استخرج Codice Fiscale من القنصلية في القاهرة قبل السفر أو من مكتب الشرطة. جدّد قبل الانتهاء بـ 60 يومًا، ويحتاج أول تجديد إلى اجتياز امتحان واحد على الأقل.",
+      "Apply for the Permesso di Soggiorno within 8 working days at the post office, about 116 EUR; the card arrives after 3 to 4 months. Get the Codice Fiscale from the consulate in Cairo before travel or from the police office. Renew 60 days before expiry; the first renewal needs at least one passed exam."
+     ]
+    },
+    {
+     "country": "إسبانيا",
+     "lead": false,
+     "page": 15,
+     "text": [
+      "استخرج بطاقة TIE من قسم الشرطة خلال شهر من الدخول بموعد أونلاين. رقم NIE يتحدد مع التأشيرة، والتجديد سنوي بإثبات القيد ودفع المصاريف.",
+      "Get the TIE card from the police within a month of entry, by online appointment. The NIE number comes with the visa; renewal is yearly with proof of enrolment and paid fees."
+     ]
+    },
+    {
+     "country": "المجر",
+     "lead": false,
+     "page": 15,
+     "text": [
+      "التأشيرة D نفسها تصريح إقامة من سنة إلى 3 سنوات. سجّل السكن على منصة Enter Hungary. يسقط التصريح إذا لم يدخل الطالب المجر خلال 3 شهور من إصداره.",
+      "The D visa is itself a residence permit for one to 3 years. Register housing on Enter Hungary. The permit lapses if the student does not enter within 3 months of issue."
+     ]
+    },
+    {
+     "country": "بولندا",
+     "lead": false,
+     "page": 15,
+     "text": [
+      "استخرج بطاقة إقامة مؤقتة (أول تصريح 15 شهرًا) برسوم 340 زلوتي و100 للبطاقة، ثم رقم PESEL. يتطلب التجديد إثبات 1,010 زلوتي شهريًا بالإضافة إلى الإيجار.",
+      "Get a temporary residence card (first permit 15 months), 340 PLN plus 100 for the card, then a PESEL number. Renewal needs proof of 1,010 PLN a month plus rent."
+     ]
+    },
+    {
+     "country": "تركيا",
+     "lead": false,
+     "page": 16,
+     "text": [
+      "يصدر الرقم الأجنبي YKN تلقائيًا بعد التسجيل في الجامعة، ويُطلب التصريح عبر e-ikamet من خلالها، ورسوم البطاقة 964 ليرة. سجّل العنوان خلال 20 يوم عمل من استلام البطاقة. يصدر القرار خلال 90 يومًا كحد أقصى.",
+      "The YKN foreigner number is issued automatically after enrolment, and the permit is requested through the university on e-ikamet; the card costs 964 TRY. Register the address within 20 working days of receiving the card. A decision takes up to 90 days."
+     ]
+    },
+    {
+     "country": "جورجيا",
+     "lead": false,
+     "page": 16,
+     "text": [
+      "تصريح إقامة للدراسة من وكالة الخدمات العامة: 300 لاري خلال 30 يومًا، أو 450 خلال 20 يومًا، أو 600 خلال 10 أيام. مدته من 6 شهور إلى سنة. يشترط النجاح في ثلث الساعات سنويًا على الأقل، ويسقط بالغياب أكثر من 183 يومًا خارج جورجيا.",
+      "A study residence permit from the public service agency: 300 GEL in 30 days, 450 in 20 days, or 600 in 10 days. It lasts 6 months to a year. The student must pass at least a third of the hours each year, and it lapses after more than 183 days outside Georgia."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "section": [
+    "التأشيرة والتأمين والإقامة",
+    "Visa, insurance and residence"
+   ],
+   "title": [
+    "كيف تُجدَّد الإقامة كل سنة، وما الذي يلغيها؟",
+    "How is the residence permit renewed each year, and what cancels it?"
+   ],
+   "phrasings": [
+    "كيف أجدد إقامة الطالب؟",
+    "ما الذي يؤدي إلى إلغاء الإقامة؟",
+    "متى أقدّم على تجديد الإقامة؟",
+    "أجدد الإقامة إزاي؟",
+    "إيه اللي يلغي الإقامة؟",
+    "أجدد قبل ما تخلص بقد إيه؟",
+    "لو غاب كتير عن البلد الإقامة تروح؟",
+    "How do I renew my student residence permit?",
+    "What can get a residence permit cancelled?",
+    "When should I apply for renewal?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 16,
+     "text": [
+      "يعتمد التجديد في كل الدول على ثلاثة أشياء: شهادة قيد حديثة، وإثبات مالي للسنة التالية، وتأمين صحي سارٍ. قدّم قبل الانتهاء بـ 40 إلى 60 يومًا على الأقل.",
+      "Renewal everywhere depends on three things: a recent enrolment certificate, proof of funds for the next year, and valid health insurance. Apply at least 40 to 60 days before expiry."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 16,
+     "text": [
+      "تُلغى بسبب الانقطاع عن الدراسة أو الرسوب المتكرر، أو العمل أكثر من الساعات المسموحة، أو الغياب الطويل عن البلد، أو انتهاء جواز السفر، أو التأخر في التجديد.",
+      "It is cancelled for dropping out or repeated failure, working beyond the allowed hours, long absence from the country, an expired passport, or late renewal."
+     ]
+    },
+    {
+     "country": "إيطاليا",
+     "lead": false,
+     "page": 16,
+     "text": [
+      "امتحان واحد ناجح للتجديد الأول واثنان بعد ذلك، ويتوقف التجديد بعد 3 سنوات زيادة عن مدة البرنامج.",
+      "One passed exam for the first renewal and two after that; renewal stops 3 years beyond the programme's length."
+     ]
+    },
+    {
+     "country": "إسبانيا",
+     "lead": false,
+     "page": 16,
+     "text": [
+      "تنتهي الإقامة إذا زاد العمل عن 30 ساعة أسبوعيًا.",
+      "The permit ends if work exceeds 30 hours a week."
+     ]
+    },
+    {
+     "country": "جورجيا",
+     "lead": false,
+     "page": 16,
+     "text": [
+      "يلزم النجاح في ثلث الساعات، وتسقط بالغياب أكثر من 183 يومًا.",
+      "A third of the hours must be passed, and it lapses after more than 183 days' absence."
+     ]
+    },
+    {
+     "country": "ألمانيا",
+     "lead": false,
+     "page": 16,
+     "text": [
+      "تراجع الجامعات الألمانية الطالب الذي يتأخر كثيرًا عن المدة المعتادة.",
+      "German universities review students who fall far behind the usual length."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 16,
+     "text": [
+      "لا يتجاوز التصريح صلاحية الجواز، فجدد الجواز قبل انتهائه بسنة.",
+      "The permit cannot outlast the passport, so renew the passport a year before it expires."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "section": [
+    "السكن والأمان والحياة اليومية",
+    "Housing, safety and daily life"
+   ],
+   "title": [
+    "أين سيسكن ابني، وبكم، وكيف أتأكد أن السكن آمن؟",
+    "Where will my child live, how much is it, and how do I know it is safe?"
+   ],
+   "phrasings": [
+    "كم إيجار السكن للطلاب؟",
+    "هل السكن الجامعي أفضل من الشقة؟",
+    "كيف أتجنب النصب في السكن؟",
+    "الإيجار بكام في الشهر؟",
+    "سكن جامعي ولا شقة مع صحابه؟",
+    "أأجر أوضة وأنا في مصر إزاي من غير ما يتنصب عليا؟",
+    "السكن الجامعي بكام؟",
+    "How much is student accommodation?",
+    "Dorm or shared flat?",
+    "How can I rent a room safely from Egypt?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 17,
+     "text": [
+      "ثلاثة خيارات: السكن الجامعي (الأكثر أمانًا لكنه محدود، والخيار الأول للسنة الأولى)، أو سكن طلابي خاص، أو غرفة في شقة مشتركة. الأسعار شهرية لعام 2026.",
+      "Three options: university housing (the safest but limited, and the first choice for year one), private student housing, or a room in a shared flat. Prices are monthly for 2026."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 17,
+     "text": [
+      "للأمان: اطلب عقدًا مكتوبًا قبل الدفع، وادفع بتحويل بنكي لا نقدًا، وتأكد أن العنوان يُسجَّل رسميًا، وفضّل المنصات التي تحجز المبلغ حتى يستلم الطالب الغرفة.",
+      "For safety: ask for a written contract before paying, pay by bank transfer rather than cash, make sure the address is officially registered, and prefer platforms that hold the money until the student gets the room."
+     ]
+    },
+    {
+     "country": "ألمانيا",
+     "lead": false,
+     "page": 17,
+     "text": [
+      "جامعي بمتوسط 318 يورو شامل المرافق، وغرفة مشتركة بمتوسط 513 يورو، وفي ميونخ وبرلين من 640 إلى 720. قدّم على السكن الجامعي مع القبول فورًا بسبب قوائم الانتظار.",
+      "University housing averages 318 EUR with utilities; a shared room averages 513 EUR, and 640 to 720 in Munich and Berlin. Apply for university housing as soon as admitted because of waiting lists."
+     ]
+    },
+    {
+     "country": "إيطاليا",
+     "lead": false,
+     "page": 17,
+     "text": [
+      "ميلانو جامعي من 395 إلى 705 يورو، وغرفة مشتركة في تورينو من 400 إلى 600 يورو وفي ميلانو أعلى. السكن المؤكد شرط للتأشيرة.",
+      "University housing in Milan 395 to 705 EUR; a shared room in Turin 400 to 600 EUR, higher in Milan. Confirmed housing is a visa condition."
+     ]
+    },
+    {
+     "country": "إسبانيا",
+     "lead": false,
+     "page": 17,
+     "text": [
+      "مدريد: سكن جامعي بإقامة كاملة من 1,010 إلى 1,190 يورو، وغرفة مشتركة نحو 400. برشلونة: غرفة من 450 إلى 650.",
+      "Madrid: full-board university housing 1,010 to 1,190 EUR, a shared room about 400. Barcelona: a room 450 to 650."
+     ]
+    },
+    {
+     "country": "المجر",
+     "lead": false,
+     "page": 17,
+     "text": [
+      "جامعي من 100 إلى 210 يورو، وغرفة مشتركة في بودابست من 310 إلى 530 يورو، والمدن الأخرى أقل بنحو 40%. يطلب الملاك شهرين مقدمًا.",
+      "University housing 100 to 210 EUR; a shared room in Budapest 310 to 530 EUR, about 40% less in other cities. Landlords ask for two months in advance."
+     ]
+    },
+    {
+     "country": "بولندا",
+     "lead": false,
+     "page": 17,
+     "text": [
+      "جامعي في وارسو من 520 إلى 1,100 زلوتي وفي فروتسواف من 720 إلى 1,500، وغرفة مشتركة في وارسو وكراكوف من 1,000 إلى 1,800 زلوتي.",
+      "University housing in Warsaw 520 to 1,100 PLN and in Wrocław 720 to 1,500; a shared room in Warsaw and Kraków 1,000 to 1,800 PLN."
+     ]
+    },
+    {
+     "country": "تركيا",
+     "lead": false,
+     "page": 17,
+     "text": [
+      "سكن جامعي أو سكن KYK الحكومي (يحتاج الرقم الأجنبي YKN أولًا، ومفصول بين الطلاب والطالبات) أو سكن خاص. لا يذكر الدليل أسعارًا، ويختلف السعر بشدة بين إسطنبول وأنقرة وإزمير.",
+      "University housing, state KYK housing (needs the YKN number first, with men and women separate) or private housing. The guide gives no prices; they vary widely between Istanbul, Ankara and Izmir."
+     ]
+    },
+    {
+     "country": "جورجيا",
+     "lead": false,
+     "page": 17,
+     "text": [
+      "السكن الجامعي محدود جدًا للأجانب. غرفة في تبليسي من 150 إلى 400 دولار، وتساعد الجامعات في إيجاد سكن خاص.",
+      "University housing is very limited for foreigners. A room in Tbilisi costs 150 to 400 USD, and universities help find private housing."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "section": [
+    "السكن والأمان والحياة اليومية",
+    "Housing, safety and daily life"
+   ],
+   "title": [
+    "هل الدول آمنة، وما العادات التي يجب معرفتها؟",
+    "Are the countries safe, and what customs should the student know?"
+   ],
+   "phrasings": [
+    "هل المدن هناك آمنة للطلاب؟",
+    "ما القوانين والعادات المهمة في الخارج؟",
+    "ما رقم الطوارئ؟",
+    "البلد أمان على ابني؟",
+    "بنتي هتبقى في أمان لوحدها؟",
+    "إيه العادات اللي ياخد باله منها؟",
+    "فيه سرقة هناك؟",
+    "Is it safe for students there?",
+    "What customs and rules should I know about?",
+    "What is the emergency number?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 17,
+     "text": [
+      "في الدول السبع كلها مدن جامعية مستقرة وجاليات طلابية دولية كبيرة، ويعتمد الأمان على سلوك الطالب أكثر من البلد.",
+      "All seven have stable university towns and large international student communities; safety depends more on the student's behaviour than on the country."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 17,
+     "text": [
+      "المدن الجامعية في بولندا والمجر وجورجيا وتركيا هادئة، وفي المدن الكبيرة مثل برلين وميلانو ومدريد وبرشلونة وإسطنبول نشل وسرقة في المواصلات والمناطق السياحية.",
+      "University towns in Poland, Hungary, Georgia and Turkey are quiet; big cities such as Berlin, Milan, Madrid, Barcelona and Istanbul have pickpocketing on transport and in tourist areas."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 17,
+     "text": [
+      "احفظ رقم الطوارئ الأوروبي 112، وسجّل في السفارة المصرية أو المكتب الثقافي عند الوصول، واحتفظ بنسخة إلكترونية من كل الأوراق.",
+      "Save the European emergency number 112, register with the Egyptian embassy or cultural office on arrival, and keep electronic copies of all papers."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 17,
+     "text": [
+      "العادات: الالتزام بالمواعيد وقوانين المواصلات والقمامة والضوضاء بعد 10 مساءً (في ألمانيا مثلًا)، وتتوقع الجامعات الأوروبية استقلالية كاملة من الطالب.",
+      "Customs: be punctual and respect rules on transport, rubbish and noise after 10 pm (in Germany, for example); European universities expect full independence."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "section": [
+    "السكن والأمان والحياة اليومية",
+    "Housing, safety and daily life"
+   ],
+   "title": [
+    "هل يتوفر الأكل الحلال والمساجد والجالية العربية والمصرية؟",
+    "Are halal food, mosques and Arab and Egyptian communities available?"
+   ],
+   "phrasings": [
+    "هل يوجد طعام حلال ومساجد؟",
+    "هل توجد جالية مصرية؟",
+    "هل يجد الطالب المسلم مساجد قريبة؟",
+    "فيه أكل حلال هناك؟",
+    "فيه جوامع؟",
+    "فيه مصريين وعرب هناك؟",
+    "يصلي الجمعة فين؟",
+    "Is halal food available?",
+    "Are there mosques near the universities?",
+    "Is there an Egyptian community?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 17,
+     "text": [
+      "نعم، في الدول السبع كلها بدرجات مختلفة.",
+      "Yes, in all seven countries, to different degrees."
+     ]
+    },
+    {
+     "country": "تركيا",
+     "lead": false,
+     "page": 17,
+     "text": [
+      "الأسهل بطبيعتها.",
+      "Naturally the easiest."
+     ]
+    },
+    {
+     "country": "ألمانيا",
+     "lead": false,
+     "page": 17,
+     "text": [
+      "جاليات عربية ومصرية كبيرة، ومساجد ومحلات حلال في كل المدن الجامعية.",
+      "Large Arab and Egyptian communities, with mosques and halal shops in every university city."
+     ]
+    },
+    {
+     "country": "إيطاليا",
+     "lead": false,
+     "page": 17,
+     "text": [
+      "جاليات عربية ومصرية كبيرة، ومساجد ومحلات حلال في كل المدن الجامعية.",
+      "Large Arab and Egyptian communities, with mosques and halal shops in every university city."
+     ]
+    },
+    {
+     "country": "إسبانيا",
+     "lead": false,
+     "page": 17,
+     "text": [
+      "جاليات عربية ومصرية كبيرة، ومساجد ومحلات حلال في كل المدن الجامعية.",
+      "Large Arab and Egyptian communities, with mosques and halal shops in every university city."
+     ]
+    },
+    {
+     "country": "بولندا",
+     "lead": false,
+     "page": 17,
+     "text": [
+      "الجالية أصغر، لكن في وارسو وكراكوف مراكز إسلامية ومحلات حلال.",
+      "The community is smaller, but Warsaw and Kraków have Islamic centres and halal shops."
+     ]
+    },
+    {
+     "country": "المجر",
+     "lead": false,
+     "page": 17,
+     "text": [
+      "الجالية أصغر، لكن في بودابست وديبريسن وبيتش مراكز إسلامية ومحلات حلال، وفي جامعات الطب طلاب عرب كثيرون.",
+      "The community is smaller, but Budapest, Debrecen and Pécs have Islamic centres and halal shops, and medical universities have many Arab students."
+     ]
+    },
+    {
+     "country": "جورجيا",
+     "lead": false,
+     "page": 17,
+     "text": [
+      "جالية عربية وطلاب عرب كثيرون في الطب، ومساجد في تبليسي وباتومي.",
+      "An Arab community and many Arab medical students, with mosques in Tbilisi and Batumi."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "section": [
+    "السكن والأمان والحياة اليومية",
+    "Housing, safety and daily life"
+   ],
+   "title": [
+    "ماذا يغطي التأمين الصحي، وإلى من يذهب الطالب إذا مرض؟",
+    "What does health insurance cover, and where does the student go when ill?"
+   ],
+   "phrasings": [
+    "ماذا يفعل الطالب إذا مرض؟",
+    "هل يشمل التأمين الأدوية والمستشفى؟",
+    "كيف يجد الطالب طبيبًا؟",
+    "لو تعب بره يروح فين؟",
+    "التأمين بيغطي الدوا؟",
+    "لو احتاج مستشفى مين بيدفع؟",
+    "يكشف عند دكتور إزاي؟",
+    "What happens if my child gets sick abroad?",
+    "Does insurance cover medicines and hospital?",
+    "How does a student see a doctor?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 18,
+     "text": [
+      "إذا مرض يذهب إلى الطبيب العام القريب من سكنه، وهو الذي يحوّله إلى المتخصص. رقم الطوارئ 112 في أوروبا وتركيا.",
+      "When ill, the student sees the local general practitioner, who refers to a specialist. The emergency number is 112 in Europe and Turkey."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 18,
+     "text": [
+      "التأمين الحكومي أو المعتمد (ألمانيا وإيطاليا وإسبانيا وبولندا، وتركيا لمن سجّل في النظام الحكومي) يغطي الطبيب العام والمتخصص والمستشفى والطوارئ والأدوية بمساهمة رمزية.",
+      "Public or approved insurance (Germany, Italy, Spain, Poland, and Turkey for those in the public system) covers GP and specialist visits, hospital, emergencies and medicines for a small contribution."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 18,
+     "text": [
+      "التأمين الخاص (المجر وجورجيا وبعض طلاب تركيا) يغطي حسب الوثيقة، فتأكد من وجود الطوارئ والمستشفى والأدوية الأساسية.",
+      "Private insurance (Hungary, Georgia and some students in Turkey) covers what the policy says; make sure it includes emergencies, hospital and basic medicines."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 18,
+     "text": [
+      "سجّل عند طبيب عام في أول شهر، ولا تنتظر حتى تحتاجه.",
+      "Register with a GP in the first month rather than waiting until you need one."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "section": [
+    "السكن والأمان والحياة اليومية",
+    "Housing, safety and daily life"
+   ],
+   "title": [
+    "هل يمكنني زيارة ابني أو الإقامة معه؟",
+    "Can I visit my child or live with them?"
+   ],
+   "phrasings": [
+    "هل يمكن لولي الأمر زيارة الطالب؟",
+    "هل يستطيع الوالدان الإقامة مع الطالب؟",
+    "هل يمكنني السفر مع ابني في البداية؟",
+    "ينفع أروح أزور ابني؟",
+    "أقدر أقعد معاه هناك؟",
+    "أسافر معاه أول أسبوعين؟",
+    "أمه تقدر تاخد إقامة معاه؟",
+    "Can I visit my son?",
+    "Can parents live with the student?",
+    "Can I travel with my daughter for the first weeks?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 18,
+     "text": [
+      "الزيارة نعم بتأشيرة زيارة قصيرة، والإقامة الطويلة لا: إقامة الطالب لا تعطي ولي الأمر حق الإقامة في أي من الدول السبع.",
+      "Visiting, yes, on a short visit visa. Living there, no: a student's permit gives parents no right of residence in any of the seven countries."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 18,
+     "text": [
+      "زيارة الدول الأوروبية الخمس بتأشيرة شنجن (90 يورو في ألمانيا مثلًا) مع تأمين 30,000 يورو وخطاب دعوة أو إثبات سكن.",
+      "The five European countries need a Schengen visa (90 EUR in Germany, for example) with 30,000 EUR insurance and an invitation letter or proof of housing."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 18,
+     "text": [
+      "تركيا بتأشيرة زيارة، وجورجيا بالتأشيرة الإلكترونية للمصريين.",
+      "Turkey needs a visit visa; Georgia offers an e-visa for Egyptians."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 18,
+     "text": [
+      "يمكن السفر معه أول أسبوعين بتأشيرة زيارة.",
+      "You can travel with them for the first two weeks on a visit visa."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "section": [
+    "السكن والأمان والحياة اليومية",
+    "Housing, safety and daily life"
+   ],
+   "title": [
+    "هل يختلف الأمر إذا كان الطالب قاصرًا (أقل من 18)؟",
+    "Is it different if the student is a minor (under 18)?"
+   ],
+   "phrasings": [
+    "ابني عمره 17 سنة، هل يستطيع السفر للدراسة؟",
+    "ما المطلوب لسفر الطالب القاصر؟",
+    "هل يلزم موافقة الوالدين للقاصر؟",
+    "ابني لسه ما تمش 18 ينفع يسافر؟",
+    "تحت السن محتاج إيه؟",
+    "موافقة الأب والأم لازمة؟",
+    "بنتي 17 سنة تتقبل في الجامعة؟",
+    "My son is 17, can he go?",
+    "What are the rules for under-18 students?",
+    "Is parental consent needed for a minor?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 18,
+     "text": [
+      "نعم في الإجراءات، لا في القبول. تقبل جامعات كثيرة من أنهى الثانوية وعمره 17 سنة.",
+      "Yes in procedures, not in admission. Many universities accept a 17-year-old who has finished secondary school."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 18,
+     "text": [
+      "من مصر: لا يسافر القاصر دون ولي أمر إلا بتصريح سفر من إدارة الاتصال بمصلحة الجوازات. وتطلب معظم السفارات موافقة الوالدين موثقة في الشهر العقاري ومصدقة من الخارجية، مع صور جوازيهما وشهادة الميلاد.",
+      "From Egypt: a minor may not travel without a guardian unless they have a permit from the passport authority's liaison department. Most embassies want parental consent notarised and attested by the Foreign Ministry, with copies of the parents' passports and the birth certificate."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 18,
+     "text": [
+      "في الجامعة: يوقّع ولي الأمر عقد الدراسة والسكن.",
+      "At the university: the guardian signs the study and housing contracts."
+     ]
+    },
+    {
+     "country": "تركيا",
+     "lead": false,
+     "page": 18,
+     "text": [
+      "تطلب تعهدًا موثقًا من شخص مقيم في تركيا للقاصر.",
+      "Requires a notarised undertaking for the minor from someone resident in Turkey."
+     ]
+    },
+    {
+     "country": "إسبانيا",
+     "lead": false,
+     "page": 18,
+     "text": [
+      "الحد الأدنى للتقديم من الخارج 17 سنة. وإذا كان القاصر في رعاية غير الوالدين يلزم تفويض كتابي يحدد الجهة والمدة.",
+      "The minimum age to apply from abroad is 17. A minor in the care of someone other than the parents needs a written authorisation naming the carer and the period."
+     ]
+    },
+    {
+     "country": "جورجيا",
+     "lead": false,
+     "page": 18,
+     "text": [
+      "تصريح الإقامة الدراسية للبالغ، وللقاصر نوع تأشيرة خاص. ويُشترط حضور ولي الأمر أو تفويض موثق.",
+      "The study residence permit is for adults; minors have a special visa type. A guardian's presence or notarised authorisation is required."
+     ]
+    },
+    {
+     "country": "إيطاليا",
+     "lead": false,
+     "page": 18,
+     "text": [
+      "يشترط بعض السكن الجامعي حضور ولي الأمر أو تفويضًا موثقًا عند الاستلام.",
+      "Some university housing requires the guardian's presence or a notarised authorisation at check-in."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 18,
+     "text": [
+      "إذا كان الطالب سيتم 18 خلال الشهور الأولى، تفضّل بعض الأسر الدخول الربيعي (فبراير) ليسافر بالغًا.",
+      "If the student turns 18 within the first months, some families prefer spring entry (February) so they travel as an adult."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "section": [
+    "السكن والأمان والحياة اليومية",
+    "Housing, safety and daily life"
+   ],
+   "title": [
+    "كيف أتابع ابني دراسيًا من مصر، وهل تتواصل الجامعة مع ولي الأمر؟",
+    "How do I follow my child's studies from Egypt, and does the university contact parents?"
+   ],
+   "phrasings": [
+    "كيف أعرف نتائج ابني من الجامعة؟",
+    "هل ترسل الجامعة الدرجات لولي الأمر؟",
+    "كيف أتابع غياب الطالب من مصر؟",
+    "أعرف درجاته إزاي وأنا في مصر؟",
+    "الجامعة هتكلمني لو سقط؟",
+    "أتابع ابني إزاي من هنا؟",
+    "ينفع أكلم الجامعة أسأل عليه؟",
+    "Will the university send me my child's grades?",
+    "How can parents follow academic progress from Egypt?",
+    "Can I contact the university about my son?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 18,
+     "text": [
+      "لا تتواصل الجامعة مع ولي الأمر ولا تعطيه النتائج دون تفويض كتابي من الطالب، لأنها تعتبر الطالب البالغ صاحب الملف الوحيد.",
+      "The university does not contact parents or give them results without the student's written authorisation, because the adult student is the sole owner of the file."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 18,
+     "text": [
+      "تابع من خلال الطالب نفسه: البوابة الإلكترونية للجامعة فيها الجدول والنتائج والغياب، فاتفق معه من البداية أن تراجعاها كل فصل.",
+      "Follow through the student: the university portal shows the timetable, results and absences, so agree from the start to review it together every term."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 18,
+     "text": [
+      "يستطيع المستشار الأكاديمي الذي قدّم له متابعة حالة الإقامة والتسجيل إذا فوّضه الطالب.",
+      "The academic adviser who applied for the student can check residence and enrolment status if the student authorises it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "section": [
+    "لو حصلت مشكلة",
+    "If something goes wrong"
+   ],
+   "title": [
+    "إذا رسب الطالب أو لم يعجبه التخصص، هل يمكنه التحويل، وماذا يخسر؟",
+    "If the student fails or dislikes the subject, can they transfer, and what is lost?"
+   ],
+   "phrasings": [
+    "ماذا يحدث إذا رسب الطالب؟",
+    "هل يمكن تغيير التخصص بعد البدء؟",
+    "كيف أنتقل إلى جامعة أخرى؟",
+    "لو سقط يحصل إيه؟",
+    "ينفع يغير الكلية؟",
+    "مش عاجبه التخصص يعمل إيه؟",
+    "يحول لجامعة تانية إزاي وهيخسر إيه؟",
+    "What happens if he fails?",
+    "Can I change my major?",
+    "How do I transfer to another university abroad?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 19,
+     "text": [
+      "نعم. تغيير التخصص داخل الجامعة نفسها ممكن في معظم الدول، وأسهل في السنة الأولى. والتحويل إلى جامعة أخرى يحتاج قبولًا جديدًا وتحديث تصريح الإقامة.",
+      "Yes. Changing subject within the same university is possible in most countries and easier in the first year. Moving to another university needs a new admission and an updated residence permit."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 19,
+     "text": [
+      "الخسارة المعتادة: فصل دراسي، ورسوم التقديم من جديد، وأحيانًا المواد التي لا تُحتسب في التخصص الجديد.",
+      "The usual loss: one term, new application fees, and sometimes courses that do not count in the new subject."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 19,
+     "text": [
+      "الرسوب لا ينهي الدراسة لكنه يؤثر على الإقامة: تطلب إيطاليا اجتياز امتحان واحد على الأقل للتجديد الأول، وتطلب جورجيا ثلث الساعات كل سنة.",
+      "Failing does not end the studies but affects residence: Italy requires at least one passed exam for the first renewal, and Georgia a third of the hours each year."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 19,
+     "text": [
+      "تسمح بعض الجامعات، في جورجيا مثلًا، بتحويل طلاب الطب حتى الفصل السادس فقط.",
+      "Some universities, in Georgia for example, allow medical students to transfer only up to the sixth term."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "section": [
+    "لو حصلت مشكلة",
+    "If something goes wrong"
+   ],
+   "title": [
+    "إذا عاد الطالب إلى مصر في منتصف الدراسة، هل تُعادَل شهادته جزئيًا؟",
+    "If the student returns to Egypt midway, are the completed years recognised?"
+   ],
+   "phrasings": [
+    "هل تُحتسب السنوات التي درسها إذا رجع إلى مصر؟",
+    "هل يمكن التحويل من جامعة أجنبية إلى جامعة مصرية؟",
+    "كيف يكمل الطالب دراسته في مصر بعد العودة؟",
+    "لو رجع مصر قبل ما يخلص السنين تتحسب؟",
+    "ينفع ينقل من بره لجامعة خاصة هنا؟",
+    "رجع بعد سنتين يكمل هنا إزاي؟",
+    "المواد اللي خدها بره تتعادل؟",
+    "Can he transfer back to an Egyptian university?",
+    "Do the years count if he comes home early?",
+    "Are partial studies equated in Egypt?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 19,
+     "text": [
+      "لا. يعادل المجلس الأعلى للجامعات الدرجات الكاملة فقط (بكالوريوس وماجستير)، لا السنوات الجزئية.",
+      "No. The Supreme Council of Universities recognises only complete degrees (bachelor's and master's), not partial years."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 19,
+     "text": [
+      "عمليًا يقدّم الطالب طلب تحويل إلى جامعة خاصة أو أهلية في مصر، وتقرر كل جامعة المواد المحتسبة بناءً على بيان درجات موثق.",
+      "In practice the student applies to transfer to a private or national university in Egypt, and each decides which courses count from a legalised transcript."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 19,
+     "text": [
+      "الأفضل العودة في نهاية عام دراسي كامل، ومعه بيان الدرجات والمحتوى العلمي للمواد موثقين.",
+      "It is best to return at the end of a full academic year with a legalised transcript and course descriptions."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "section": [
+    "لو حصلت مشكلة",
+    "If something goes wrong"
+   ],
+   "title": [
+    "إذا تأخر الطالب في التخرج، هل تُمدَّد الإقامة؟",
+    "If graduation is delayed, is the residence permit extended?"
+   ],
+   "phrasings": [
+    "ماذا يحدث للإقامة إذا طالت مدة الدراسة؟",
+    "هل يمكن تمديد الإقامة بعد المدة الأصلية؟",
+    "كم سنة تأخير مسموحة؟",
+    "لو خد سنة زيادة الإقامة تتمد؟",
+    "اتأخر في التخرج هيمشوه؟",
+    "مسموح يتأخر كام سنة؟",
+    "لو عاد سنة الإقامة بتخلص؟",
+    "Can the permit be extended if he takes longer to graduate?",
+    "How many extra years are allowed?",
+    "What if my degree takes longer than planned?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 19,
+     "text": [
+      "نعم، ما دام الطالب مقيدًا ومتقدمًا في دراسته، ولكن بحدود. تأخير سنة واحدة أمر عادي، أما 3 سنوات فتصبح مشكلة إقامة.",
+      "Yes, while the student is enrolled and progressing, but within limits. One year's delay is normal; 3 years becomes a residence problem."
+     ]
+    },
+    {
+     "country": "إيطاليا",
+     "lead": false,
+     "page": 19,
+     "text": [
+      "يتوقف التجديد بعد 3 سنوات زيادة على مدة البرنامج الرسمية.",
+      "Renewal stops 3 years beyond the programme's official length."
+     ]
+    },
+    {
+     "country": "إسبانيا",
+     "lead": false,
+     "page": 19,
+     "text": [
+      "يُسمح بتمديدين، كل منهما سنة.",
+      "Two extensions of one year each are allowed."
+     ]
+    },
+    {
+     "country": "بولندا",
+     "lead": false,
+     "page": 19,
+     "text": [
+      "تُجدَّد بشهادة القيد وتقدم الطالب.",
+      "Renewed with an enrolment certificate and proof of progress."
+     ]
+    },
+    {
+     "country": "المجر",
+     "lead": false,
+     "page": 19,
+     "text": [
+      "تُجدَّد بشهادة القيد وتقدم الطالب.",
+      "Renewed with an enrolment certificate and proof of progress."
+     ]
+    },
+    {
+     "country": "ألمانيا",
+     "lead": false,
+     "page": 19,
+     "text": [
+      "تُجدَّد بشهادة القيد وتقدم الطالب.",
+      "Renewed with an enrolment certificate and proof of progress."
+     ]
+    },
+    {
+     "country": "جورجيا",
+     "lead": false,
+     "page": 19,
+     "text": [
+      "تشترط نسبة إنجاز سنوية.",
+      "A yearly completion rate is required."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "section": [
+    "لو حصلت مشكلة",
+    "If something goes wrong"
+   ],
+   "title": [
+    "ماذا يفعل الطالب إذا ضاع جوازه أو أوراقه؟",
+    "What should the student do if the passport or papers are lost?"
+   ],
+   "phrasings": [
+    "ماذا أفعل إذا فقدت جواز السفر في الخارج؟",
+    "كيف أستخرج بدل فاقد لتصريح الإقامة؟",
+    "ضاعت أوراق الطالب، ما الخطوات؟",
+    "الباسبور ضاع أعمل إيه؟",
+    "اتسرقت شنطته بالورق يعمل إيه؟",
+    "ضاعت الإقامة أطلع غيرها إزاي؟",
+    "أحافظ على الورق إزاي لو ضاع؟",
+    "I lost my passport abroad, what do I do?",
+    "What if his documents are stolen?",
+    "How do I replace a lost residence card?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 19,
+     "text": [
+      "يحرر محضر فقد في الشرطة المحلية فورًا، لأنه مطلوب لأي إجراء بعده.",
+      "File a loss report with the local police immediately; every later step requires it."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 19,
+     "text": [
+      "السفارة أو القنصلية المصرية: جواز بدل فاقد أو وثيقة سفر مؤقتة.",
+      "Egyptian embassy or consulate: a replacement passport or temporary travel document."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 19,
+     "text": [
+      "مكتب الهجرة: بدل فاقد لتصريح الإقامة، لأنه مرتبط بالجواز.",
+      "Immigration office: a replacement residence permit, because it is tied to the passport."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 19,
+     "text": [
+      "الجامعة: شهادة قيد جديدة.",
+      "University: a new enrolment certificate."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 19,
+     "text": [
+      "للاحتياط: نسخة إلكترونية من كل ورقة على بريد ولي الأمر، ونسخة مصورة في مصر.",
+      "As a precaution: electronic copies of every paper in the parent's email, and photocopies in Egypt."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "section": [
+    "بعد التخرج",
+    "After graduation"
+   ],
+   "title": [
+    "هل يمكن البقاء والعمل بعد التخرج، ولأي مدة؟",
+    "Can the graduate stay and work after graduation, and for how long?"
+   ],
+   "phrasings": [
+    "هل يحصل الخريج على إقامة عمل؟",
+    "كم مدة إقامة البحث عن عمل بعد التخرج؟",
+    "ما أفضل دولة للاستقرار بعد التخرج؟",
+    "بعد ما يخلص يقدر يشتغل هناك؟",
+    "بيدوله قد إيه يدور على شغل بعد التخرج؟",
+    "أنهي بلد أحسن للاستقرار؟",
+    "يقعد كام شهر بعد التخرج؟",
+    "Can graduates stay and work?",
+    "How long is the post-study work visa?",
+    "Which country is best for staying after graduation?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 20,
+     "text": [
+      "يختلف حسب الدولة. ألمانيا وإسبانيا هما الأفضل لمن يخطط للبقاء والعمل، ثم إيطاليا، ثم بولندا والمجر. أما تركيا وجورجيا فللدراسة أساسًا لا للاستقرار.",
+      "It depends on the country. Germany and Spain are best for staying and working, then Italy, then Poland and Hungary. Turkey and Georgia are mainly for study, not settling."
+     ]
+    },
+    {
+     "country": "إسبانيا",
+     "lead": false,
+     "page": 20,
+     "text": [
+      "24 شهرًا للبحث عن عمل دون السماح بالعمل خلالها، أو التحويل المباشر إلى إقامة عمل.",
+      "24 months to look for work, without working during them, or a direct switch to a work permit."
+     ]
+    },
+    {
+     "country": "ألمانيا",
+     "lead": false,
+     "page": 20,
+     "text": [
+      "18 شهرًا للبحث عن عمل مع السماح بالعمل، وبعدها البطاقة الزرقاء الأوروبية.",
+      "18 months to look for work, with work allowed, then the EU Blue Card."
+     ]
+    },
+    {
+     "country": "إيطاليا",
+     "lead": false,
+     "page": 20,
+     "text": [
+      "12 شهرًا للبحث عن عمل أو تأسيس مشروع.",
+      "12 months to look for work or start a business."
+     ]
+    },
+    {
+     "country": "المجر",
+     "lead": false,
+     "page": 20,
+     "text": [
+      "9 شهور للبحث عن عمل، غير قابلة للتمديد.",
+      "9 months to look for work, not extendable."
+     ]
+    },
+    {
+     "country": "بولندا",
+     "lead": false,
+     "page": 20,
+     "text": [
+      "9 شهور للبحث عن عمل، ولا يحتاج الخريج إلى تصريح عمل.",
+      "9 months to look for work, and graduates need no work permit."
+     ]
+    },
+    {
+     "country": "تركيا",
+     "lead": false,
+     "page": 20,
+     "text": [
+      "يمكن للخريج التقديم خلال 6 شهور من التخرج على إقامة لمدة سنة كحد أقصى، مرة واحدة.",
+      "Graduates can apply within 6 months of graduating for a stay of up to one year, once only."
+     ]
+    },
+    {
+     "country": "جورجيا",
+     "lead": false,
+     "page": 20,
+     "text": [
+      "لا يوجد تصريح إقامة مخصص لما بعد التخرج. يحتاج الطالب إلى عقد عمل لتصريح العمل، ولا تُحتسب سنوات الدراسة في الإقامة الدائمة.",
+      "There is no dedicated post-study permit. A job contract is needed for a work permit, and study years do not count towards permanent residence."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 41,
+   "section": [
+    "بعد التخرج",
+    "After graduation"
+   ],
+   "title": [
+    "هل إكمال الماجستير في البلد نفسه أسهل؟",
+    "Is it easier to continue to a master's in the same country?"
+   ],
+   "phrasings": [
+    "هل يسهل القبول في الماجستير بعد البكالوريوس هناك؟",
+    "أريد إكمال الدراسات العليا في الدولة نفسها",
+    "هل أحتاج تأشيرة جديدة للماجستير؟",
+    "يكمل ماستر هناك أسهل؟",
+    "بعد البكالوريوس يعمل ماجستير في نفس البلد؟",
+    "الماستر محتاج فيزا جديدة؟",
+    "أكمل دراسات عليا هناك ولا أرجع؟",
+    "Is it easy to do a master's in the same country after the bachelor's?",
+    "Do I need a new visa to continue to a master's?",
+    "Staying on for postgraduate study"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 20,
+     "text": [
+      "نعم، أسهل بكثير: لا تحتاج الشهادة إلى معادلة أو اعتراف جديد، وتُجدَّد الإقامة دون تأشيرة جديدة من مصر، واللغة والتجربة موجودتان.",
+      "Yes, much easier: the degree needs no new recognition, residence is renewed without a new visa from Egypt, and the language and experience are already there."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 20,
+     "text": [
+      "في ألمانيا وإيطاليا الماجستير بالإنجليزية متاح على نطاق واسع حتى لو كان البكالوريوس بلغة البلد، والماجستير الحكومي في ألمانيا دون مصاريف دراسة في معظم الولايات.",
+      "In Germany and Italy master's in English are widely available even if the bachelor's was in the local language, and public master's in Germany have no tuition in most states."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 42,
+   "section": [
+    "بعد التخرج",
+    "After graduation"
+   ],
+   "title": [
+    "ماذا تفتح هذه الشهادة للخريج في مصر والخليج؟",
+    "What does the degree open up in Egypt and the Gulf?"
+   ],
+   "phrasings": [
+    "هل تفيد الشهادة الأجنبية في العمل بمصر؟",
+    "هل يعترف الخليج بالشهادة؟",
+    "هل يمكن التسجيل في النقابة بشهادة من الخارج؟",
+    "الشهادة دي تشغله في الخليج؟",
+    "لما يرجع مصر يشتغل بيها؟",
+    "السعودية والإمارات بتعترف بالشهادة؟",
+    "النقابة بتقبل الشهادة من بره؟",
+    "Is the degree useful for jobs in Egypt?",
+    "Do Gulf countries recognise the degree?",
+    "Can I join the medical syndicate with a foreign degree?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 20,
+     "text": [
+      "في مصر: بعد معادلة المجلس الأعلى للجامعات تُعامل كنظيرتها المصرية في التعيين والدراسات العليا. تأكد من شروط القيد في كل نقابة مهنية، وخصوصًا الطبية.",
+      "In Egypt: once recognised by the Supreme Council of Universities it is treated like its Egyptian equivalent for employment and postgraduate study. Check each professional syndicate's rules, especially medical ones."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 20,
+     "text": [
+      "في الخليج: تُعادَل الشهادات من ألمانيا وإيطاليا وإسبانيا وبولندا والمجر حسب قوائم الجامعات المعتمدة في كل دولة، فتأكد من قائمة الدولة المستهدفة قبل اختيار الجامعة.",
+      "In the Gulf: degrees from Germany, Italy, Spain, Poland and Hungary are recognised according to each country's list of approved universities, so check the target country's list before choosing."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 20,
+     "text": [
+      "الميزة الحقيقية في سوق العمل هي اللغة والخبرة الدولية.",
+      "The real advantage in the job market is language and international experience."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 43,
+   "section": [
+    "التعامل مع الشركات",
+    "Dealing with agencies"
+   ],
+   "title": [
+    "هل أستطيع إنجاز كل هذا بنفسي دون شركة؟",
+    "Can I do all this myself without an agency?"
+   ],
+   "phrasings": [
+    "هل أحتاج إلى مكتب أو وسيط للتقديم؟",
+    "هل يمكنني التقديم مباشرة على الجامعة؟",
+    "لماذا أستعين بشركة استشارات؟",
+    "لازم أروح لمكتب سفريات تعليمية؟",
+    "أقدم لوحدي من غير حد؟",
+    "محتاج شركة ليه؟",
+    "ينفع أكلم الجامعة على طول؟",
+    "Do I need an agent to apply?",
+    "Can I apply directly without a consultant?",
+    "Why use an education agency at all?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 21,
+     "text": [
+      "نعم. تنشر الجامعات والسفارات شروطها، والتقديم في معظم الدول إلكتروني ومباشر ومجاني أو برسوم بسيطة، وتقول جامعات كثيرة إنها لا تتعامل مع وسطاء.",
+      "Yes. Universities and embassies publish their requirements, applications in most countries are online, direct, and free or low-cost, and many universities say they do not deal with intermediaries."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 21,
+     "text": [
+      "الخطر عادة ليس في القبول بل في الوقت والأخطاء: جامعة غير معترف بها في مصر، أو توثيق ناقص يؤخر السفر سنة، أو رفض التأشيرة بسبب إثبات مالي خاطئ، أو تخصص اختير باسمه لا بمحتواه.",
+      "The risk is usually not admission but time and mistakes: a university not recognised in Egypt, incomplete legalisation that delays travel by a year, a visa refused over wrong proof of funds, or a subject chosen by name rather than content."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 44,
+   "section": [
+    "التعامل مع الشركات",
+    "Dealing with agencies"
+   ],
+   "title": [
+    "كيف أفرق بين الشركة المحترمة والنصاب؟",
+    "How do I tell a trustworthy agency from a fraud?"
+   ],
+   "phrasings": [
+    "كيف أتأكد أن مكتب الاستشارات غير نصاب؟",
+    "ما علامات الاحتيال في شركات التعليم بالخارج؟",
+    "هل أثق في شركة تضمن القبول؟",
+    "أعرف منين إن المكتب ده نصاب؟",
+    "قالولي القبول مضمون أصدقهم؟",
+    "المكتب عايز الفلوس كاش عادي؟",
+    "إزاي أعرف الشركة المحترمة؟",
+    "How do I spot a fake education agency?",
+    "Is a guaranteed visa a scam?",
+    "What are the signs of a trustworthy consultant?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 21,
+     "text": [
+      "احذر من أي وعد بقبول مضمون أو تأشيرة مضمونة، ومن طلب مبالغ كبيرة نقدًا أو على حساب شخصي.",
+      "Beware of any promise of guaranteed admission or a guaranteed visa, and of requests for large sums in cash or to a personal account."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 21,
+     "text": [
+      "علامات خطر أخرى: منح كاملة مضمونة بمقابل، أو دفع مصاريف الجامعة للشركة لا للجامعة، أو عدم وجود عقد مكتوب، أو رفض ذكر الاسم الرسمي للجامعة، أو الحديث عن سعر «الباقة» قبل تقييم الملف.",
+      "Other warning signs: full scholarships guaranteed for a fee, paying tuition to the agency instead of the university, no written contract, refusing to give the university's official name, or quoting a \"package\" price before assessing the file."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 21,
+     "text": [
+      "علامات الاحتراف: يبدأ بتقييم الأوراق والميزانية، ويعرض الحكومي والخاص بصراحة، وتُدفع المصاريف للجامعة مباشرة بإيصال رسمي، وعقده يحدد الخدمة والمسترد، وله مقر وسجل تجاري وفريق يمكن مقابلته.",
+      "Signs of professionalism: starts by assessing papers and budget, presents public and private options honestly, tuition goes straight to the university with an official receipt, the contract states the service and refunds, and there is an office, a commercial register and a team you can meet."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 45,
+   "section": [
+    "التعامل مع الشركات",
+    "Dealing with agencies"
+   ],
+   "title": [
+    "ما الأسئلة التي يجب أن أطرحها على أي مستشار قبل الدفع؟",
+    "What should I ask any adviser before paying?"
+   ],
+   "phrasings": [
+    "ماذا أسأل شركة الاستشارات قبل التعاقد؟",
+    "ما الأسئلة المهمة قبل دفع رسوم المستشار؟",
+    "ما الذي أتأكد منه قبل توقيع العقد؟",
+    "أسأل المكتب عن إيه قبل ما أدفع؟",
+    "قبل ما أمضي العقد أسأل في إيه؟",
+    "إيه اللي أستفسر عنه من المستشار؟",
+    "أسئلة أسألها للشركة قبل الدفع",
+    "What should I ask the agency before signing?",
+    "Questions to ask an education consultant",
+    "What do I check before paying a consultant?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 21,
+     "text": [
+      "اسأل هذه الأسئلة الثمانية قبل الدفع:",
+      "Ask these eight questions before paying:"
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 21,
+     "text": [
+      "ما الاسم الرسمي للجامعة، وهل يعترف بها المجلس الأعلى للجامعات في مصر؟",
+      "What is the university's official name, and is it recognised by Egypt's Supreme Council of Universities?"
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 21,
+     "text": [
+      "كم مصاريف الجامعة للعام المحدد، وهل هي ثابتة أم تزيد، ولمن تُدفع؟",
+      "What is the tuition for the specific year, is it fixed or rising, and who is it paid to?"
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 21,
+     "text": [
+      "كم التكلفة الكاملة للسنة الأولى: الجامعة والمعيشة والتأشيرة والتأمين ورسوم المرة الواحدة؟",
+      "What is the full first-year cost: tuition, living, visa, insurance and one-off fees?"
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 21,
+     "text": [
+      "ما لغة الدراسة والشهادة المطلوبة، وهل توجد سنة تحضيرية؟",
+      "What is the language of study and the certificate required, and is there a preparatory year?"
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 21,
+     "text": [
+      "كم الإثبات المالي للتأشيرة وبأي شكل، وماذا يُسترد إذا رُفضت؟",
+      "How much proof of funds does the visa need and in what form, and what is refunded if it is refused?"
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 21,
+     "text": [
+      "أين تبدأ خدمتكم وأين تنتهي، وما الذي لا تشمله؟",
+      "Where does your service start and end, and what is not included?"
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 21,
+     "text": [
+      "كم رسوم خدمتكم، ومتى تُدفع، وما سياسة الاسترداد المكتوبة في العقد؟",
+      "What are your service fees, when are they paid, and what refund policy is written in the contract?"
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 21,
+     "text": [
+      "من سيتابع ابني بعد السفر، وكيف؟",
+      "Who will follow up with my child after travel, and how?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 46,
+   "section": [
+    "التعامل مع الشركات",
+    "Dealing with agencies"
+   ],
+   "title": [
+    "ما دور Study Abroad Gate، وأين يبدأ وأين ينتهي؟",
+    "What does Study Abroad Gate do, and where does its role start and end?"
+   ],
+   "phrasings": [
+    "ما الخدمات التي تقدمها شركة Study Abroad Gate؟",
+    "هل جلسة الاستشارة مجانية؟",
+    "ماذا تشمل خدمتكم؟",
+    "إنتم بتعملوا إيه بالظبط؟",
+    "الاستشارة عندكم ببلاش؟",
+    "شغلكم بيخلص فين؟",
+    "بتساعدوا في الفيزا ولا التقديم بس؟",
+    "What services do you offer?",
+    "Is the first consultation free?",
+    "Does Study Abroad Gate help with the visa?"
+   ],
+   "parts": [
+    {
+     "country": null,
+     "lead": true,
+     "page": 21,
+     "text": [
+      "يبدأ بجلسة تقييم مجانية يراجع فيها المستشار أوراق الطالب ويقدم الدول والجامعات المناسبة والتكلفة الكاملة والجدول الزمني.",
+      "It starts with a free assessment session, where the adviser reviews the student's papers and presents suitable countries and universities, the full cost and the timeline."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 22,
+     "text": [
+      "إذا قررت الأسرة المتابعة، تشمل الخدمة التقديم في الجامعات، ومتابعة القبول، وتجهيز ملف التأشيرة، والتوجيه حتى السفر والاستقرار الأول.",
+      "If the family goes ahead, the service covers university applications, following up admission, preparing the visa file, and guidance until travel and first settling in."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 22,
+     "text": [
+      "تُدفع مصاريف الجامعات للجامعات مباشرة. ويذكر الدليل أن عقد الخدمة يضمن القبول المبدئي.",
+      "Tuition is paid directly to the universities. The guide says the service contract guarantees preliminary admission."
+     ]
+    },
+    {
+     "country": null,
+     "lead": false,
+     "page": 22,
+     "text": [
+      "الجلسة الأولى في المقر أفضل لمراجعة الأوراق الأصلية، ويمكن أن تكون أونلاين أو بمكالمة.",
+      "A first session at the office is best for checking original papers; it can also be online or by phone."
+     ]
+    }
+   ]
+  }
+ ]
+}

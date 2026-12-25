@@ -8,6 +8,9 @@ The system combines dense and sparse retrieval, vector search, and locally hoste
 
 ## Key Features
 
+- **Reviewed Answers First:** The guide's own 46 questions have stored answers with page numbers. A visitor's question is compared with them, the three nearest are offered, and the chosen answer is shown without any model writing it.
+- **Country Facts:** A question that names a country gets a stored answer or the nearest of 249 stored facts about that country.
+- **Guide Browser:** All 46 questions can be opened by topic.
 - **Bilingual Question Answering:** Supports Arabic and English queries and answers.
 - **PDF Processing:** Extracts, cleans, reconstructs, and chunks PDF content.
 - **Hybrid Retrieval:** Combines BM25 keyword search with dense vector retrieval.
@@ -85,6 +88,9 @@ rag-system/
 │   │   ├── answer_generator.py
 │   │   ├── budget_calculator.py
 │   │   ├── budget_extractor.py
+│   │   ├── guide_facts.py           # stored country facts
+│   │   ├── guide_questions.py       # the 46 questions and nearest facts
+│   │   ├── guide_questions_data/    # their texts and search vectors
 │   │   ├── ollama_llm.py
 │   │   └── prompt_builder.py
 │   │
@@ -108,6 +114,7 @@ rag-system/
 │   └── guide_index_snapshot.json   # approved copy of the guide's text
 ├── ui.py                            # web interface
 ├── load_guide_index.py              # loads the approved copy into Qdrant
+├── rebuild_guide_questions.py       # run after editing a stored answer
 ├── compose.yaml                     # Qdrant
 ├── requirements.txt
 ├── HANDOVER.md
@@ -124,7 +131,7 @@ Unpack the delivered files, or clone the repository and check out the delivered 
 
 ### 2. Create a Virtual Environment
 
-Python 3.12 or later is required.
+Python 3.12 or later is required. If several versions are installed, use `py -3.12 -m venv .venv` instead.
 
 ```powershell
 python -m venv .venv
@@ -229,7 +236,17 @@ Example response:
 }
 ```
 
-`sources` is always empty for public requests; page numbers, when available, are part of the answer text. The budget fields depend on the question.
+### Stored Questions
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /guide-questions?language=ar` | The 46 questions by topic |
+| `POST /guide-questions/match` | For `{"question", "language"}`: a stored answer or the nearest facts, and up to three similar questions |
+| `POST /guide-questions/answer` | For `{"id", "language", "question"}`: the stored answer, limited to the countries named in `question` |
+
+None of these uses the language model.
+
+In `POST /ask`, `sources` is always empty for public requests; page numbers, when available, are part of the answer text. The budget fields depend on the question.
 
 ## Testing
 

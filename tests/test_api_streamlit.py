@@ -299,6 +299,9 @@ def test_only_ingest_can_change_data_and_it_requires_an_administrator():
         ("get", "/"), ("get", "/health"), ("get", "/documents"),
         ("get", "/admin/diagnostics"), ("post", "/clarify"),
         ("post", "/ask"), ("post", "/ask/stream"), ("post", "/ingest"),
+        # Read stored answers only.
+        ("get", "/guide-questions"), ("post", "/guide-questions/match"),
+        ("post", "/guide-questions/answer"),
     }
 
 
