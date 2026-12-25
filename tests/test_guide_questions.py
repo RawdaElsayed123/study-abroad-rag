@@ -165,7 +165,8 @@ def test_api_offers_nothing_when_the_model_fails(monkeypatch):
         raise RuntimeError("offline")
     monkeypatch.setattr(api.rag_app.embedding_service, "generate_embedding", fail)
     response = TestClient(api.app).post("/guide-questions/match", json={"question": "How much is rent?"})
-    assert response.status_code == 200 and response.json() == {"matches": [], "facts": [], "answer": None}
+    assert response.status_code == 200 and response.json() == {
+        "matches": [], "facts": [], "answer": None, "countries": []}
 
 
 class _Response:
@@ -203,9 +204,9 @@ def page(monkeypatch):
             near = [] if "gym" in body["question"] else [
                 {"id": n, "title": QUESTIONS[n - 1]["title"][1]} for n in (29, 30, 25)]
             facts = gq.nearest_facts("x", ["المجر"], body["language"], lambda _: FACT_VECTORS[HUNGARY][1])
-            return _Response({"matches": near, "facts": facts if "Hungary" in body["question"] else []})
+            return _Response({"matches": near, "countries": ["المجر"] if "there" in body["question"] else [], "facts": facts if "Hungary" in body["question"] else []})
         if url.endswith("/guide-questions/answer"):
-            return _Response(gq.answer(body["id"], body["language"], []))
+            return _Response(gq.answer(body["id"], body["language"], body["countries"]))
         if url.endswith("/clarify"):
             return _Response({"needs_clarification": False})
         return _Response(events=[{"type": "result", "data": {"answer": "The usual answer."}}])
@@ -325,6 +326,30 @@ def test_a_follow_up_about_something_else_is_read_alone(monkeypatch):
     facts = TestClient(api.app).post("/guide-questions/match", json=body).json()["facts"]
     assert {fact["country"] for fact in facts} == {"المجر"}
     assert set(seen) == {"طب والسكن هناك؟"}
+    housing = {fact["text"][0] for fact in FACTS if "housing" in fact["topics"]}
+    assert facts and {fact["text"] for fact in facts} <= housing
+
+
+def test_a_short_follow_up_finds_its_topic_even_when_no_fact_is_close(monkeypatch):
+    far = np.zeros(1024)
+    far[0] = 1
+    monkeypatch.setattr(api.rag_app.embedding_service, "generate_embedding", lambda text: far)
+    body = {"question": "طب والسكن هناك؟", "language": "ar",
+            "conversation_context": ["هل يمكن العمل أثناء الدراسة في بولندا؟"]}
+    result = TestClient(api.app).post("/guide-questions/match", json=body).json()
+    assert result["countries"] == ["بولندا"] and len(result["facts"]) == 3
+    assert not any(fact["close"] for fact in result["facts"])
+
+
+def test_the_chosen_answer_keeps_the_country_of_the_conversation():
+    client = TestClient(api.app)
+    body = {"id": 29, "language": "ar", "question": "طب والسكن هناك؟", "countries": ["بولندا"]}
+    answer = client.post("/guide-questions/answer", json=body).json()["answer"]
+    assert "**بولندا:**" in answer and "ألمانيا" not in answer
+    # A country in the question itself comes first.
+    answer = client.post("/guide-questions/answer", json={
+        **body, "question": "السكن في المجر بكام؟"}).json()["answer"]
+    assert "**المجر:**" in answer and "بولندا" not in answer
 
 
 def test_a_comparison_keeps_to_its_topic_in_both_countries():
@@ -373,6 +398,14 @@ def test_a_general_question_does_not_inherit_the_country_before_it(monkeypatch):
 def test_page_shows_the_question_while_the_guide_is_searched(page, monkeypatch):
     app, _ = page
     source = UI_PATH.read_text(encoding="utf-8")
-    assert source.index('["searching_guide"]') < source.index("matches, answer = _match_guide_questions(")
+    assert source.index('["searching_guide"]') < source.index("countries = _match_guide_questions(")
     app.chat_input[0].set_value("Rent in Hungary?").run()
     assert _shown(app).count("Rent in Hungary?") == 1
+
+
+def test_page_sends_the_country_of_the_conversation_with_the_choice(page):
+    app, _ = page
+    app.chat_input[0].set_value("And a room there?").run()
+    app.button(key="guide_match_29").click().run()
+    assert not app.exception
+    assert "**Hungary:**" in _shown(app) and "**Germany:**" not in _shown(app)

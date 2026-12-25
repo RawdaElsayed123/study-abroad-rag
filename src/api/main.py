@@ -85,6 +85,8 @@ class GuideAnswerRequest(BaseModel):
     language: str = "ar"
     # The visitor's own words, used only to see which countries they named.
     question: str = ""
+    # The countries of the conversation, when the question names none.
+    countries: list[str] = []
 
 
 class ClarificationRequest(BaseModel):
@@ -648,23 +650,25 @@ def match_guide_questions(request: GuideMatchRequest):
     question = request.question
     countries = generator._detect_countries(question) or place_countries(question)
     history = _conversation_context_messages(request.conversation_context)
+    new_topic = False
     if history and _is_follow_up_question(question, generator):
         # "And the master's there?" means little without the question before it.
         earlier = _latest_context_country_turn(history, generator)
         if not countries:
             countries = earlier[1] if earlier else place_countries(history[-1])
         topics = set(detect_topics(question))
-        if not topics or topics & set(detect_topics(history[-1])):
+        new_topic = bool(topics) and not topics & set(detect_topics(history[-1]))
+        if not new_topic:
             question = f"{history[-1]} {question}"
     try:
         matches = guide_questions.nearest(question, request.language, embed)
         facts = guide_questions.nearest_facts(
-            question, countries, request.language, embed
+            question, countries, request.language, embed, by_topic=new_topic
         )
     except Exception:
         # The visitor still gets the usual answer.
         logger.exception("Could not compare the question with the guide's questions")
-        return {"matches": [], "facts": [], "answer": None}
+        return {"matches": [], "facts": [], "answer": None, "countries": []}
     if not countries and guide_questions.asks_generally(matches):
         history = []
     stored = _stored_fact_answer(request.question, history)
@@ -682,7 +686,9 @@ def match_guide_questions(request: GuideMatchRequest):
                 ],
                 "retrieved_chunks": [],
             })
-    return {"matches": matches, "facts": facts, "answer": stored}
+    return {
+        "matches": matches, "facts": facts, "answer": stored, "countries": countries,
+    }
 
 
 @app.post("/guide-questions/answer")
@@ -691,7 +697,7 @@ def answer_guide_question(request: GuideAnswerRequest):
     result = guide_questions.answer(
         request.id,
         request.language,
-        countries or place_countries(request.question),
+        countries or place_countries(request.question) or request.countries,
     )
     if result is None:
         raise HTTPException(status_code=404, detail="Unknown guide question.")

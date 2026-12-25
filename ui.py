@@ -1151,8 +1151,9 @@ def _guide_sections(api_url: str, language: str) -> list[dict]:
 
 def _match_guide_questions(
     question: str, language: str, context: list[str]
-) -> tuple[list[dict], str | None]:
-    """The nearest guide questions, and an answer when stored facts give one."""
+) -> tuple[list[dict], str | None, list[str]]:
+    """The nearest guide questions, an answer when stored facts give one, and
+    the countries the conversation is about."""
     try:
         response = requests.post(
             f"{API_URL}/guide-questions/match",
@@ -1168,9 +1169,9 @@ def _match_guide_questions(
         answer = payload.get("answer")
         if not answer and payload.get("facts"):
             answer = _facts_message(payload["facts"], TEXT[language])
-        return list(payload["matches"]), answer
+        return list(payload["matches"]), answer, list(payload.get("countries") or [])
     except (requests.RequestException, ValueError, KeyError, TypeError):
-        return [], None
+        return [], None, []
 
 
 def _facts_message(facts: list[dict], text: dict) -> str:
@@ -1186,13 +1187,17 @@ def _facts_message(facts: list[dict], text: dict) -> str:
 
 
 def _show_guide_answer(
-    number: int, asked: str, language: str, text: dict, shown_as: str | None = None
+    number: int, asked: str, language: str, text: dict,
+    shown_as: str | None = None, countries: list[str] | None = None,
 ) -> bool:
     """Add a stored answer to the conversation."""
     try:
         response = requests.post(
             f"{API_URL}/guide-questions/answer",
-            json={"id": number, "language": language, "question": asked},
+            json={
+                "id": number, "language": language, "question": asked,
+                "countries": countries or [],
+            },
             timeout=(2, 10),
         )
         response.raise_for_status()
@@ -1240,6 +1245,7 @@ def _render_guide_matches(offer: dict) -> None:
             ) and _show_guide_answer(
                 match["id"], offer["question"], offer["language"], form_text,
                 match["title"] if offer["answered"] else None,
+                offer["countries"],
             ):
                 st.session_state.pop("guide_matches", None)
                 st.rerun()
@@ -1348,7 +1354,7 @@ def _render_assistant(
         question_language = _question_language(
             question, "en" if re.search(r"[A-Za-z]{2}", question) else language
         )
-        matches, answer = [], None
+        matches, answer, countries = [], None, []
         if not as_asked:
             waiting = st.empty()
             with waiting.container():
@@ -1357,7 +1363,7 @@ def _render_assistant(
                 with st.chat_message("assistant"), st.spinner(
                     TEXT[question_language]["searching_guide"]
                 ):
-                    matches, answer = _match_guide_questions(
+                    matches, answer, countries = _match_guide_questions(
                         question,
                         question_language,
                         _conversation_context_messages(st.session_state.messages, question),
@@ -1372,6 +1378,7 @@ def _render_assistant(
                 "language": question_language,
                 "matches": matches,
                 "answered": bool(answer),
+                "countries": countries,
             }
             st.rerun()
     if pending is None and question:

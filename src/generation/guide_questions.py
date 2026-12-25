@@ -138,8 +138,14 @@ def asks_generally(matches: list[dict]) -> bool:
     return not any(part["country"] for part in item["parts"])
 
 
-def nearest_facts(question: str, countries: list[str], language: str, embed) -> list[dict]:
-    """The stored facts nearest to ``question`` in the countries it is about."""
+def nearest_facts(
+    question: str, countries: list[str], language: str, embed, by_topic: bool = False
+) -> list[dict]:
+    """The stored facts nearest to ``question`` in the countries it is about.
+
+    ``by_topic`` is for a short follow-up such as "and housing there?": it says
+    too little to be close to any fact, but it does name its topic.
+    """
     question = " ".join((question or "").split())
     countries = [country for country in countries if country in _ENGLISH_NAMES]
     if not question or not 1 <= len(countries) <= 3 or not available():
@@ -155,7 +161,7 @@ def nearest_facts(question: str, countries: list[str], language: str, embed) -> 
     compared = len(countries) > 1
     shown = FACTS_PER_COMPARED_COUNTRY if compared else FACTS_SHOWN
     # The names of two countries blur a comparison, so its topic decides instead.
-    topics = set(detect_topics(question)) if compared else set()
+    topics = set(detect_topics(question)) if compared or by_topic else set()
     index = _index(language)
     result = []
     for country in countries:
