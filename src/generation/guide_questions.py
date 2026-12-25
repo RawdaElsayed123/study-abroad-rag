@@ -28,6 +28,8 @@ DATA = Path(__file__).with_name("guide_questions_data")
 OFFERED = 3
 # Below this nothing is offered and the question is answered the usual way.
 MINIMUM_SIMILARITY = 0.55
+# From here a question is taken to be the stored one; see ``asks_generally``.
+SAME_QUESTION_SIMILARITY = 0.69
 MAX_QUESTION_CHARS = 500
 FACTS_SHOWN = 3
 FACTS_PER_COMPARED_COUNTRY = 2
@@ -120,7 +122,20 @@ def nearest(question: str, language: str, embed) -> list[dict]:
     if scores[ranked[0]] < MINIMUM_SIMILARITY:
         return []
     items = {item["id"]: item for item in _stored()["questions"]}
-    return [_public(items[number], language) for number in ranked[:OFFERED]]
+    offered = [_public(items[number], language) for number in ranked[:OFFERED]]
+    offered[0]["same"] = scores[ranked[0]] >= SAME_QUESTION_SIMILARITY
+    return offered
+
+
+def asks_generally(matches: list[dict]) -> bool:
+    """True for a stored question whose answer is the same for every country.
+
+    The country of an earlier question must not be read into it.
+    """
+    if not matches or not matches[0].get("same"):
+        return False
+    item = next(item for item in _stored()["questions"] if item["id"] == matches[0]["id"])
+    return not any(part["country"] for part in item["parts"])
 
 
 def nearest_facts(question: str, countries: list[str], language: str, embed) -> list[dict]:

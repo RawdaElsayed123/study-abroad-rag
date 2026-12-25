@@ -129,6 +129,7 @@ TEXT = {
         "countries_intro": "Study information is available for these destinations:",
         "home_guide_heading": "About Study Abroad",
         "latest_answer": "Latest answer",
+        "searching_guide": "Searching the guide...",
         "did_you_mean": "Did you mean one of these questions?",
         "nearest_facts": "This is what the guide says closest to your question:",
         "no_direct_answer": "I found no direct answer in the guide. The nearest it says is:",
@@ -260,6 +261,7 @@ TEXT = {
         "home_card_source_body": "احصل على إجابات مركزة عن القبول والمستندات والتكاليف ومتطلبات التأشيرة.",
         "home_company_heading": "عن Study Abroad",
         "home_guide_heading": "عن Study Abroad",
+        "searching_guide": "جارٍ البحث في الدليل...",
         "did_you_mean": "هل تقصد أحد هذه الأسئلة؟",
         "nearest_facts": "هذا أقرب ما يذكره الدليل عن سؤالك:",
         "no_direct_answer": "لم أجد في الدليل إجابة مباشرة عن سؤالك. أقرب ما يذكره:",
@@ -1346,11 +1348,21 @@ def _render_assistant(
         question_language = _question_language(
             question, "en" if re.search(r"[A-Za-z]{2}", question) else language
         )
-        matches, answer = ([], None) if as_asked else _match_guide_questions(
-            question,
-            question_language,
-            _conversation_context_messages(st.session_state.messages, question),
-        )
+        matches, answer = [], None
+        if not as_asked:
+            waiting = st.empty()
+            with waiting.container():
+                with st.chat_message("user"):
+                    st.markdown(question)
+                with st.chat_message("assistant"), st.spinner(
+                    TEXT[question_language]["searching_guide"]
+                ):
+                    matches, answer = _match_guide_questions(
+                        question,
+                        question_language,
+                        _conversation_context_messages(st.session_state.messages, question),
+                    )
+            waiting.empty()
         if answer:
             st.session_state.messages.append({"role": "user", "content": question})
             st.session_state.messages.append({"role": "assistant", "content": answer})

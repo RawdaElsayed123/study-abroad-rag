@@ -665,6 +665,8 @@ def match_guide_questions(request: GuideMatchRequest):
         # The visitor still gets the usual answer.
         logger.exception("Could not compare the question with the guide's questions")
         return {"matches": [], "facts": [], "answer": None}
+    if not countries and guide_questions.asks_generally(matches):
+        history = []
     stored = _stored_fact_answer(request.question, history)
     if stored:
         facts = []

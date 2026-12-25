@@ -353,3 +353,26 @@ def test_page_shows_country_facts_at_once_with_questions_below(page):
     app.button(key="guide_match_25").click().run()
     assert [m["role"] for m in app.session_state["messages"]] == ["user", "assistant"] * 2
     assert app.session_state["messages"][2]["content"] == QUESTIONS[24]["title"][1]
+
+
+def test_a_general_question_does_not_inherit_the_country_before_it(monkeypatch):
+    seen = []
+    monkeypatch.setattr(api, "_stored_fact_answer", lambda question, history: seen.append(history))
+    monkeypatch.setattr(api.rag_app.embedding_service, "generate_embedding", _embed)
+    context = ["Can I work while studying in Poland?"]
+    client = TestClient(api.app)
+    general = QUESTIONS[10]["phrasings"][7]
+    by_country = QUESTIONS[12]["phrasings"][7]
+    assert "Egyptian bank" in general and not any(part["country"] for part in QUESTIONS[10]["parts"])
+    for question in (general, by_country):
+        client.post("/guide-questions/match", json={
+            "question": question, "language": "en", "conversation_context": context})
+    assert seen == [[], context]
+
+
+def test_page_shows_the_question_while_the_guide_is_searched(page, monkeypatch):
+    app, _ = page
+    source = UI_PATH.read_text(encoding="utf-8")
+    assert source.index('["searching_guide"]') < source.index("matches, answer = _match_guide_questions(")
+    app.chat_input[0].set_value("Rent in Hungary?").run()
+    assert _shown(app).count("Rent in Hungary?") == 1
